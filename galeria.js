@@ -6,7 +6,7 @@
   // foto (nome do arquivo, sem .jpg) → vídeo (em /media, sem .mp4)
   const VIDEO = {
     'deicida-foto-heroi': 'deicida-chamada', 'deicida-foto-anubis': 'deicida-julgamento', 'deicida-foto-mercado': 'deicida-mumias',
-    'deicida-foto-sobek': 'deicida-sobek', 'deicida-foto-jardim': 'deicida-mumias', 'deicida-foto-templo': 'deicida-barca',
+    'deicida-foto-sobek': 'deicida-sobek', 'deicida-foto-marduk': 'mitos/deicida-mito-02', 'deicida-foto-tonatiuh': 'deicida-batalha', 'deicida-foto-morrigan': 'mitos/deicida-mito-06', 'deicida-foto-jupiter': 'mitos/deicida-mito-09', 'deicida-foto-jardim': 'deicida-mumias', 'deicida-foto-templo': 'deicida-barca',
     'golaco-quadra': 'golaco-gol-quadra', 'golaco-areia': 'golaco-gol-areia', 'golaco-craque': 'fotos/golaco-craque', 'golaco-times': 'fotos/golaco-times',
     'rota-shot-mapa': 'fotos/rota-mapa', 'rota-shot-hangar': 'fotos/rota-hangar', 'rota-shot-catalogo': 'fotos/rota-catalogo', 'rota-shot-guardiao': 'rota-guardiao',
     'volei-quadra': 'volei-jogo-quadra-2', 'volei-praia': 'volei-jogo-praia-2', 'volei-craque': 'fotos/volei-craque', 'volei-conquistas': 'fotos/volei-conquistas',
