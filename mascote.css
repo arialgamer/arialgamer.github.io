@@ -1,0 +1,71 @@
+/* Mascote Arial: o robozinho do topo, a seção de vídeos e a janela do vídeo */
+.mascote-topo { display: flex; align-items: center; gap: 12px; max-width: 540px; margin: 0 auto 6px; position: relative; z-index: 7; text-align: left }
+.masc-bot { flex: 0 0 auto; width: 168px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 30px; -webkit-tap-highlight-color: transparent }
+.masc-bot:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px }
+.masc-pulo { display: block; animation: masc-boia 3.2s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(0,0,0,.45)) }
+.masc-pulo.pula { animation: masc-pula .75s cubic-bezier(.3,1.5,.5,1) }
+.masc-bot svg { display: block; width: 100%; height: auto; overflow: visible }
+.masc-bot .m-braco { transform-origin: 104px 232px; animation: masc-acena 2.4s ease-in-out infinite }
+.masc-bot .m-estrela { transform-origin: 150px 44px; animation: masc-gira 7s linear infinite }
+.masc-bot .m-olhos { transform-origin: 150px 138px; animation: masc-pisca 4.4s infinite }
+.masc-bot .m-fala, .masc-bot .m-feliz { display: none }
+.masc-bot.falando .m-sorriso { display: none }
+.masc-bot.falando .m-fala { display: inline; transform-origin: 150px 161px; animation: masc-boca .18s ease-in-out infinite alternate }
+.masc-bot.feliz .m-rosto { display: none }
+.masc-bot.feliz .m-feliz { display: inline }
+@keyframes masc-boia { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+@keyframes masc-pula { 0% { transform: translateY(0) scale(1, 1) } 25% { transform: translateY(-34px) scale(.96, 1.05) } 55% { transform: translateY(0) scale(1.06, .94) } 75% { transform: translateY(-10px) } 100% { transform: translateY(0) } }
+@keyframes masc-acena { 0%, 55%, 100% { transform: rotate(0) } 12%, 38% { transform: rotate(-18deg) } 25% { transform: rotate(9deg) } }
+@keyframes masc-gira { to { transform: rotate(360deg) } }
+@keyframes masc-pisca { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.08) } }
+@keyframes masc-boca { from { transform: scaleY(.35) } to { transform: scaleY(1) } }
+
+.masc-balao { position: relative; flex: 1 1 auto; min-width: 0; max-width: 350px; padding: 14px 16px 14px; border-radius: 22px; background: #fff; color: #1b1238; border: 3px solid #1b1238; box-shadow: 0 18px 40px rgba(0,0,0,.45) }
+.masc-balao::before { content: ""; position: absolute; left: -15px; top: 42%; width: 22px; height: 22px; background: #fff; border-left: 3px solid #1b1238; border-bottom: 3px solid #1b1238; transform: rotate(45deg) }
+.masc-fala { margin: 0; min-height: 3.9em; font: 600 16px/1.35 var(--body, system-ui, sans-serif) }
+.masc-fala b { color: #e2338b; font-weight: 800 }
+.masc-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.masc-acoes button, .masc-acoes a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 2px solid #1b1238; background: #ffd23f; color: #1b1238; font: 700 14px/1 var(--display, system-ui, sans-serif); text-decoration: none; cursor: pointer; transition: transform .15s, background .15s }
+.masc-acoes .sec { background: #fff }
+.masc-acoes button:hover, .masc-acoes a:hover { transform: translateY(-2px); background: #ffe28a }
+.masc-acoes button:focus-visible, .masc-acoes a:focus-visible { outline: 3px solid #e2338b; outline-offset: 2px }
+
+@media (max-width: 960px) {
+  .mascote-topo { margin: 26px auto 0 }
+  .masc-bot { width: 128px }
+}
+@media (max-width: 480px) {
+  .mascote-topo { gap: 8px }
+  .masc-bot { width: 104px }
+  .masc-fala { font-size: 15px }
+  .masc-acoes button, .masc-acoes a { font-size: 13px; padding: 0 10px }
+}
+
+/* seção "O Mascote joga" */
+.mascote-sec { padding: 90px 0 0; text-align: center }
+.mascote-sec h2 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; margin: 8px 0 10px }
+.mascote-sec .sub { color: var(--muted, #b8b0d6); max-width: 54ch; margin: 0 auto 26px }
+.masc-videos { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 6px 20px; justify-content: safe center; scrollbar-width: thin }
+.masc-card { position: relative; flex: 0 0 auto; width: 176px; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #000; cursor: pointer; scroll-snap-align: start; box-shadow: 0 16px 34px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,210,63,.35) }
+.masc-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s }
+.masc-card:hover img { transform: scale(1.05) }
+.masc-card::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; box-sizing: border-box; background: rgba(255,79,163,.92); color: #fff; font-size: 22px; box-shadow: 0 8px 20px rgba(0,0,0,.4) }
+.masc-card span { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 8px; border-radius: 12px; background: rgba(13,10,32,.82); color: #fff; font: 700 14px/1.2 var(--display, system-ui, sans-serif) }
+.masc-card:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px }
+.mascote-sec .btn { margin-top: 8px }
+
+/* janela do vídeo */
+.masc-modal { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; text-align: center; color: #fff }
+.masc-modal::backdrop { background: rgba(8,6,22,.86) }
+.masc-modal video { display: block; height: min(80vh, 760px); aspect-ratio: 9 / 16; max-width: 92vw; border-radius: 22px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.6) }
+.masc-legenda { margin: 12px 0 0; font: 700 17px/1.3 var(--display, system-ui, sans-serif) }
+.masc-legenda a { color: #ffd23f }
+.masc-fechar { position: absolute; top: -14px; right: -14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #1b1238; background: #ffd23f; color: #1b1238; font: 800 26px/1 system-ui, sans-serif; cursor: pointer }
+@media (max-width: 520px) { .masc-fechar { top: 6px; right: 6px } }
+
+@media (prefers-reduced-motion: reduce) {
+  .masc-pulo, .masc-bot .m-braco, .masc-bot .m-estrela, .masc-bot .m-olhos { animation: none }
+}
+
+/* coluna da direita do topo da home: o mascote em cima dos celulares */
+.hero .lado { min-width: 0 }
