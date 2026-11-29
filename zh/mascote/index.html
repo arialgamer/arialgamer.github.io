@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mascote Arial · 玩遍 Arial Gamer 游戏的小机器人</title>
+<meta name="description" content="认识 Mascote Arial：一个长着游戏机脑袋的小机器人，它玩遍 Arial Gamer 的所有游戏，用短视频展示出来，还能帮你挑选下一款游戏。">
+<link rel="canonical" href="https://arialgamer.com.br/zh/mascote/">
+<link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/mascote/">
+<link rel="alternate" hreflang="en" href="https://arialgamer.com.br/en/mascote/">
+<link rel="alternate" hreflang="es" href="https://arialgamer.com.br/es/mascote/">
+<link rel="alternate" hreflang="de" href="https://arialgamer.com.br/de/mascote/">
+<link rel="alternate" hreflang="fr" href="https://arialgamer.com.br/fr/mascote/">
+<link rel="alternate" hreflang="it" href="https://arialgamer.com.br/it/mascote/">
+<link rel="alternate" hreflang="ja" href="https://arialgamer.com.br/ja/mascote/">
+<link rel="alternate" hreflang="zh-Hans" href="https://arialgamer.com.br/zh/mascote/">
+<link rel="alternate" hreflang="x-default" href="https://arialgamer.com.br/mascote/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arialgamer.com.br/zh/mascote/">
+<meta property="og:title" content="Mascote Arial · Arial Gamer">
+<meta property="og:description" content="长着游戏机脑袋、玩遍 Arial Gamer 所有游戏的小机器人。">
+<meta property="og:image" content="https://arialgamer.com.br/media/mascote/apresenta.jpg">
+<meta name="theme-color" content="#121640">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/mascote.css">
+<style>
+:root { --bg: #0d0a20; --ink: #f6f2ff; --muted: #b8b0d6; --line: rgba(255,255,255,.1); --glass: rgba(255,255,255,.055); --gold: #ffd23f; --pink: #ff4fa3;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: dark }
+* { box-sizing: border-box }
+html { background: var(--bg) }
+body { margin: 0; color: var(--ink); font: 17px/1.55 var(--body); background: radial-gradient(1200px 700px at 50% -10%, #2b3a86 0%, #121640 45%, var(--bg) 80%) no-repeat; min-height: 100vh }
+h1, h2 { font-family: var(--display); line-height: 1.05; margin: 0 }
+a { color: inherit }
+.wrap { width: min(1120px, 100% - 40px); margin: 0 auto }
+.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(13,10,32,.62); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px) }
+.nav .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 21px/1 var(--display); text-decoration: none }
+.brand img { width: 38px; height: 38px; border-radius: 10px }
+.nav .voltar { margin-left: auto; font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none }
+.nav .voltar:hover { color: var(--ink) }
+.eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px }
+.topo { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; padding: 70px 0 40px }
+.topo h1 { font-size: clamp(48px, 7vw, 92px); font-weight: 800 }
+.topo h1 span { color: var(--gold) }
+.topo .lead { color: var(--muted); font-size: clamp(18px, 2vw, 21px); max-width: 36ch; margin: 18px 0 0 }
+.topo .mascote-topo { max-width: 560px }
+.topo .masc-bot { width: 210px }
+.fatos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding: 0; list-style: none }
+.fatos li { padding: 8px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font-weight: 600; font-size: 15px }
+.destaque { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; padding: 30px; margin: 30px 0 0; border-radius: 28px; background: var(--glass); border: 1px solid var(--line) }
+.destaque .masc-card { width: 230px }
+.destaque h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 10px }
+.destaque p { color: var(--muted); margin: 0 0 8px; max-width: 46ch }
+.mascote-sec { padding-top: 80px }
+.siga { text-align: center; padding: 80px 0 40px }
+.siga h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px }
+.redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px }
+.redes a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); font-weight: 700; text-decoration: none; transition: transform .2s }
+.redes a:hover { transform: translateY(-2px) }
+.redes a.forte { background: linear-gradient(90deg, #ffd23f, #ff8a1f); color: #1b1238; border: 0 }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 16px; font-weight: 700; text-decoration: none; background: var(--glass); border: 1px solid var(--line) }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
+footer img { display: block; width: 150px; margin: 0 auto 10px; opacity: .9 }
+@media (max-width: 900px) {
+  .topo { grid-template-columns: 1fr; text-align: center; padding-top: 40px }
+  .topo .lead { margin-inline: auto }
+  .fatos { justify-content: center }
+  .topo .masc-bot { width: 140px }
+  .destaque { grid-template-columns: 1fr; justify-items: center; text-align: center }
+  .destaque p { margin-inline: auto }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/zh/"><img src="/logo.png" alt="" width="38" height="38">Arial Gamer</a>
+    <a class="voltar" href="/zh/">← 全部游戏</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap topo">
+    <div>
+      <p class="eyebrow">🤖 Arial Gamer 的小机器人</p>
+      <h1>Mascote <span>Arial</span></h1>
+      <p class="lead">它是一台屏幕上有脸的游戏机。它玩遍 Arial Gamer 的所有游戏，用短视频展示出来，还能帮你挑选下一款游戏。点击它就能聊天！</p>
+      <ul class="fatos">
+        <li>🎮 玩9款游戏和应用</li>
+        <li>📺 社交媒体上的新视频</li>
+        <li>💬 为你推荐游戏</li>
+      </ul>
+    </div>
+    <div class="mascote-topo" data-mascote></div>
+  </section>
+
+  <section class="wrap destaque">
+    <button class="masc-card" type="button" data-mascote-video="apresenta"><img src="/media/mascote/apresenta.jpg" alt="" loading="lazy" width="540" height="960"><span>你好，我是 Mascote Arial！</span></button>
+    <div>
+      <p class="eyebrow">自我介绍</p>
+      <h2>你好，我是 Mascote Arial！</h2>
+      <p>短短几秒，它就介绍了自己：玩遍 Arial Gamer 所有游戏、把一切都展示给你的小机器人。</p>
+      <p>点击视频即可带声音观看（葡萄牙语）。</p>
+    </div>
+  </section>
+
+  <section class="mascote-sec" id="videos">
+    <div class="wrap">
+      <p class="eyebrow">📺 短视频</p>
+      <h2>看 Mascote 玩</h2>
+      <p class="sub">每款游戏一个视频，Mascote Arial 亲自上手并解说精彩瞬间（葡萄牙语）。</p>
+      <div class="masc-videos">
+        <button class="masc-card" type="button" data-mascote-video="gol"><img src="/media/mascote/gol.jpg" alt="" loading="lazy" width="540" height="960"><span>Gol de Placa</span></button>
+        <button class="masc-card" type="button" data-mascote-video="golaco"><img src="/media/mascote/golaco.jpg" alt="" loading="lazy" width="540" height="960"><span>Golaço Total</span></button>
+        <button class="masc-card" type="button" data-mascote-video="volei"><img src="/media/mascote/volei.jpg" alt="" loading="lazy" width="540" height="960"><span>Vôlei Total</span></button>
+        <button class="masc-card" type="button" data-mascote-video="deicida"><img src="/media/mascote/deicida.jpg" alt="" loading="lazy" width="540" height="960"><span>Deicida</span></button>
+        <button class="masc-card" type="button" data-mascote-video="rota"><img src="/media/mascote/rota.jpg" alt="" loading="lazy" width="540" height="960"><span>Rota Estelar</span></button>
+        <button class="masc-card" type="button" data-mascote-video="xodo"><img src="/media/mascote/xodo.jpg" alt="" loading="lazy" width="540" height="960"><span>Xodó</span></button>
+        <button class="masc-card" type="button" data-mascote-video="esconde"><img src="/media/mascote/esconde.jpg" alt="" loading="lazy" width="540" height="960"><span>Esconde-Esconde</span></button>
+        <button class="masc-card" type="button" data-mascote-video="turma"><img src="/media/mascote/turma.jpg" alt="" loading="lazy" width="540" height="960"><span>Turma Arial</span></button>
+        <button class="masc-card" type="button" data-mascote-video="acervo"><img src="/media/mascote/acervo.jpg" alt="" loading="lazy" width="540" height="960"><span>Acervo</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap siga">
+    <p class="eyebrow">每周都有新视频</p>
+    <h2>在社交媒体上关注 Mascote</h2>
+    <div class="redes">
+      <a class="forte" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener">Instagram @arial.gamer</a>
+      <a href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener">TikTok @arial.gamer</a>
+      <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener">YouTube @arialgamer</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="/assinatura.svg" alt="Arial" width="150" height="52">
+  <a href="/zh/">arialgamer.com.br</a> · 巴西制作的手机游戏，无广告
+</footer>
+<script src="/contador.js" defer></script>
+<script src="/mascote.js" defer></script>
+</body>
+</html>

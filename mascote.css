@@ -69,3 +69,6 @@
 
 /* coluna da direita do topo da home: o mascote em cima dos celulares */
 .hero .lado { min-width: 0 }
+
+/* menu do topo no computador: o item do mascote só aparece quando há espaço (no menu ☰ do celular aparece sempre) */
+@media (min-width: 1261px) and (max-width: 1799px) { .nav ul li:has(> a[href="#mascote"]) { display: none } }

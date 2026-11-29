@@ -290,6 +290,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/mascote.css">
 <style>
 :root {
   --bg: #0d0a20; --bg-2: #171236; --ink: #f6f2ff; --muted: #b8b0d6; --line: rgba(255,255,255,.1);
@@ -791,6 +792,7 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
   <div class="wrap">
     <a class="brand" href="#topo"><img src="/logo.png" alt="" width="38" height="38">Arial Gamer</a>
     <ul id="nav-menu">
+      <li><a href="#mascote">🤖 Mascotte</a></li>
       <li><a href="#turma">Turma Arial</a></li>
       <li><a href="#deicida">Deicida</a></li>
       <li><a href="#golaco">Golaço Total</a></li>
@@ -854,6 +856,8 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
           </div>
         </div>
       </div>
+      <div class="lado">
+      <div class="mascote-topo" data-mascote></div>
       <div class="fan" aria-label="Video dei nove giochi">
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/turma-topo.jpg" aria-label="Turma Arial"><source src="/media/topo/turma.mp4" type="video/mp4"></video></div></div>
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/xodo-topo.jpg" aria-label="Xodó"><source src="/media/topo/xodo-retro-2.mp4" type="video/mp4"></video></div></div>
@@ -864,6 +868,7 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/volei-topo.jpg" aria-label="Vôlei Total"><source src="/media/topo/volei-quadra-2.mp4" type="video/mp4"></video></div></div>
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/gol-adulta.jpg" aria-label="Gol de Placa: calcio di rigore"><source src="/media/topo/gol-adulta.mp4" type="video/mp4"></video></div></div>
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/gelada-saude.jpg" aria-label="Gelada: birra che si riempie e si beve sul telefono"><source src="/media/topo/gelada-saude.mp4" type="video/mp4"></video></div></div>
+      </div>
       </div>
     </div>
   </section>
@@ -882,6 +887,28 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
       <a class="fact" href="#gelada" style="--c:#f6b83a;--glow:rgba(246,184,58,.45)"><img class="ico" src="/gelada.png" alt="" width="58" height="58" loading="lazy"><b>100</b><span>bevande in Gelada</span></a>
     </div>
   </div>
+
+  <!-- ================= MASCOTE ARIAL ================= -->
+  <section class="mascote-sec" data-vista="jogos" id="mascote">
+    <div class="wrap">
+      <p class="eyebrow">🤖 Mascote Arial</p>
+      <h2>Mascote gioca</h2>
+      <p class="sub">Mascote Arial è il robottino con la testa da console che gioca a tutti i giochi di Arial Gamer e mostra tutto in brevi video. Tocca per guardare con l'audio (video in portoghese).</p>
+      <div class="masc-videos">
+        <button class="masc-card" type="button" data-mascote-video="apresenta"><img src="/media/mascote/apresenta.jpg" alt="" loading="lazy" width="540" height="960"><span>Piacere, sono Mascote Arial!</span></button>
+        <button class="masc-card" type="button" data-mascote-video="gol"><img src="/media/mascote/gol.jpg" alt="" loading="lazy" width="540" height="960"><span>Gol de Placa</span></button>
+        <button class="masc-card" type="button" data-mascote-video="golaco"><img src="/media/mascote/golaco.jpg" alt="" loading="lazy" width="540" height="960"><span>Golaço Total</span></button>
+        <button class="masc-card" type="button" data-mascote-video="volei"><img src="/media/mascote/volei.jpg" alt="" loading="lazy" width="540" height="960"><span>Vôlei Total</span></button>
+        <button class="masc-card" type="button" data-mascote-video="deicida"><img src="/media/mascote/deicida.jpg" alt="" loading="lazy" width="540" height="960"><span>Deicida</span></button>
+        <button class="masc-card" type="button" data-mascote-video="rota"><img src="/media/mascote/rota.jpg" alt="" loading="lazy" width="540" height="960"><span>Rota Estelar</span></button>
+        <button class="masc-card" type="button" data-mascote-video="xodo"><img src="/media/mascote/xodo.jpg" alt="" loading="lazy" width="540" height="960"><span>Xodó</span></button>
+        <button class="masc-card" type="button" data-mascote-video="esconde"><img src="/media/mascote/esconde.jpg" alt="" loading="lazy" width="540" height="960"><span>Esconde-Esconde</span></button>
+        <button class="masc-card" type="button" data-mascote-video="turma"><img src="/media/mascote/turma.jpg" alt="" loading="lazy" width="540" height="960"><span>Turma Arial</span></button>
+        <button class="masc-card" type="button" data-mascote-video="acervo"><img src="/media/mascote/acervo.jpg" alt="" loading="lazy" width="540" height="960"><span>Acervo</span></button>
+      </div>
+      <a class="btn ghost" href="/it/mascote/">Conosci Mascote Arial →</a>
+    </div>
+  </section>
 
   <!-- ================= TURMA ARIAL (vitrine) ================= -->
   <section class="turma-vitrine" data-vista="jogos" id="turma">
@@ -1661,5 +1688,6 @@ if (fale) fale.addEventListener('submit', async (ev) => {
 </script>
 <script src="/voo.js" defer></script>
 <script src="/galeria.js" defer></script>
+<script src="/mascote.js" defer></script>
 </body>
 </html>
