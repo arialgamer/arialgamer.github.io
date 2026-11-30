@@ -1,0 +1,321 @@
+[
+ {
+  "chave": "oi",
+  "nome": "Hi!",
+  "png": "mascote-arial-01-oi.png",
+  "mini": "mini/oi.webp",
+  "alt": "Mascote Arial sticker: Hi! (waving)",
+  "emojis": [
+   "👋",
+   "😀"
+  ],
+  "baixar_como": "mascote-arial-01-hi.png"
+ },
+ {
+  "chave": "bom-dia",
+  "nome": "Good morning!",
+  "png": "mascote-arial-02-bom-dia.png",
+  "mini": "mini/bom-dia.webp",
+  "alt": "Mascote Arial sticker: Good morning! (with the sun and a coffee mug)",
+  "emojis": [
+   "☀️",
+   "☕",
+   "😊"
+  ],
+  "baixar_como": "mascote-arial-02-good-morning.png"
+ },
+ {
+  "chave": "top",
+  "nome": "Nice!",
+  "png": "mascote-arial-03-top.png",
+  "mini": "mini/top.webp",
+  "alt": "Mascote Arial sticker: Nice! (two thumbs up)",
+  "emojis": [
+   "👍",
+   "😁"
+  ],
+  "baixar_como": "mascote-arial-03-nice.png"
+ },
+ {
+  "chave": "valeu",
+  "nome": "Thanks!",
+  "png": "mascote-arial-04-valeu.png",
+  "mini": "mini/valeu.webp",
+  "alt": "Mascote Arial sticker: Thanks! (wink and thumbs up)",
+  "emojis": [
+   "🙏",
+   "👍",
+   "😉"
+  ],
+  "baixar_como": "mascote-arial-04-thanks.png"
+ },
+ {
+  "chave": "kkkk",
+  "nome": "LOL",
+  "png": "mascote-arial-05-kkkk.png",
+  "mini": "mini/kkkk.webp",
+  "alt": "Mascote Arial sticker: LOL (laughing)",
+  "emojis": [
+   "😂",
+   "🤣",
+   "😆"
+  ],
+  "baixar_como": "mascote-arial-05-lol.png"
+ },
+ {
+  "chave": "morri-de-rir",
+  "nome": "Dying laughing",
+  "png": "mascote-arial-06-morri-de-rir.png",
+  "mini": "mini/morri-de-rir.webp",
+  "alt": "Mascote Arial sticker: Dying laughing (tears of joy)",
+  "emojis": [
+   "🤣",
+   "😂"
+  ],
+  "baixar_como": "mascote-arial-06-dying-laughing.png"
+ },
+ {
+  "chave": "amei",
+  "nome": "Love it!",
+  "png": "mascote-arial-07-amei.png",
+  "mini": "mini/amei.webp",
+  "alt": "Mascote Arial sticker: Love it! (heart eyes)",
+  "emojis": [
+   "😍",
+   "❤️",
+   "🥰"
+  ],
+  "baixar_como": "mascote-arial-07-love-it.png"
+ },
+ {
+  "chave": "abraco",
+  "nome": "Hugs!",
+  "png": "mascote-arial-08-abraco.png",
+  "mini": "mini/abraco.webp",
+  "alt": "Mascote Arial sticker: Hugs! (open arms)",
+  "emojis": [
+   "🤗",
+   "❤️"
+  ],
+  "baixar_como": "mascote-arial-08-hugs.png"
+ },
+ {
+  "chave": "gol",
+  "nome": "GOAL!",
+  "png": "mascote-arial-09-gol.png",
+  "mini": "mini/gol.webp",
+  "alt": "Mascote Arial sticker: GOAL! (jumping, with a ball and confetti)",
+  "emojis": [
+   "⚽",
+   "🎉",
+   "🥳"
+  ],
+  "baixar_como": "mascote-arial-09-goal.png"
+ },
+ {
+  "chave": "campeao",
+  "nome": "Champion!",
+  "png": "mascote-arial-10-campeao.png",
+  "mini": "mini/campeao.webp",
+  "alt": "Mascote Arial sticker: Champion! (with a trophy)",
+  "emojis": [
+   "🏆",
+   "🥇",
+   "🎉"
+  ],
+  "baixar_como": "mascote-arial-10-champion.png"
+ },
+ {
+  "chave": "gg",
+  "nome": "GG",
+  "png": "mascote-arial-11-gg.png",
+  "mini": "mini/gg.webp",
+  "alt": "Mascote Arial sticker: GG (controller up high)",
+  "emojis": [
+   "🎮",
+   "👏"
+  ],
+  "baixar_como": "mascote-arial-11-gg.png"
+ },
+ {
+  "chave": "bora-jogar",
+  "nome": "Wanna play?",
+  "png": "mascote-arial-12-bora-jogar.png",
+  "mini": "mini/bora-jogar.webp",
+  "alt": "Mascote Arial sticker: Wanna play? (star eyes and a controller)",
+  "emojis": [
+   "🎮",
+   "🤩"
+  ],
+  "baixar_como": "mascote-arial-12-wanna-play.png"
+ },
+ {
+  "chave": "partiu",
+  "nome": "Let's go!",
+  "png": "mascote-arial-13-partiu.png",
+  "mini": "mini/partiu.webp",
+  "alt": "Mascote Arial sticker: Let's go! (running)",
+  "emojis": [
+   "🏃",
+   "💨"
+  ],
+  "baixar_como": "mascote-arial-13-lets-go.png"
+ },
+ {
+  "chave": "ja-volto",
+  "nome": "BRB",
+  "png": "mascote-arial-14-ja-volto.png",
+  "mini": "mini/ja-volto.webp",
+  "alt": "Mascote Arial sticker: BRB (pause on the screen)",
+  "emojis": [
+   "⏸️",
+   "⏳"
+  ],
+  "baixar_como": "mascote-arial-14-brb.png"
+ },
+ {
+  "chave": "zzz",
+  "nome": "Zzz",
+  "png": "mascote-arial-15-zzz.png",
+  "mini": "mini/zzz.webp",
+  "alt": "Mascote Arial sticker: Zzz (sleeping, with the moon)",
+  "emojis": [
+   "😴",
+   "💤",
+   "🌙"
+  ],
+  "baixar_como": "mascote-arial-15-zzz.png"
+ },
+ {
+  "chave": "hmm",
+  "nome": "Hmm...",
+  "png": "mascote-arial-16-hmm.png",
+  "mini": "mini/hmm.webp",
+  "alt": "Mascote Arial sticker: Hmm... (thinking)",
+  "emojis": [
+   "🤔"
+  ],
+  "baixar_como": "mascote-arial-16-hmm.png"
+ },
+ {
+  "chave": "eita",
+  "nome": "Whoa!",
+  "png": "mascote-arial-17-eita.png",
+  "mini": "mini/eita.webp",
+  "alt": "Mascote Arial sticker: Whoa! (startled)",
+  "emojis": [
+   "😱",
+   "😮"
+  ],
+  "baixar_como": "mascote-arial-17-whoa.png"
+ },
+ {
+  "chave": "uau",
+  "nome": "Wow!",
+  "png": "mascote-arial-18-uau.png",
+  "mini": "mini/uau.webp",
+  "alt": "Mascote Arial sticker: Wow! (star eyes)",
+  "emojis": [
+   "🤩",
+   "✨"
+  ],
+  "baixar_como": "mascote-arial-18-wow.png"
+ },
+ {
+  "chave": "ha",
+  "nome": "Huh?",
+  "png": "mascote-arial-19-ha.png",
+  "mini": "mini/ha.webp",
+  "alt": "Mascote Arial sticker: Huh? (confused)",
+  "emojis": [
+   "🤨",
+   "❓"
+  ],
+  "baixar_como": "mascote-arial-19-huh.png"
+ },
+ {
+  "chave": "serio",
+  "nome": "Really?",
+  "png": "mascote-arial-20-serio.png",
+  "mini": "mini/serio.webp",
+  "alt": "Mascote Arial sticker: Really? (arms crossed)",
+  "emojis": [
+   "😑",
+   "🙄"
+  ],
+  "baixar_como": "mascote-arial-20-really.png"
+ },
+ {
+  "chave": "ops",
+  "nome": "Oops!",
+  "png": "mascote-arial-21-ops.png",
+  "mini": "mini/ops.webp",
+  "alt": "Mascote Arial sticker: Oops! (sweat drop)",
+  "emojis": [
+   "😅",
+   "😬"
+  ],
+  "baixar_como": "mascote-arial-21-oops.png"
+ },
+ {
+  "chave": "aff",
+  "nome": "Ugh!",
+  "png": "mascote-arial-22-aff.png",
+  "mini": "mini/aff.webp",
+  "alt": "Mascote Arial sticker: Ugh! (angry, fuming)",
+  "emojis": [
+   "😠",
+   "😤"
+  ],
+  "baixar_como": "mascote-arial-22-ugh.png"
+ },
+ {
+  "chave": "perdi",
+  "nome": "I lost...",
+  "png": "mascote-arial-23-perdi.png",
+  "mini": "mini/perdi.webp",
+  "alt": "Mascote Arial sticker: I lost... (crying)",
+  "emojis": [
+   "😢",
+   "😭"
+  ],
+  "baixar_como": "mascote-arial-23-i-lost.png"
+ },
+ {
+  "chave": "de-boa",
+  "nome": "Chillin'",
+  "png": "mascote-arial-24-de-boa.png",
+  "mini": "mini/de-boa.webp",
+  "alt": "Mascote Arial sticker: Chillin' (pixel sunglasses)",
+  "emojis": [
+   "😎",
+   "👌"
+  ],
+  "baixar_como": "mascote-arial-24-chillin.png"
+ },
+ {
+  "chave": "parabens",
+  "nome": "Congrats!",
+  "png": "mascote-arial-25-parabens.png",
+  "mini": "mini/parabens.webp",
+  "alt": "Mascote Arial sticker: Congrats! (party hat)",
+  "emojis": [
+   "🎉",
+   "🥳",
+   "🎂"
+  ],
+  "baixar_como": "mascote-arial-25-congrats.png"
+ },
+ {
+  "chave": "arial",
+  "nome": "Arial Gamer",
+  "png": "mascote-arial-26-arial.png",
+  "mini": "mini/arial.webp",
+  "alt": "Mascote Arial sticker: sign with the Arial signature",
+  "emojis": [
+   "🎮",
+   "😉"
+  ],
+  "baixar_como": "mascote-arial-26-arial.png"
+ }
+]
