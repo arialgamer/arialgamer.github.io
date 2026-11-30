@@ -1,6 +1,7 @@
 // Mascote Arial: o robozinho "cabeça de console" que conversa com quem visita o site.
 // Fala o idioma da página; "Ver o jogo" abre a página do jogo naquele idioma.
-// - #mascote-topo: o mascote acena, dá dicas dos jogos e, se a pessoa clicar, recomenda um jogo e mostra o vídeo dele jogando.
+// - #mascote-topo: o mascote acena e dá dicas dos jogos. Na home, clicar no robô abre a página do mascote (/xx/mascote/);
+//   na página do mascote, clicar nele recomenda um jogo e mostra o vídeo dele jogando.
 // - [data-mascote-video="id"]: abre o vídeo do mascote jogando aquele jogo (com som, numa janela).
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,6 +20,10 @@
   const T = I18N[LG];
   const SLUG = {"gol": "gol-de-placa", "golaco": "golaco", "volei": "volei-total", "deicida": "deicida", "rota": "rota-estelar", "xodo": "xodo", "esconde": "esconde-esconde", "turma": "turma", "acervo": "acervo"};
   const link = (id) => (LG === 'pt' ? '/' : `/${LG}/`) + SLUG[id] + '/';
+  // página do mascote no idioma: fora dela (na home), o robô é um link para ela
+  const PAG = (LG === 'pt' ? '/' : `/${LG}/`) + 'mascote/';
+  const NA_PAG = location.pathname === PAG || location.pathname === PAG + 'index.html';
+  const VER_PAG = {"pt": "Ver a página do Mascote Arial", "en": "See Mascote Arial's page", "es": "Ver la página de Mascote Arial", "de": "Seite von Mascote Arial ansehen", "fr": "Voir la page de Mascote Arial", "it": "Vedi la pagina di Mascote Arial", "ja": "Mascote Arialのページを見る", "zh": "查看 Mascote Arial 的页面"}[LG];
   // pasta dos vídeos por idioma (media/mascote/<pasta>/<id>.mp4): en e es têm os seus, de/fr/it/ja/zh usam os em inglês, pt usa a raiz
   const VID_LG = { en: 'en', es: 'es', de: 'en', fr: 'en', it: 'en', ja: 'en', zh: 'en' };
   const pasta = (id) => (VID_LG[LG] && (id === 'apresenta' || id in SLUG) ? VID_LG[LG] + '/' : '');
@@ -106,7 +111,9 @@
 
   // ---------- o mascote que conversa ----------
   function montar(el) {
-    el.innerHTML = `<button class="masc-bot${EPOCA ? ' ' + EPOCA : ''}" type="button" aria-label="${T.ui.conversar}"><span class="masc-pulo">${ROBO_EP}</span></button>
+    const classe = `masc-bot${EPOCA ? ' ' + EPOCA : ''}`, pulo0 = `<span class="masc-pulo">${ROBO_EP}</span>`;
+    el.innerHTML = (NA_PAG ? `<button class="${classe}" type="button" aria-label="${T.ui.conversar}">${pulo0}</button>`
+                           : `<a class="${classe}" href="${PAG}" aria-label="${VER_PAG}" title="${VER_PAG}">${pulo0}</a>`) + `
 <div class="masc-balao"><p class="masc-fala" aria-live="polite"></p><div class="masc-acoes"></div></div>`;
     const bot = el.querySelector('.masc-bot'), pulo = el.querySelector('.masc-pulo');
     const fala = el.querySelector('.masc-fala'), acoes = el.querySelector('.masc-acoes');
@@ -164,7 +171,7 @@
       acoes.replaceChildren(...lista);
     };
 
-    bot.addEventListener('click', perguntar);
+    if (NA_PAG) bot.addEventListener('click', perguntar);
     bot.addEventListener('pointerenter', comemora);
     el.addEventListener('focusin', () => clearTimeout(timer));
     // os olhos seguem o mouse (ou o dedo)
