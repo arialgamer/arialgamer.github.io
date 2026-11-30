@@ -19,9 +19,24 @@
   const T = I18N[LG];
   const SLUG = {"gol": "gol-de-placa", "golaco": "golaco", "volei": "volei-total", "deicida": "deicida", "rota": "rota-estelar", "xodo": "xodo", "esconde": "esconde-esconde", "turma": "turma", "acervo": "acervo"};
   const link = (id) => (LG === 'pt' ? '/' : `/${LG}/`) + SLUG[id] + '/';
-  // vídeos gravados no idioma (media/mascote/<lg>/<id>.mp4); os outros idiomas usam os de português
-  const VID_LG = ['en', 'es'];
-  const pasta = (id) => (VID_LG.includes(LG) && (id === 'apresenta' || id in SLUG) ? LG + '/' : '');
+  // pasta dos vídeos por idioma (media/mascote/<pasta>/<id>.mp4): en e es têm os seus, de/fr/it/ja/zh usam os em inglês, pt usa a raiz
+  const VID_LG = { en: 'en', es: 'es', de: 'en', fr: 'en', it: 'en', ja: 'en', zh: 'en' };
+  const pasta = (id) => (VID_LG[LG] && (id === 'apresenta' || id in SLUG) ? VID_LG[LG] + '/' : '');
+
+  // datas especiais, pela data do aparelho: gorro de Natal de 01/12 a 26/12 (todo ano) e fogos de 31/12/2026 a 01/01/2027.
+  // Para testar: ?epoca=natal, ?epoca=ano-novo ou ?epoca=nenhuma. Os vídeos de época são narrados em português.
+  const EPOCA = (() => {
+    const q = new URLSearchParams(location.search).get('epoca');
+    if (q === 'natal' || q === 'ano-novo') return q;
+    if (q === 'nenhuma') return '';
+    const h = new Date(), a = h.getFullYear(), m = h.getMonth() + 1, d = h.getDate();
+    if (m === 12 && d <= 26) return 'natal';
+    if ((a === 2026 && m === 12 && d === 31) || (a === 2027 && m === 1 && d === 1)) return 'ano-novo';
+    return '';
+  })();
+  const EP_TX = {"pt": {"natal": "Feliz Natal! Quer ver eu jogar na neve?", "ano": "Feliz 2027! Bora ver a virada?", "btn": "▶ Ver o vídeo", "legNatal": "Feliz Natal do Mascote Arial", "legAno": "Feliz 2027 com o Mascote Arial"}, "en": {"natal": "Merry Christmas! Want to see me play in the snow?", "ano": "Happy 2027! Shall we watch the countdown together?", "btn": "▶ Watch the video", "legNatal": "Merry Christmas from Mascote Arial (in Portuguese)", "legAno": "Happy 2027 with Mascote Arial (in Portuguese)"}, "es": {"natal": "¡Feliz Navidad! ¿Quieres verme jugar en la nieve?", "ano": "¡Feliz 2027! ¿Vemos juntos el Año Nuevo?", "btn": "▶ Ver el video", "legNatal": "Feliz Navidad de Mascote Arial (en portugués)", "legAno": "Feliz 2027 con Mascote Arial (en portugués)"}, "de": {"natal": "Frohe Weihnachten! Willst du sehen, wie ich im Schnee spiele?", "ano": "Frohes 2027! Schauen wir zusammen ins neue Jahr?", "btn": "▶ Video ansehen", "legNatal": "Frohe Weihnachten von Mascote Arial (auf Portugiesisch)", "legAno": "Frohes 2027 mit Mascote Arial (auf Portugiesisch)"}, "fr": {"natal": "Joyeux Noël ! Tu veux me voir jouer dans la neige ?", "ano": "Bonne année 2027 ! On fête le passage ensemble ?", "btn": "▶ Voir la vidéo", "legNatal": "Joyeux Noël de Mascote Arial (en portugais)", "legAno": "Bonne année 2027 avec Mascote Arial (en portugais)"}, "it": {"natal": "Buon Natale! Vuoi vedermi giocare nella neve?", "ano": "Felice 2027! Festeggiamo insieme il nuovo anno?", "btn": "▶ Guarda il video", "legNatal": "Buon Natale da Mascote Arial (in portoghese)", "legAno": "Felice 2027 con Mascote Arial (in portoghese)"}, "ja": {"natal": "メリークリスマス！雪の中で遊ぶところ、見る？", "ano": "ハッピー2027！一緒に年越しを見よう？", "btn": "▶ 動画を見る", "legNatal": "Mascote Arialからメリークリスマス（ポルトガル語）", "legAno": "Mascote Arialとハッピー2027（ポルトガル語）"}, "zh": {"natal": "圣诞快乐！想看我在雪地里玩吗？", "ano": "2027 快乐！一起看跨年吧？", "btn": "▶ 看视频", "legNatal": "Mascote Arial 祝你圣诞快乐（葡萄牙语）", "legAno": "和 Mascote Arial 一起迎接 2027（葡萄牙语）"}};
+  const EP = EP_TX[LG] || EP_TX.pt;
+  const EP_LEG = { 'natal': EP.legNatal, 'ano-novo': EP.legAno };
 
   const JOGOS = T.jogos;
   const GOSTOS = T.gostos;
@@ -31,7 +46,7 @@
 <radialGradient id="mg-tela" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#3b4ca6"/><stop offset="1" stop-color="#121842"/></radialGradient>
 <linearGradient id="mg-azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f53be"/><stop offset="1" stop-color="#28368c"/></linearGradient></defs>
 <g class="m-corpo">
-<line x1="150" y1="80" x2="150" y2="54" stroke="#1b1238" stroke-width="5" stroke-linecap="round"/>
+<line class="m-antena" x1="150" y1="80" x2="150" y2="54" stroke="#1b1238" stroke-width="5" stroke-linecap="round"/>
 <path class="m-estrela" d="M150 30 Q150 44 164 44 Q150 44 150 58 Q150 44 136 44 Q150 44 150 30Z" fill="#ff5fa8" stroke="#1b1238" stroke-width="2.5" stroke-linejoin="round"/>
 <g class="m-braco"><path d="M104 232 Q72 222 64 190" fill="none" stroke="#1b1238" stroke-width="20" stroke-linecap="round"/><path d="M104 232 Q72 222 64 190" fill="none" stroke="url(#mg-azul)" stroke-width="12" stroke-linecap="round"/><circle cx="63" cy="184" r="12" fill="url(#mg-ouro)" stroke="#1b1238" stroke-width="3.5"/></g>
 <path d="M196 232 Q226 246 230 270" fill="none" stroke="#1b1238" stroke-width="20" stroke-linecap="round"/><path d="M196 232 Q226 246 230 270" fill="none" stroke="url(#mg-azul)" stroke-width="12" stroke-linecap="round"/><circle cx="231" cy="275" r="12" fill="url(#mg-ouro)" stroke="#1b1238" stroke-width="3.5"/>
@@ -53,6 +68,8 @@
 <path d="M59 126 h14 v9 h9 v14 h-9 v9 h-14 v-9 h-9 v-14 h9z" fill="#fff" stroke="#1b1238" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="234" cy="130" r="8" fill="#f9ce34" stroke="#1b1238" stroke-width="2.5"/><circle cx="222" cy="143" r="8" fill="#ff5fa8" stroke="#1b1238" stroke-width="2.5"/><circle cx="246" cy="143" r="8" fill="#3ccf5a" stroke="#1b1238" stroke-width="2.5"/><circle cx="234" cy="156" r="8" fill="#5b8cff" stroke="#1b1238" stroke-width="2.5"/>
 </g></svg>`;
+  const GORRO = '<g class="m-gorro"><path d="M70 80 C78 24,128 -4,180 4 C222 10,252 32,262 62 L246 66 C236 48,218 38,202 38 C214 52,228 66,230 80Z" fill="#d9303c" stroke="#1b1238" stroke-width="4" stroke-linejoin="round"/><path d="M104 56 C118 30,150 16,176 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/><circle cx="258" cy="70" r="17" fill="#fff" stroke="#1b1238" stroke-width="3.5"/><rect x="52" y="60" width="196" height="36" rx="18" fill="#fff" stroke="#1b1238" stroke-width="4"/></g>';
+  const ROBO_EP = EPOCA === 'natal' ? ROBO.replace('</g></svg>', GORRO + '</g></svg>') : ROBO;
 
   // ---------- janela do vídeo ----------
   let modal;
@@ -68,7 +85,7 @@
       modal.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
     }
     const v = modal.querySelector('video');
-    const nome = id === 'apresenta' ? T.ui.apresenta : T.ui.joga.replace('{n}', JOGOS[id] ? JOGOS[id].nome : '');
+    const nome = id === 'apresenta' ? T.ui.apresenta : EP_LEG[id] ? EP_LEG[id] : T.ui.joga.replace('{n}', JOGOS[id] ? JOGOS[id].nome : '');
     v.poster = `/media/mascote/${pasta(id)}${id}.jpg`;
     v.src = `/media/mascote/${pasta(id)}${id}.mp4`;
     v.setAttribute('aria-label', nome);
@@ -89,7 +106,7 @@
 
   // ---------- o mascote que conversa ----------
   function montar(el) {
-    el.innerHTML = `<button class="masc-bot" type="button" aria-label="${T.ui.conversar}"><span class="masc-pulo">${ROBO}</span></button>
+    el.innerHTML = `<button class="masc-bot${EPOCA ? ' ' + EPOCA : ''}" type="button" aria-label="${T.ui.conversar}"><span class="masc-pulo">${ROBO_EP}</span></button>
 <div class="masc-balao"><p class="masc-fala" aria-live="polite"></p><div class="masc-acoes"></div></div>`;
     const bot = el.querySelector('.masc-bot'), pulo = el.querySelector('.masc-pulo');
     const fala = el.querySelector('.masc-fala'), acoes = el.querySelector('.masc-acoes');
@@ -119,7 +136,14 @@
     const botao = (rotulo, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = rotulo; b.addEventListener('click', fn); return b; };
     const ancora = (rotulo, href, cls = '') => { const a = document.createElement('a'); a.href = href; a.className = cls; a.textContent = rotulo; return a; };
 
+    let dicaN = 0;
+    const epoca = () => {
+      diz(EPOCA === 'natal' ? EP.natal : EP.ano); comemora();
+      acoes.replaceChildren(botao(EP.btn, () => abrirVideo(EPOCA)), botao(T.ui.indica, perguntar, 'sec'));
+      clearTimeout(timer); timer = setTimeout(dica, 8000);
+    };
     const dica = () => {
+      if (EPOCA && ++dicaN % 5 === 0) return epoca();
       const ids = Object.keys(JOGOS); const id = ids[dicaI++ % ids.length];
       diz(JOGOS[id].dica.replace(JOGOS[id].nome, `<b>${JOGOS[id].nome}</b>`));
       acoes.replaceChildren(ancora(T.ui.ver, link(id)), botao(T.ui.meVer, () => abrirVideo(id), 'sec'), botao(T.ui.indica, perguntar, 'sec'));
@@ -151,6 +175,7 @@
       pupilas.setAttribute('transform', `translate(${((dx / d) * 4.5 * m).toFixed(1)} ${((dy / d) * 5 * m).toFixed(1)})`);
     }, { passive: true });
 
+    if (EPOCA) { epoca(); return; }
     diz(T.ui.oi);
     acoes.replaceChildren(botao(T.ui.indica, perguntar), botao(T.ui.conhecer, () => abrirVideo('apresenta'), 'sec'));
     timer = setTimeout(dica, 6500);

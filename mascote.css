@@ -69,3 +69,17 @@
 
 /* coluna da direita do topo da home: o mascote em cima dos celulares */
 .hero .lado { min-width: 0 }
+
+/* datas especiais (mascote.js): gorro de Natal no lugar da antena e fogos leves no Ano Novo */
+.masc-bot.natal .m-antena, .masc-bot.natal .m-estrela { display: none }
+.masc-bot.ano-novo { position: relative; isolation: isolate }
+.masc-bot.ano-novo::before, .masc-bot.ano-novo::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50% }
+.masc-bot.ano-novo::before { inset: -16% -20% 28%; animation: masc-fogos 1.6s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 16% 34%, #ffd23f 0 3px, transparent 4px), radial-gradient(circle at 84% 24%, #ff5fa8 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 66%, #7cc8ff 0 2.5px, transparent 3.5px), radial-gradient(circle at 26% 74%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 6%, #ffd23f 0 2.5px, transparent 3.5px), radial-gradient(circle at 92% 58%, #fff 0 2px, transparent 3px),
+    radial-gradient(closest-side, rgba(255,210,63,.2), transparent) }
+.masc-bot.ano-novo::after { inset: 0 6% 50%; border: 2px dotted rgba(255,210,63,.65); animation: masc-estoura 2.4s ease-out infinite }
+@keyframes masc-fogos { from { opacity: .45; transform: scale(.96) } to { opacity: 1; transform: scale(1.04) } }
+@keyframes masc-estoura { 0% { transform: scale(.3); opacity: .9 } 75% { opacity: 0 } 100% { transform: scale(1.2); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .masc-bot.ano-novo::before { animation: none } .masc-bot.ano-novo::after { display: none } }

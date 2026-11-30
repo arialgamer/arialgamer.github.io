@@ -1,0 +1,295 @@
+[
+ {
+  "chave": "oi",
+  "nome": "Oi!",
+  "png": "mascote-arial-01-oi.png",
+  "mini": "mini/oi.webp",
+  "alt": "Figurinha do Mascote Arial: Oi! (acenando)",
+  "emojis": [
+   "👋",
+   "😀"
+  ]
+ },
+ {
+  "chave": "bom-dia",
+  "nome": "Bom dia!",
+  "png": "mascote-arial-02-bom-dia.png",
+  "mini": "mini/bom-dia.webp",
+  "alt": "Figurinha do Mascote Arial: Bom dia! (com sol e caneca de café)",
+  "emojis": [
+   "☀️",
+   "☕",
+   "😊"
+  ]
+ },
+ {
+  "chave": "top",
+  "nome": "Top!",
+  "png": "mascote-arial-03-top.png",
+  "mini": "mini/top.webp",
+  "alt": "Figurinha do Mascote Arial: Top! (joinha com as duas mãos)",
+  "emojis": [
+   "👍",
+   "😁"
+  ]
+ },
+ {
+  "chave": "valeu",
+  "nome": "Valeu!",
+  "png": "mascote-arial-04-valeu.png",
+  "mini": "mini/valeu.webp",
+  "alt": "Figurinha do Mascote Arial: Valeu! (piscadinha e joinha)",
+  "emojis": [
+   "🙏",
+   "👍",
+   "😉"
+  ]
+ },
+ {
+  "chave": "kkkk",
+  "nome": "Kkkk",
+  "png": "mascote-arial-05-kkkk.png",
+  "mini": "mini/kkkk.webp",
+  "alt": "Figurinha do Mascote Arial: Kkkk (rindo)",
+  "emojis": [
+   "😂",
+   "🤣",
+   "😆"
+  ]
+ },
+ {
+  "chave": "morri-de-rir",
+  "nome": "Morri de rir",
+  "png": "mascote-arial-06-morri-de-rir.png",
+  "mini": "mini/morri-de-rir.webp",
+  "alt": "Figurinha do Mascote Arial: Morri de rir (chorando de rir)",
+  "emojis": [
+   "🤣",
+   "😂"
+  ]
+ },
+ {
+  "chave": "amei",
+  "nome": "Amei!",
+  "png": "mascote-arial-07-amei.png",
+  "mini": "mini/amei.webp",
+  "alt": "Figurinha do Mascote Arial: Amei! (olhos de coração)",
+  "emojis": [
+   "😍",
+   "❤️",
+   "🥰"
+  ]
+ },
+ {
+  "chave": "abraco",
+  "nome": "Abraço!",
+  "png": "mascote-arial-08-abraco.png",
+  "mini": "mini/abraco.webp",
+  "alt": "Figurinha do Mascote Arial: Abraço! (braços abertos)",
+  "emojis": [
+   "🤗",
+   "❤️"
+  ]
+ },
+ {
+  "chave": "gol",
+  "nome": "GOL!",
+  "png": "mascote-arial-09-gol.png",
+  "mini": "mini/gol.webp",
+  "alt": "Figurinha do Mascote Arial: GOL! (pulando, com bola e confete)",
+  "emojis": [
+   "⚽",
+   "🎉",
+   "🥳"
+  ]
+ },
+ {
+  "chave": "campeao",
+  "nome": "Campeão!",
+  "png": "mascote-arial-10-campeao.png",
+  "mini": "mini/campeao.webp",
+  "alt": "Figurinha do Mascote Arial: Campeão! (com troféu)",
+  "emojis": [
+   "🏆",
+   "🥇",
+   "🎉"
+  ]
+ },
+ {
+  "chave": "gg",
+  "nome": "GG",
+  "png": "mascote-arial-11-gg.png",
+  "mini": "mini/gg.webp",
+  "alt": "Figurinha do Mascote Arial: GG (controle no alto)",
+  "emojis": [
+   "🎮",
+   "👏"
+  ]
+ },
+ {
+  "chave": "bora-jogar",
+  "nome": "Bora jogar?",
+  "png": "mascote-arial-12-bora-jogar.png",
+  "mini": "mini/bora-jogar.webp",
+  "alt": "Figurinha do Mascote Arial: Bora jogar? (olhos de estrela e controle)",
+  "emojis": [
+   "🎮",
+   "🤩"
+  ]
+ },
+ {
+  "chave": "partiu",
+  "nome": "Partiu!",
+  "png": "mascote-arial-13-partiu.png",
+  "mini": "mini/partiu.webp",
+  "alt": "Figurinha do Mascote Arial: Partiu! (correndo)",
+  "emojis": [
+   "🏃",
+   "💨"
+  ]
+ },
+ {
+  "chave": "ja-volto",
+  "nome": "Já volto",
+  "png": "mascote-arial-14-ja-volto.png",
+  "mini": "mini/ja-volto.webp",
+  "alt": "Figurinha do Mascote Arial: Já volto (pausa na tela)",
+  "emojis": [
+   "⏸️",
+   "⏳"
+  ]
+ },
+ {
+  "chave": "zzz",
+  "nome": "Zzz",
+  "png": "mascote-arial-15-zzz.png",
+  "mini": "mini/zzz.webp",
+  "alt": "Figurinha do Mascote Arial: Zzz (dormindo, com a lua)",
+  "emojis": [
+   "😴",
+   "💤",
+   "🌙"
+  ]
+ },
+ {
+  "chave": "hmm",
+  "nome": "Hmm...",
+  "png": "mascote-arial-16-hmm.png",
+  "mini": "mini/hmm.webp",
+  "alt": "Figurinha do Mascote Arial: Hmm... (pensando)",
+  "emojis": [
+   "🤔"
+  ]
+ },
+ {
+  "chave": "eita",
+  "nome": "Eita!",
+  "png": "mascote-arial-17-eita.png",
+  "mini": "mini/eita.webp",
+  "alt": "Figurinha do Mascote Arial: Eita! (susto)",
+  "emojis": [
+   "😱",
+   "😮"
+  ]
+ },
+ {
+  "chave": "uau",
+  "nome": "Uau!",
+  "png": "mascote-arial-18-uau.png",
+  "mini": "mini/uau.webp",
+  "alt": "Figurinha do Mascote Arial: Uau! (olhos de estrela)",
+  "emojis": [
+   "🤩",
+   "✨"
+  ]
+ },
+ {
+  "chave": "ha",
+  "nome": "Hã?",
+  "png": "mascote-arial-19-ha.png",
+  "mini": "mini/ha.webp",
+  "alt": "Figurinha do Mascote Arial: Hã? (confuso)",
+  "emojis": [
+   "🤨",
+   "❓"
+  ]
+ },
+ {
+  "chave": "serio",
+  "nome": "Sério?",
+  "png": "mascote-arial-20-serio.png",
+  "mini": "mini/serio.webp",
+  "alt": "Figurinha do Mascote Arial: Sério? (braços cruzados)",
+  "emojis": [
+   "😑",
+   "🙄"
+  ]
+ },
+ {
+  "chave": "ops",
+  "nome": "Ops!",
+  "png": "mascote-arial-21-ops.png",
+  "mini": "mini/ops.webp",
+  "alt": "Figurinha do Mascote Arial: Ops! (gota de suor)",
+  "emojis": [
+   "😅",
+   "😬"
+  ]
+ },
+ {
+  "chave": "aff",
+  "nome": "Aff!",
+  "png": "mascote-arial-22-aff.png",
+  "mini": "mini/aff.webp",
+  "alt": "Figurinha do Mascote Arial: Aff! (bravo, soltando fumaça)",
+  "emojis": [
+   "😠",
+   "😤"
+  ]
+ },
+ {
+  "chave": "perdi",
+  "nome": "Perdi...",
+  "png": "mascote-arial-23-perdi.png",
+  "mini": "mini/perdi.webp",
+  "alt": "Figurinha do Mascote Arial: Perdi... (chorando)",
+  "emojis": [
+   "😢",
+   "😭"
+  ]
+ },
+ {
+  "chave": "de-boa",
+  "nome": "De boa",
+  "png": "mascote-arial-24-de-boa.png",
+  "mini": "mini/de-boa.webp",
+  "alt": "Figurinha do Mascote Arial: De boa (óculos de pixel)",
+  "emojis": [
+   "😎",
+   "👌"
+  ]
+ },
+ {
+  "chave": "parabens",
+  "nome": "Parabéns!",
+  "png": "mascote-arial-25-parabens.png",
+  "mini": "mini/parabens.webp",
+  "alt": "Figurinha do Mascote Arial: Parabéns! (chapéu de festa)",
+  "emojis": [
+   "🎉",
+   "🥳",
+   "🎂"
+  ]
+ },
+ {
+  "chave": "arial",
+  "nome": "Arial Gamer",
+  "png": "mascote-arial-26-arial.png",
+  "mini": "mini/arial.webp",
+  "alt": "Figurinha do Mascote Arial: placa com a assinatura Arial",
+  "emojis": [
+   "🎮",
+   "😉"
+  ]
+ }
+]
