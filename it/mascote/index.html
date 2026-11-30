@@ -65,6 +65,12 @@ a { color: inherit }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 16px; font-weight: 700; text-decoration: none; background: var(--glass); border: 1px solid var(--line) }
 footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
 footer img { display: block; width: 150px; margin: 0 auto 10px; opacity: .9 }
+.figurinhas-chamada { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; margin-top: 90px; padding: 30px 34px; border-radius: 28px; background: linear-gradient(135deg, rgba(255,210,63,.12), rgba(255,79,163,.1)); border: 1px solid rgba(255,210,63,.3) }
+.figurinhas-chamada h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px }
+.figurinhas-chamada p { color: var(--muted); margin: 0 0 18px; max-width: 44ch }
+.figurinhas-chamada .btn.forte { background: linear-gradient(90deg, #ffd23f, #ff8a1f); color: #1b1238; border: 0 }
+.fig-mini { display: grid; grid-template-columns: repeat(4, 110px); gap: 6px }
+.fig-mini img { width: 100%; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)) }
 @media (max-width: 900px) {
   .topo { grid-template-columns: 1fr; text-align: center; padding-top: 40px }
   .topo .lead { margin-inline: auto }
@@ -72,6 +78,9 @@ footer img { display: block; width: 150px; margin: 0 auto 10px; opacity: .9 }
   .topo .masc-bot { width: 140px }
   .destaque { grid-template-columns: 1fr; justify-items: center; text-align: center }
   .destaque p { margin-inline: auto }
+  .figurinhas-chamada { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 26px 18px }
+  .figurinhas-chamada p { margin-inline: auto }
+  .fig-mini { width: 100%; max-width: 340px; grid-template-columns: repeat(4, 1fr); order: -1 }
 }
 </style>
 </head>
@@ -125,6 +134,16 @@ footer img { display: block; width: 150px; margin: 0 auto 10px; opacity: .9 }
         <button class="masc-card" type="button" data-mascote-video="acervo"><img src="/media/mascote/en/acervo.jpg" alt="" loading="lazy" width="540" height="960"><span>Acervo</span></button>
       </div>
     </div>
+  </section>
+
+  <section class="wrap figurinhas-chamada" id="figurinhas">
+    <div>
+      <p class="eyebrow">💬 Per WhatsApp</p>
+      <h2>Gli sticker di Mascote Arial</h2>
+      <p>26 sticker gratuiti del robottino per animare le tue chat: Hi!, GOAL!, GG, Wanna play?, LOL e tanto altro (in inglese).</p>
+      <a class="btn forte" href="/en/mascote/figurinhas/" hreflang="en">Vedi gli sticker →</a>
+    </div>
+    <div class="fig-mini" aria-hidden="true"><img src="/media/mascote/figurinhas/en/mini/oi.webp" alt="" width="256" height="256" loading="lazy"><img src="/media/mascote/figurinhas/en/mini/gol.webp" alt="" width="256" height="256" loading="lazy"><img src="/media/mascote/figurinhas/en/mini/kkkk.webp" alt="" width="256" height="256" loading="lazy"><img src="/media/mascote/figurinhas/en/mini/bora-jogar.webp" alt="" width="256" height="256" loading="lazy"></div>
   </section>
 
   <section class="wrap siga">

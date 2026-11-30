@@ -1,7 +1,8 @@
 # Páginas de download das figurinhas de WhatsApp do Mascote Arial, em português, inglês e espanhol
 # (as figurinhas têm texto no idioma: cada idioma tem a sua pasta em media/mascote/figurinhas/).
 # Lê lista.json de cada idioma e grava mascote/figurinhas/index.html, en/mascote/figurinhas/ e es/mascote/figurinhas/.
-# Também põe a chamada "Figurinhas do Mascote" em /en/mascote/ e /es/mascote/ (a de /mascote/ já está no HTML).
+# Também põe a chamada "Figurinhas do Mascote" nas páginas /xx/mascote/ (a de /mascote/ já está no HTML):
+# en e es levam às suas figurinhas; de, fr, it, ja e zh levam às figurinhas em inglês.
 #   python _paginas/figurinhas.py
 import json, os
 from html import escape
@@ -383,19 +384,39 @@ for lg in LGS:
     gravar(arq, html)
     print("ok", arq, n, "figurinhas, ZIP %.1f MB" % zip_mb)
 
-# chamada "Figurinhas do Mascote" em /en/mascote/ e /es/mascote/, igual à de /mascote/ (CSS e seção tirados de lá)
+# Chamada das figurinhas nas outras línguas: de, fr, it, ja e zh levam às figurinhas em inglês (como os vídeos)
+CH = {
+ "de": dict(ch_eyebrow="💬 Für WhatsApp", ch_h2="Sticker von Mascote Arial",
+            ch_p="26 kostenlose Sticker des kleinen Roboters für deine Chats: Hi!, GOAL!, GG, Wanna play?, LOL und mehr (auf Englisch).",
+            ch_btn="Zu den Stickern →"),
+ "fr": dict(ch_eyebrow="💬 Pour WhatsApp", ch_h2="Les stickers de Mascote Arial",
+            ch_p="26 stickers gratuits du petit robot pour animer tes discussions : Hi!, GOAL!, GG, Wanna play?, LOL et plus encore (en anglais).",
+            ch_btn="Voir les stickers →"),
+ "it": dict(ch_eyebrow="💬 Per WhatsApp", ch_h2="Gli sticker di Mascote Arial",
+            ch_p="26 sticker gratuiti del robottino per animare le tue chat: Hi!, GOAL!, GG, Wanna play?, LOL e tanto altro (in inglese).",
+            ch_btn="Vedi gli sticker →"),
+ "ja": dict(ch_eyebrow="💬 WhatsApp用", ch_h2="Mascote Arialのステッカー",
+            ch_p="チャットが楽しくなる、小さなロボットの無料ステッカー26種類。Hi!、GOAL!、GG、Wanna play?、LOLなど（英語）。",
+            ch_btn="ステッカーを見る →"),
+ "zh": dict(ch_eyebrow="💬 WhatsApp 专用", ch_h2="Mascote Arial 贴纸",
+            ch_p="26 款免费的小机器人贴纸，让聊天更有趣：Hi!、GOAL!、GG、Wanna play?、LOL 等（英语）。",
+            ch_btn="查看贴纸 →"),
+}
+
+# chamada "Figurinhas do Mascote" em /xx/mascote/, igual à de /mascote/ (CSS e seção tirados de lá)
 pt = open("mascote/index.html", encoding="utf8", newline="").read().replace("\r\n", "\n")
 css_base = [l for l in pt.split("\n") if l.startswith((".figurinhas-chamada", ".fig-mini"))]
 css_cel = [l for l in pt.split("\n") if l.startswith(("  .figurinhas-chamada", "  .fig-mini"))]
 assert len(css_base) == 6 and len(css_cel) == 3, (len(css_base), len(css_cel))
-for lg in ["en", "es"]:
+for lg in ["en", "es", "de", "fr", "it", "ja", "zh"]:
     arq = f"{lg}/mascote/index.html"
     s = open(arq, encoding="utf8", newline="").read()
     crlf = "\r\n" in s
     s = s.replace("\r\n", "\n")
     if "figurinhas-chamada" in s:
         print("já tem a chamada:", arq); continue
-    t, M = TX[lg], f"/media/mascote/figurinhas/{lg}/"
+    alvo = lg if lg in TX else "en"                 # página e miniaturas no idioma, ou as em inglês
+    t, M = TX[lg] if lg in TX else CH[lg], f"/media/mascote/figurinhas/{alvo}/"
     a = "@media (max-width: 900px) {\n"
     assert s.count(a) == 1
     s = s.replace(a, "\n".join(css_base) + "\n" + a, 1)
@@ -408,7 +429,7 @@ for lg in ["en", "es"]:
              f'      <p class="eyebrow">{t["ch_eyebrow"]}</p>\n'
              f'      <h2>{t["ch_h2"]}</h2>\n'
              f'      <p>{t["ch_p"]}</p>\n'
-             f'      <a class="btn forte" href="/{lg}/mascote/figurinhas/">{t["ch_btn"]}</a>\n'
+             f'      <a class="btn forte" href="/{alvo}/mascote/figurinhas/"{"" if alvo == lg else f" hreflang={chr(34)}{alvo}{chr(34)}"}>{t["ch_btn"]}</a>\n'
              f'    </div>\n'
              f'    <div class="fig-mini" aria-hidden="true">{minis}</div>\n'
              f'  </section>\n\n')
