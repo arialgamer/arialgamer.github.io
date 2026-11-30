@@ -1,0 +1,31 @@
+// Home repaginada: menu "Jogos ▾" e o vídeo curto dos cartões ao passar o mouse (só no computador).
+(() => {
+  const drop = document.querySelector('.nav .drop');
+  if (drop) {
+    const b = drop.querySelector('.drop-btn');
+    const poe = (a) => { drop.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); };
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (innerWidth > 1260) poe(!drop.classList.contains('aberto')); });
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target)) poe(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop.classList.contains('aberto')) { poe(false); b.focus(); } });
+    drop.querySelectorAll('.sub a').forEach((a) => a.addEventListener('click', () => poe(false)));
+  }
+
+  const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!comMouse) return;
+  document.querySelectorAll('.card[data-video]').forEach((c) => {
+    let v = null;
+    const caixa = c.querySelector('.card-img');
+    c.addEventListener('mouseenter', () => {
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-hidden', 'true');
+        v.src = c.dataset.video;
+        caixa.appendChild(v);
+      }
+      v.currentTime = 0;
+      v.play().then(() => c.classList.add('tocando')).catch(() => {});
+    });
+    c.addEventListener('mouseleave', () => { c.classList.remove('tocando'); if (v) v.pause(); });
+  });
+})();

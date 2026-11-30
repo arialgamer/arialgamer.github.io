@@ -1,0 +1,88 @@
+/* Home repaginada (opção A), igual nos 8 idiomas: topo com o mascote, Deicida em destaque, cartões dos jogos e dos apps,
+   tabela de preços recolhida no "Sobre" e menu "Jogos ▾". Gerado junto com _paginas/home_nova.py. */
+
+/* ---------- destaque ---------- */
+.hero { padding-bottom: 30px }
+.destaque { padding: 30px 0 50px }
+.destaque .eyebrow.selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(242,162,74,.14); border: 1px solid rgba(242,162,74,.35); color: #ffc98a; letter-spacing: .12em }
+
+/* ---------- vitrine de cartões ---------- */
+.vitrine { position: relative; padding: 30px 0 30px }
+.vitrine-head { text-align: center; margin: 0 0 34px; scroll-margin-top: 90px }
+.vitrine-head h2 { font-size: clamp(30px, 6vw, 46px); line-height: 1.1; margin: 6px 0 0 }
+.vitrine-head .sub { color: var(--muted); margin: 8px 0 0 }
+.vitrine-head.apps { margin-top: 74px }
+/* linhas incompletas ficam centralizadas (7 jogos = 4 + 3; 2 apps no meio) */
+.cards { --n: 4; --g: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g) }
+.cards .card { flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 22px; overflow: hidden; background: var(--glass); border: 1px solid var(--line);
+  scroll-margin-top: 90px; transition: transform .25s, border-color .25s, box-shadow .25s }
+.cards .card:hover, .cards .card:focus-within { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 20px 44px rgba(0,0,0,.45), 0 0 34px var(--glow) }
+.cards .card.turma { --c: #e9b949; --c-ink: #2a1d00; --glow: rgba(233,185,73,.25) }
+.card-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0a0818 }
+.card-img img, .card-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block }
+.card-img video { opacity: 0; transition: opacity .35s }
+.card.tocando .card-img video { opacity: 1 }
+.card-img::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(13,10,32,.92)); pointer-events: none }
+.card-body { position: relative; display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 0 18px 18px }
+.card-head { display: flex; align-items: flex-end; gap: 12px; margin-top: -34px; position: relative; z-index: 1 }
+.card-head img { width: 58px; height: 58px; border-radius: 16px; flex: none; box-shadow: 0 8px 20px rgba(0,0,0,.45) }
+.card h3 { font: 800 22px/1.1 var(--display); margin: 0 0 4px; overflow-wrap: anywhere }
+.card h3 a { color: inherit; text-decoration: none }
+.card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 22px }
+.card h3 a:focus-visible { outline: none }
+.card:has(h3 a:focus-visible) { outline: 3px solid var(--c); outline-offset: 3px }
+.card-tag { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.card-num { margin: 0; font-size: 14px; line-height: 1.3 }
+.card-num b { font: 800 21px/1 var(--display); color: var(--c); margin-right: 4px }
+.card-pe { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px }
+.card-preco { font-weight: 800; font-size: 13.5px; line-height: 1.25; padding: 5px 10px; border-radius: 9px; background: var(--c); color: var(--c-ink) }
+.card .lojas { display: flex; gap: 6px; margin-left: auto; position: relative; z-index: 2 }
+.card .lojas a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: #fff; color: #0b0b0b; transition: transform .2s }
+.card .lojas a:hover { transform: translateY(-2px) }
+.card .lojas svg { width: 19px; height: 19px }
+.card .ver { font-weight: 700; font-size: 14.5px; color: var(--c); margin-top: 2px }
+@media (max-width: 1100px) { .cards { --n: 3 } }
+@media (max-width: 860px) { .cards { --n: 2 } }
+@media (max-width: 520px) {
+  .cards { --g: 12px }
+  .cards .card { border-radius: 18px }
+  .card-body { padding: 0 12px 14px; gap: 6px }
+  .card-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: -30px }
+  .card-head img { width: 46px; height: 46px; border-radius: 13px }
+  .card h3 { font-size: 18px }
+  .card-tag { font-size: 13.5px; -webkit-line-clamp: 3 }
+  .card-num { font-size: 12.5px } .card-num b { font-size: 17px }
+  .card-preco { font-size: 12px; padding: 4px 8px }
+  .card .lojas { margin-left: 0 } .card .lojas a { width: 32px; height: 32px }
+  .card .ver { font-size: 13.5px }
+  .destaque { padding: 60px 0 70px }
+}
+
+/* ---------- Sobre: tabela de preços recolhida ---------- */
+.precos-box { margin-top: 28px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.03) }
+.precos-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; font: 800 20px/1.2 var(--display) }
+.precos-box > summary::-webkit-details-marker { display: none }
+.precos-box > summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--muted) }
+.precos-box[open] > summary::after { content: "−" }
+.precos-box > table, .precos-box > .nota { margin-left: 20px; margin-right: 20px }
+.precos-box > .nota { margin-bottom: 18px }
+.precos-box > table { width: calc(100% - 40px) }
+@media (max-width: 560px) { .precos-box > table, .precos-box > .nota { margin-left: 12px; margin-right: 12px } .precos-box > table { width: calc(100% - 24px) } }
+
+/* ---------- menu "Jogos ▾" ---------- */
+.nav ul .drop { position: relative }
+.nav .drop-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: none; font: 600 15px/1.55 var(--body); color: var(--muted); cursor: pointer; white-space: nowrap; transition: color .2s, background .2s }
+.nav .drop-btn:hover, .nav .drop.aberto .drop-btn { color: var(--ink); background: var(--glass) }
+.nav .drop-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s }
+.nav .drop.aberto .drop-btn::after { transform: translateY(1px) rotate(-135deg) }
+.nav ul.sub { display: none; position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; flex-direction: column; gap: 2px; min-width: 250px; margin: 0; padding: 8px;
+  background: rgba(13,10,32,.97); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) }
+.nav .drop.aberto ul.sub { display: flex }
+.nav ul.sub a { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 7px; border-radius: 12px }
+.nav ul.sub img { width: 30px; height: 30px; border-radius: 9px; flex: none }
+.nav ul.sub li.sep { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line) }
+@media (max-width: 1260px) {
+  .nav.aberto .drop-btn { cursor: default; padding: 10px 14px 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: none }
+  .nav.aberto .drop-btn::after { display: none }
+  .nav.aberto ul.sub { display: flex; position: static; min-width: 0; max-height: none; overflow: visible; padding: 0 0 6px; background: none; border: 0; box-shadow: none; animation: none }
+}

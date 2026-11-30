@@ -291,6 +291,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/mascote.css">
+<link rel="stylesheet" href="/home.css">
 <style>
 :root {
   --bg: #0d0a20; --bg-2: #171236; --ink: #f6f2ff; --muted: #b8b0d6; --line: rgba(255,255,255,.1);
@@ -623,10 +624,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 .abas a { padding: 10px 24px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; color: var(--muted); white-space: nowrap; transition: color .2s, background .2s }
 .abas a:hover { color: var(--ink); background: var(--glass) }
 .abas a[aria-current] { background: linear-gradient(135deg, var(--gold), var(--amber-2)); color: #2a1703 }
-body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vista="jogos"] { display: none }
-.vista-apps .hero { padding-bottom: 0 }
-.vista-apps .abas { margin-bottom: 0 }
-.vista-apps #apps { padding-top: 44px }
 @media (max-width: 400px) { .abas a { padding: 9px 16px; font-size: 15px } }
 
 /* Jogos na horizontal (Rota Estelar, Deicida): player deitado */
@@ -792,17 +789,23 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
   <div class="wrap">
     <a class="brand" href="#topo"><img src="/logo.png" alt="" width="38" height="38">Arial Gamer</a>
     <ul id="nav-menu">
+      <li class="drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="menu-jogos">🎮 Spiele</button>
+        <ul class="sub" id="menu-jogos">
+          <li><a href="/de/deicida/"><img src="/deicida.png" alt="" width="30" height="30" loading="lazy">Deicida</a></li>
+          <li><a href="/de/golaco/"><img src="/golaco.png" alt="" width="30" height="30" loading="lazy">Golaço Total</a></li>
+          <li><a href="/de/rota-estelar/"><img src="/rota.png" alt="" width="30" height="30" loading="lazy">Rota Estelar</a></li>
+          <li><a href="/de/volei-total/"><img src="/volei.png" alt="" width="30" height="30" loading="lazy">Vôlei Total</a></li>
+          <li><a href="/de/gol-de-placa/"><img src="/gol.png" alt="" width="30" height="30" loading="lazy">Gol de Placa</a></li>
+          <li><a href="/de/xodo/"><img src="/xodo.png" alt="" width="30" height="30" loading="lazy">Xodó</a></li>
+          <li><a href="/de/esconde-esconde/"><img src="/esconde.png" alt="" width="30" height="30" loading="lazy">Esconde-Esconde</a></li>
+          <li><a href="/de/gelada/"><img src="/gelada.png" alt="" width="30" height="30" loading="lazy">Gelada</a></li>
+          <li class="sep"><a href="/de/turma/"><img src="/turma.png" alt="" width="30" height="30" loading="lazy">Turma Arial</a></li>
+          <li><a href="/de/acervo/"><img src="/acervo.png" alt="" width="30" height="30" loading="lazy">Acervo</a></li>
+        </ul>
+      </li>
       <li><a href="#mascote">🤖 Maskottchen</a></li>
-      <li><a href="#turma">Turma Arial</a></li>
-      <li><a href="#deicida">Deicida</a></li>
-      <li><a href="#golaco">Golaço Total</a></li>
-      <li><a href="#rota">Rota Estelar</a></li>
-      <li><a href="#volei">Vôlei Total</a></li>
-      <li><a href="#gol">Gol de Placa</a></li>
-      <li><a href="#xodo">Xodó</a></li>
-      <li><a href="#esconde">Esconde-Esconde</a></li>
-      <li><a href="#gelada">Gelada</a></li>
-      <li class="app"><a href="#acervo">Acervo</a></li>
+      <li><a href="#sobre">Über uns</a></li>
+      <li><a href="#apoie">Unterstützen</a></li>
       <li><a href="#siga">Netzwerke</a></li>
     </ul>
     <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
@@ -817,47 +820,19 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
 <main id="topo">
   <section class="hero">
     <div class="stars" aria-hidden="true"></div>
-    <nav class="abas" aria-label="Arial Gamer">
-      <a href="#jogos" data-aba="jogos" aria-current="page">🎮 Spiele</a>
-      <a href="#apps" data-aba="apps">📱 Apps</a>
-    </nav>
-    <div class="wrap" data-vista="jogos">
+    <div class="wrap">
       <div>
         <p class="eyebrow">Arial Gamer · Games &amp; Apps</p>
         <h1>Handyspiele <span class="grad">aus Brasilien</span></h1>
         <p class="lead">Stell dich den Göttern von 11 Mythologien. Spiel Futsal und Beachsoccer 5 gegen 5. Flieg ein Raumschiff zum fernsten Planeten. Schlag den Super-Schmetterball im Volleyball. Schieß den Elfmeter oder halt ihn in letzter Minute. Zieh ein Haustier mit Tieren aus Brasilien groß. Versteck dich hinter dem Mond. Füll ein Glas und kipp das Handy zum Trinken. Acht Spiele für allein oder mit Freunden, die kostenlose App Turma Arial für deine Clique und Acervo, um deine Sammlung zu erfassen.</p>
         <p class="noads"><span class="luz a" aria-hidden="true"></span><span class="luz b" aria-hidden="true"></span><i aria-hidden="true">🚫</i><span><b>Ohne Werbung</b><span>Keines unserer Spiele hat Werbung. Nichts unterbricht den Spaß.</span></span></p>
         <div class="ctas">
-          <a class="btn primary" href="#jogos">Spiele ansehen</a>
+          <a class="btn primary" href="#deicida">Spiele ansehen</a>
           <a class="btn ghost" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Auf TikTok ansehen</a>
-        </div>
-        <div class="chipgroups">
-          <div class="chipgroup"><span class="chiplabel">⭐ Hier starten</span>
-            <div class="chips">
-              <a class="chip" href="#turma"><img src="/turma.png" alt="" width="34" height="34">Turma Arial</a>
-            </div>
-          </div>
-          <div class="chipgroup"><span class="chiplabel">🎮 Spiele</span>
-            <div class="chips">
-              <a class="chip" href="#deicida"><img src="/deicida.png" alt="" width="34" height="34">Deicida</a>
-              <a class="chip" href="#golaco"><img src="/golaco.png" alt="" width="34" height="34">Golaço Total</a>
-              <a class="chip" href="#rota"><img src="/rota.png" alt="" width="34" height="34">Rota Estelar</a>
-              <a class="chip" href="#volei"><img src="/volei.png" alt="" width="34" height="34">Vôlei Total</a>
-              <a class="chip" href="#gol"><img src="/gol.png" alt="" width="34" height="34">Gol de Placa</a>
-              <a class="chip" href="#xodo"><img src="/xodo.png" alt="" width="34" height="34">Xodó</a>
-              <a class="chip" href="#esconde"><img src="/esconde.png" alt="" width="34" height="34">Esconde-Esconde</a>
-              <a class="chip" href="#gelada"><img src="/gelada.png" alt="" width="34" height="34">Gelada</a>
-            </div>
-          </div>
-          <div class="chipgroup"><span class="chiplabel">📱 Apps</span>
-            <div class="chips">
-              <a class="chip" href="#acervo"><img src="/acervo.png" alt="" width="34" height="34">Acervo</a>
-            </div>
-          </div>
         </div>
       </div>
       <div class="lado">
-      <div class="mascote-topo" data-mascote></div>
+      <div class="mascote-topo" id="mascote" data-mascote></div>
       <div class="fan" aria-label="Videos der neun Spiele">
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/turma-topo.jpg" aria-label="Turma Arial"><source src="/media/topo/turma.mp4" type="video/mp4"></video></div></div>
         <div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/xodo-topo.jpg" aria-label="Xodó"><source src="/media/topo/xodo-retro-2.mp4" type="video/mp4"></video></div></div>
@@ -873,76 +848,13 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
     </div>
   </section>
 
-  <div class="facts" data-vista="jogos">
-    <div class="wrap">
-      <div class="fact zero" style="--c:var(--gold);--glow:rgba(255,210,63,.4)"><span class="luz a" aria-hidden="true"></span><i class="ico" aria-hidden="true">🚫</i><b>0</b><span>Werbung</span></div>
-      <a class="fact" href="#turma" style="--c:#e9b949;--glow:rgba(233,185,73,.4)"><img class="ico" src="/turma.png" alt="" width="58" height="58" loading="lazy"><b>8</b><span>Bereiche in der Gratis-App Turma Arial</span></a>
-      <a class="fact" href="#deicida" style="--c:#ff8a3d;--glow:rgba(255,96,40,.45)"><img class="ico" src="/deicida.png" alt="" width="58" height="58" loading="lazy"><b>11</b><span>Mythologien in Deicida</span></a>
-      <a class="fact" href="#golaco" style="--c:#38d47a;--glow:rgba(56,212,122,.4)"><img class="ico" src="/golaco.png" alt="" width="58" height="58" loading="lazy"><b>16</b><span>Nationalteams in Golaço Total</span></a>
-      <a class="fact" href="#rota" style="--c:#7fa8ff;--glow:rgba(90,130,255,.45)"><img class="ico" src="/rota.png" alt="" width="58" height="58" loading="lazy"><b>31</b><span>Planeten in Rota Estelar</span></a>
-      <a class="fact" href="#volei" style="--c:#ffc93a;--glow:rgba(60,130,255,.45)"><img class="ico" src="/volei.png" alt="" width="58" height="58" loading="lazy"><b>8</b><span>Nationalteams in Vôlei Total</span></a>
-      <a class="fact" href="#gol" style="--c:#3ddc84;--glow:rgba(61,220,132,.4)"><img class="ico" src="/gol.png" alt="" width="58" height="58" loading="lazy"><b>14</b><span>Kommentarsprachen in Gol de Placa</span></a>
-      <a class="fact" href="#xodo" style="--c:#ff9ad5;--glow:rgba(255,120,200,.4)"><img class="ico" src="/xodo.png" alt="" width="58" height="58" loading="lazy"><b>6</b><span>Tiere aus Brasilien in Xodó</span></a>
-      <a class="fact" href="#esconde" style="--c:#b49cff;--glow:rgba(180,156,255,.45)"><img class="ico" src="/esconde.png" alt="" width="58" height="58" loading="lazy"><b>24</b><span>Orte in Esconde-Esconde</span></a>
-      <a class="fact" href="#gelada" style="--c:#f6b83a;--glow:rgba(246,184,58,.45)"><img class="ico" src="/gelada.png" alt="" width="58" height="58" loading="lazy"><b>100</b><span>Getränke in Gelada</span></a>
-    </div>
-  </div>
-
-  <!-- ================= MASCOTE ARIAL ================= -->
-  <section class="mascote-sec" data-vista="jogos" id="mascote">
-    <div class="wrap">
-      <p class="eyebrow">🤖 Mascote Arial</p>
-      <h2>Mascote spielt</h2>
-      <p class="sub">Mascote Arial ist der kleine Roboter mit Konsolenkopf, der alle Spiele von Arial Gamer spielt und alles in kurzen Videos zeigt. Tippe, um mit Ton zu schauen (Videos auf Portugiesisch).</p>
-      <div class="masc-videos">
-        <button class="masc-card" type="button" data-mascote-video="apresenta"><img src="/media/mascote/apresenta.jpg" alt="" loading="lazy" width="540" height="960"><span>Hallo, ich bin Mascote Arial!</span></button>
-        <button class="masc-card" type="button" data-mascote-video="gol"><img src="/media/mascote/gol.jpg" alt="" loading="lazy" width="540" height="960"><span>Gol de Placa</span></button>
-        <button class="masc-card" type="button" data-mascote-video="golaco"><img src="/media/mascote/golaco.jpg" alt="" loading="lazy" width="540" height="960"><span>Golaço Total</span></button>
-        <button class="masc-card" type="button" data-mascote-video="volei"><img src="/media/mascote/volei.jpg" alt="" loading="lazy" width="540" height="960"><span>Vôlei Total</span></button>
-        <button class="masc-card" type="button" data-mascote-video="deicida"><img src="/media/mascote/deicida.jpg" alt="" loading="lazy" width="540" height="960"><span>Deicida</span></button>
-        <button class="masc-card" type="button" data-mascote-video="rota"><img src="/media/mascote/rota.jpg" alt="" loading="lazy" width="540" height="960"><span>Rota Estelar</span></button>
-        <button class="masc-card" type="button" data-mascote-video="xodo"><img src="/media/mascote/xodo.jpg" alt="" loading="lazy" width="540" height="960"><span>Xodó</span></button>
-        <button class="masc-card" type="button" data-mascote-video="esconde"><img src="/media/mascote/esconde.jpg" alt="" loading="lazy" width="540" height="960"><span>Esconde-Esconde</span></button>
-        <button class="masc-card" type="button" data-mascote-video="turma"><img src="/media/mascote/turma.jpg" alt="" loading="lazy" width="540" height="960"><span>Turma Arial</span></button>
-        <button class="masc-card" type="button" data-mascote-video="acervo"><img src="/media/mascote/acervo.jpg" alt="" loading="lazy" width="540" height="960"><span>Acervo</span></button>
-      </div>
-      <a class="btn ghost" href="/de/mascote/">Lerne Mascote Arial kennen →</a>
-    </div>
-  </section>
-
-  <!-- ================= TURMA ARIAL (vitrine) ================= -->
-  <section class="turma-vitrine" data-vista="jogos" id="turma">
-    <div class="wrap">
-      <div class="tv-card reveal">
-        <div class="tv-info">
-          <div class="tv-head">
-            <img src="/turma.png" alt="Turma Arial" width="80" height="80">
-            <div><p class="eyebrow">Hier starten · Kostenlose App</p><h2>Turma <span>Arial</span></h2></div>
-          </div>
-          <p class="tv-lead">Die kostenlose App von Arial Gamer für deine Clique: Teams auslosen, den Spielstand führen und von jedem unserer Spiele eine Kostprobe spielen.</p>
-          <ul class="tv-tiles"><li><a href="#gol" style="--t:#237f43"><b>Bolzplatz</b><small>Kostprobe von Gol de Placa</small></a></li><li><a href="#volei" style="--t:#11778f"><b>Volleyball</b><small>Kostprobe von Vôlei Total</small></a></li><li><a href="#turma" style="--t:#6a24a8"><b>Mythologie</b><small>Gott des Tages und Album</small></a></li><li><a href="#rota" style="--t:#4338ca"><b>Weltall</b><small>Kostprobe von Rota Estelar</small></a></li><li><span class="t" style="--t:#c2410c"><b>Party</b><small>Karten und alkoholfreies Anstoßen</small></span></li><li><a href="#esconde" style="--t:#b45309"><b>Verstecken</b><small>Kostprobe von Esconde-Esconde</small></a></li><li><a href="#xodo" style="--t:#be185d"><b>Xodó</b><small>Kostprobe von Xodó</small></a></li><li><a href="#acervo" style="--t:#15803d"><b>Sammlung</b><small>Kostprobe von Acervo</small></a></li></ul>
-          <p class="tv-note"><b>Kostenlos</b>, ohne Werbung, ohne Anmeldung und ohne Datenerfassung. Medaillen, Serien und jeden Tag eine neue Herausforderung.</p>
-          <div class="stores">
-            <a class="store" href="https://apps.apple.com/app/id6839198223" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-            <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.turma&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-          </div>
-          <a class="more" href="/de/turma/">Alles über Turma Arial →</a>
-        </div>
-        <div class="tv-fan"><div class="phone"><div class="screen"><img src="/media/turma-pelada.jpg" alt="Turma Arial: Teams für den Bolzplatz auslosen" loading="lazy" width="560" height="1213"></div></div><div class="phone"><div class="screen"><img src="/media/turma-inicio.jpg" alt="Turma Arial: Startbildschirm mit einem Bereich für jedes Spiel" loading="lazy" width="560" height="1213"></div></div><div class="phone"><div class="screen"><img src="/media/turma-festa.jpg" alt="Turma Arial: Partykarten" loading="lazy" width="560" height="1213"></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= JOGOS ================= -->
-  <div class="divisao" id="jogos" data-vista="jogos"><div class="wrap"><p class="eyebrow">🎮 Arial Gamer</p><h2>Spiele</h2><p class="sub">Allein oder mit Freunden spielen</p></div></div>
-
-  <!-- ================= DEICIDA ================= -->
-  <section class="game deicida wide" data-vista="jogos" id="deicida">
+  <!-- ================= DESTAQUE: DEICIDA ================= -->
+  <section class="game deicida wide destaque" id="deicida">
     <div class="wrap">
       <div class="info reveal">
         <div class="head">
           <img src="/deicida.png" alt="Deicida-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Neu für iPhone und Android</p><h2>Deicida</h2></div>
+          <div><p class="eyebrow selo">Neu für iPhone und Android</p><h2>Deicida</h2></div>
         </div>
         <p class="tag">Ein Sterblicher gegen die Götter von 11 Mythologien ⚔️☀️</p>
         <span class="price">⚔️ Kostenlos</span><span class="price free">🚫 Ohne Werbung</span>
@@ -951,13 +863,7 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
           <li><i>⚔️</i><span><b>Waffen und Rüstungen</b>: aus jeder Mythologie, mit Kombos, Parieren, Finishern in Zeitlupe und dem Zorn des Gottesmörders</span></li>
           <li><i>✨</i><span><b>Kräfte der Götter</b>: 3 pro Mythologie; die übrigen Götter machen sie stärker</span></li>
           <li><i>🏆</i><span><b>Drei Enden und 100 Erfolge</b>: Zwischensequenzen zwischen den Mythologien, Chroniken der 121 Götter und Tagesherausforderung</span></li>
-          <li><i>🤝</i><span><b>Verbündete im Kampf</b>: ein Held jedes Volkes, etwa Gilgamesch oder Brünhild, stellt sich mit dir dem Boss</span></li>
-          <li><i>🎙️</i><span><b>Epische Erzählstimme</b>: Der Held spricht mit Verbündeten und stellt sich jedem Boss vor dem Kampf</span></li>
         </ul>
-        <div class="soon">
-          <p><b>Das ganze Spiel ist jetzt im App Store und bei Google Play.</b> Kostenlos: der Prolog und das erste Level in Ägypten, bis zum Sieg über Sobek. Die übrigen Kapitel werden per In-App-Kauf freigeschaltet, einzeln oder alle mit dem Deicida-Pass.</p>
-          <p><b>11 Mythologien</b>, eine pro Kapitel: ägyptisch, mesopotamisch, aztekisch, Maya, Inka, keltisch, slawisch, finnisch, römisch, nordisch und zum Schluss griechisch.</p>
-        </div>
         <div class="stores">
           <a class="store" href="https://apps.apple.com/app/id6835123729" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
           <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.deicida" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
@@ -966,387 +872,120 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
       </div>
       <div class="player reveal" data-player>
         <div class="phone wide"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/deicida-barca.jpg"><source src="/media/deicida-barca.mp4" type="video/mp4"></video>
+          <video muted playsinline preload="none" poster="/media/deicida-batalha.jpg"><source src="/media/deicida-batalha.mp4" type="video/mp4"></video>
           <button class="sound" type="button" aria-label="Ton einschalten"><svg><use href="#i-muted"/></svg></button>
         </div></div>
         <div class="clips" role="group" aria-label="Wähle ein Deicida-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/deicida-barca"><img src="/media/deicida-barca.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Barke</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/deicida-julgamento"><img src="/media/deicida-julgamento.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Totengericht</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/deicida-mumias"><img src="/media/deicida-mumias.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Mumien</button>
+          <button class="clip" type="button" aria-pressed="true" data-src="/media/deicida-batalha"><img src="/media/deicida-batalha.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Kampf</button>
           <button class="clip" type="button" aria-pressed="false" data-src="/media/deicida-sobek"><img src="/media/deicida-sobek.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Sobek</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/deicida-batalha"><img src="/media/deicida-batalha.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Kampf</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/deicida-barca"><img src="/media/deicida-barca.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Barke</button>
         </div>
         <p class="credito">Musik: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
       </div>
     </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/deicida-foto-heroi.jpg" alt="Der Held mit zwei Khopesch vor der Sonnenfinsternis in der Wüste" loading="lazy"><figcaption>Der Held und die Finsternis</figcaption></figure>
-      <figure class="reveal"><img src="/media/deicida-foto-marduk.jpg" alt="Marduk, König der Götter, vor der Zikkurat, gegen den Helden und seinen Verbündeten Gilgamesch" loading="lazy"><figcaption>Marduk und Gilgamesch</figcaption></figure>
-      <figure class="reveal"><img src="/media/deicida-foto-tonatiuh.jpg" alt="Tonatiuh, die fünfte Sonne, gegen den Helden und seinen Verbündeten Xolotl, im Hintergrund die Aztekenpyramide" loading="lazy"><figcaption>Tonatiuh und Xolotl</figcaption></figure>
-      <figure class="reveal"><img src="/media/deicida-foto-sobek.jpg" alt="Sobek, der Krokodilgott, umringt von Mumien vor den Pyramiden" loading="lazy"><figcaption>Sobek, der Krokodilgott</figcaption></figure>
-      <figure class="reveal"><img src="/media/deicida-foto-morrigan.jpg" alt="Die Morrígan, Königin der Raben, im violetten Nebel des keltischen Sumpfs, gegen den Helden und seinen Verbündeten Cú Chulainn" loading="lazy"><figcaption>Die Morrígan und Cú Chulainn</figcaption></figure>
-      <figure class="reveal"><img src="/media/deicida-foto-jupiter.jpg" alt="Jupiter, der König der Götter, vor dem römischen Tempel, gegen den Helden und seinen Verbündeten Äneas" loading="lazy"><figcaption>Jupiter und Äneas</figcaption></figure>
-    </div>
-    <div class="wrap places mitos reveal">
-      <h3>Ein Gott am Ende jeder Mythologie</h3>
-      <div class="track"><div class="row"><figure><img src="/media/deicida-mito-01.jpg" alt="Kampf gegen Ra in Deicida" loading="lazy" width="260" height="146"><figcaption>Ägyptisch</figcaption></figure><figure><img src="/media/deicida-mito-02.jpg" alt="Kampf gegen Marduk in Deicida" loading="lazy" width="260" height="146"><figcaption>Mesopotamisch</figcaption></figure><figure><img src="/media/deicida-mito-03.jpg" alt="Kampf gegen Tonatiuh in Deicida" loading="lazy" width="260" height="146"><figcaption>Aztekisch</figcaption></figure><figure><img src="/media/deicida-mito-04.jpg" alt="Kampf gegen Itzamná in Deicida" loading="lazy" width="260" height="146"><figcaption>Maya</figcaption></figure><figure><img src="/media/deicida-mito-05.jpg" alt="Kampf gegen Inti in Deicida" loading="lazy" width="260" height="146"><figcaption>Inka</figcaption></figure><figure><img src="/media/deicida-mito-06.jpg" alt="Kampf gegen Die Morrígan in Deicida" loading="lazy" width="260" height="146"><figcaption>Keltisch</figcaption></figure><figure><img src="/media/deicida-mito-07.jpg" alt="Kampf gegen Perun in Deicida" loading="lazy" width="260" height="146"><figcaption>Slawisch</figcaption></figure><figure><img src="/media/deicida-mito-08.jpg" alt="Kampf gegen Louhi in Deicida" loading="lazy" width="260" height="146"><figcaption>Finnisch</figcaption></figure><figure><img src="/media/deicida-mito-09.jpg" alt="Kampf gegen Jupiter in Deicida" loading="lazy" width="260" height="146"><figcaption>Römisch</figcaption></figure><figure><img src="/media/deicida-mito-10.jpg" alt="Kampf gegen Odin in Deicida" loading="lazy" width="260" height="146"><figcaption>Nordisch</figcaption></figure><figure><img src="/media/deicida-mito-11.jpg" alt="Kampf gegen Zeus in Deicida" loading="lazy" width="260" height="146"><figcaption>Griechisch</figcaption></figure></div><div class="row" aria-hidden="true"><figure><img src="/media/deicida-mito-01.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Ägyptisch</figcaption></figure><figure><img src="/media/deicida-mito-02.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Mesopotamisch</figcaption></figure><figure><img src="/media/deicida-mito-03.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Aztekisch</figcaption></figure><figure><img src="/media/deicida-mito-04.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Maya</figcaption></figure><figure><img src="/media/deicida-mito-05.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Inka</figcaption></figure><figure><img src="/media/deicida-mito-06.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Keltisch</figcaption></figure><figure><img src="/media/deicida-mito-07.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Slawisch</figcaption></figure><figure><img src="/media/deicida-mito-08.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Finnisch</figcaption></figure><figure><img src="/media/deicida-mito-09.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Römisch</figcaption></figure><figure><img src="/media/deicida-mito-10.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Nordisch</figcaption></figure><figure><img src="/media/deicida-mito-11.jpg" alt="" loading="lazy" width="260" height="146"><figcaption>Griechisch</figcaption></figure></div></div>
-    </div>
   </section>
 
-  <!-- ================= GOLAÇO TOTAL ================= -->
-  <section class="game golaco wide flip" data-vista="jogos" id="golaco">
+  <!-- ================= JOGOS E APPS (cartões; tudo de cada um fica na página dele) ================= -->
+  <section class="vitrine" id="jogos">
     <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/golaco.png" alt="Golaço Total" width="84" height="84">
-          <div><p class="eyebrow">Neu auf dem iPhone · bald auf Android</p><h2>Golaço Total</h2></div>
-        </div>
-        <p class="tag">Futsal 5 gegen 5 in der Halle und im Sand, mit echter Steuerung ⚽🔥</p>
-        <span class="price">⚽ Neues Spiel</span><span class="price free">🚫 Ohne Werbung</span>
-        <ul class="feats"><li><i>🎮</i><span><b>Du lenkst das Team</b>: Pass, aufgeladener Schuss, Dribbling und Grätsche; wer den Pass bekommt, wird dein Spieler</span></li><li><i>🏖️</i><span><b>Halle und Sand</b>, mit Turnier der Nationalteams, Verlängerung mit Golden Goal und Elfmeterschießen</span></li><li><i>📏</i><span><b>Echte Futsal-Regeln</b>: kumulierte Fouls, Freistoß ohne Mauer und ein Torwart, der per Hand abwirft</span></li><li><i>👥</i><span><b>2 Spieler</b> an einem Handy, Kommentar, Tor-Wiederholungen und eine Version für Erwachsene mit realistischen Athleten</span></li></ul>
-        <div class="soon"><p><b>Jetzt im App Store</b>, für iPhone und iPad: das komplette Spiel, ohne Werbung und ohne In-App-Käufe. Bald auch bei Google Play.</p></div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6839199363" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <span class="store outline wait"><svg><use href="#i-play"/></svg><span><small>Bald bei</small><strong>Google Play</strong></span></span>
-        </div>
-        <a class="more" href="/de/golaco/">Alles über Golaço Total →</a>
+      <div class="vitrine-head"><p class="eyebrow">🎮 Arial Gamer</p><h2>Spiele</h2><p class="sub">Allein oder mit Freunden spielen</p></div>
+      <div class="cards">
+        <article class="card golaco" id="golaco" data-video="/media/topo/golaco-gols.mp4">
+          <div class="card-img"><img src="/media/golaco-topo-video.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/golaco.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/golaco/">Golaço Total</a></h3></div>
+            <p class="card-tag">Futsal 5 gegen 5 in der Halle und im Sand, mit echter Steuerung ⚽🔥</p>
+            <p class="card-num"><b>16</b>Nationalteams in Golaço Total</p>
+            <div class="card-pe"><span class="card-preco">⚽ Neues Spiel</span><span class="lojas"><a href="https://apps.apple.com/app/id6839199363" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card rota" id="rota" data-video="/media/topo/rota-nave.mp4">
+          <div class="card-img"><img src="/media/rota-nave.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/rota.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/rota-estelar/">Rota Estelar</a></h3></div>
+            <p class="card-tag">Flieg mit deinem Raumschiff von der Erde zum fernsten je entdeckten Planeten 🚀👾</p>
+            <p class="card-num"><b>31</b>Planeten in Rota Estelar</p>
+            <div class="card-pe"><span class="card-preco">🚀 Neues Spiel</span><span class="lojas"><a href="https://apps.apple.com/app/id6833923100" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.rotaestelar&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card volei" id="volei" data-video="/media/topo/volei-quadra-2.mp4">
+          <div class="card-img"><img src="/media/volei-topo.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/volei.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/volei-total/">Vôlei Total</a></h3></div>
+            <p class="card-tag">Arcade-Volleyball: 6:6 in der Halle und 2:2 am Strand 🏐🔥</p>
+            <p class="card-num"><b>8</b>Nationalteams in Vôlei Total</p>
+            <div class="card-pe"><span class="card-preco">🏐 Neues Spiel</span><span class="lojas"><a href="https://apps.apple.com/app/id6836941401" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.voleitotal&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card gol" id="gol" data-video="/media/topo/gol-adulta.mp4">
+          <div class="card-img"><img src="/media/gol-adulta.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/gol.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/gol-de-placa/">Gol de Placa</a></h3></div>
+            <p class="card-tag">Elfmeter und Freistöße: sei Schütze oder Torwart ⚽🧤</p>
+            <p class="card-num"><b>14</b>Kommentarsprachen in Gol de Placa</p>
+            <div class="card-pe"><span class="card-preco">⚽ Neues Spiel · Ohne Werbung</span><span class="lojas"><a href="https://apps.apple.com/app/id6823608331" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card xodo" id="xodo" data-video="/media/topo/xodo-retro-2.mp4">
+          <div class="card-img"><img src="/media/xodo-topo.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/xodo.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/xodo/">Xodó</a></h3></div>
+            <p class="card-tag">Das Schlüsselanhänger-Haustier der 90er ist zurück, mit Tieren aus Brasilien 🥚🦫</p>
+            <p class="card-num"><b>6</b>Tiere aus Brasilien in Xodó</p>
+            <div class="card-pe"><span class="card-preco">🥚 Neues Spiel</span><span class="lojas"><a href="https://apps.apple.com/app/id6836941077" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.xodo&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card esconde" id="esconde" data-video="/media/topo/esconde-lua.mp4">
+          <div class="card-img"><img src="/media/esconde-lua.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/esconde.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/esconde-esconde/">Esconde-Esconde</a></h3></div>
+            <p class="card-tag">Verstecken gegen den Computer oder einen Freund 🙈</p>
+            <p class="card-num"><b>24</b>Orte in Esconde-Esconde</p>
+            <div class="card-pe"><span class="card-preco">🙈 Ohne Werbung · für die ganze Familie</span><span class="lojas"><a href="https://apps.apple.com/app/id6819893974" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card gelada" id="gelada" data-video="/media/topo/gelada-saude.mp4">
+          <div class="card-img"><img src="/media/gelada-saude.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/gelada.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/gelada/">Gelada</a></h3></div>
+            <p class="card-tag">Bier, Cocktails und sogar Kaffee auf deinem Handy. Füll das Glas und kipp zum Trinken 🍺</p>
+            <p class="card-num"><b>100</b>Getränke in Gelada</p>
+            <div class="card-pe"><span class="card-preco">🍺 Ohne Werbung · 0 % Alkohol</span><span class="lojas"><a href="https://apps.apple.com/app/id6819882963" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
       </div>
-      <div class="player reveal" data-player>
-        <div class="phone wide"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/golaco-gol-quadra.jpg"><source src="/media/golaco-gol-quadra.mp4" type="video/mp4"></video>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Golaço Total-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/golaco-gol-quadra"><img src="/media/golaco-gol-quadra.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Tor in der Halle</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/golaco-gol-areia"><img src="/media/golaco-gol-areia.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Im Sand</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/golaco-gol-adulta"><img src="/media/golaco-gol-adulta.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Erwachsenen-Version</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/golaco-craque"><img src="/media/fotos/golaco-craque.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Mein Star</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots"><figure class="reveal"><img src="/media/golaco-quadra.jpg" alt="Futsal-Spiel in der Halle, Brasilien gegen Argentinien" loading="lazy"><figcaption>Futsal in der Halle</figcaption></figure><figure class="reveal"><img src="/media/golaco-areia.jpg" alt="Beachsoccer-Spiel 5 gegen 5" loading="lazy"><figcaption>Beachsoccer</figcaption></figure><figure class="reveal"><img src="/media/golaco-craque.jpg" alt="Bildschirm Mein Star: Name, Nummer, Haut, Haare und Statur" loading="lazy"><figcaption>Erstelle deinen Star</figcaption></figure><figure class="reveal"><img src="/media/golaco-times.jpg" alt="Auswahl des Nationalteams mit Angriff, Abwehr und Tempo" loading="lazy"><figcaption>16 Nationalteams</figcaption></figure></div>
-  </section>
-
-  <!-- ================= ROTA ESTELAR ================= -->
-  <section class="game rota wide" data-vista="jogos" id="rota">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/rota.png" alt="Rota Estelar-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Neues Spiel</p><h2>Rota Estelar</h2></div>
-        </div>
-        <p class="tag">Flieg mit deinem Raumschiff von der Erde zum fernsten je entdeckten Planeten 🚀👾</p>
-        <span class="price">🚀 Neues Spiel</span><span class="price free">🚫 Ohne Werbung</span>
-        <ul class="feats">
-          <li><i>🪐</i><span><b>31 echte Planeten</b>, vom Sonnensystem bis zu Exoplaneten</span></li>
-          <li><i>👾</i><span><b>20 Kreaturen</b> und ein Riesenboss auf jedem Planeten</span></li>
-          <li><i>🚀</i><span><b>10 Schiffe und 6 Waffen</b>, mit Schild, Drohnen und Bomben</span></li>
-          <li><i>🎙️</i><span><b>Erzähler oder Erzählerin</b> und ein leichter Modus für Kinder</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Jetzt im App Store und bei Google Play</b>, für iPhone, iPad und Android: das komplette Spiel ohne In-App-Käufe.</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6833923100" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.rotaestelar&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/rota-estelar/">Alles über Rota Estelar →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone wide"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/rota-chefe.jpg"><source src="/media/rota-chefe.mp4" type="video/mp4"></video>
-          <button class="sound" type="button" aria-label="Ton einschalten"><svg><use href="#i-muted"/></svg></button>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Rota Estelar-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/rota-chefe"><img src="/media/rota-chefe.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Riesenboss</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/rota-criaturas"><img src="/media/rota-criaturas.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Kreaturen</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/rota-ruinas"><img src="/media/rota-ruinas.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Ruinen</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/rota-meteoros"><img src="/media/rota-meteoros.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Meteore</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/rota-guardiao"><img src="/media/rota-guardiao.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Wächter</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/rota-tempestade"><img src="/media/rota-tempestade.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Gewitter</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/rota-shot-mapa.jpg" alt="Karte mit Merkur, Ceres, Jupiter, Saturn, Uranus, Neptun und Pluto" loading="lazy"><figcaption>Erkundungsroute</figcaption></figure>
-      <figure class="reveal"><img src="/media/rota-shot-hangar.jpg" alt="Hangar mit Schiffen zur Auswahl" loading="lazy"><figcaption>10 Schiffe und 6 Waffen</figcaption></figure>
-      <figure class="reveal"><img src="/media/rota-shot-catalogo.jpg" alt="Katalog der gefundenen Kreaturen" loading="lazy"><figcaption>Kreaturenkatalog</figcaption></figure>
-      <figure class="reveal"><img src="/media/rota-shot-guardiao.jpg" alt="Raumschiff gegen den Wächter, eine riesige Mondkrabbe" loading="lazy"><figcaption>Riesiger Wächter</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ================= VÔLEI TOTAL ================= -->
-  <section class="game volei wide flip" data-vista="jogos" id="volei">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/volei.png" alt="Vôlei Total-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Neues Spiel</p><h2>Vôlei Total</h2></div>
-        </div>
-        <p class="tag">Arcade-Volleyball: 6:6 in der Halle und 2:2 am Strand 🏐🔥</p>
-        <span class="price">🏐 Neues Spiel</span><span class="price free">🚫 Ohne Werbung</span>
-        <ul class="feats">
-          <li><i>🏐</i><span><b>Halle 6:6 und Strand 2:2</b>, mit Sprungaufschlag und Block</span></li>
-          <li><i>🔥</i><span><b>Super-Schmetterball</b> in Zeitlupe, mit Feuer</span></li>
-          <li><i>👥</i><span><b>2 Spieler</b> auf einem Handy und Turnier mit 8 Teams</span></li>
-          <li><i>🎙️</i><span><b>Kommentator oder Kommentatorin</b>, Fans und Wiederholung der besten Szenen</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Jetzt im App Store und bei Google Play</b>, für iPhone, iPad und Android: das komplette Spiel, ohne Werbung und ohne In-App-Käufe.</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6836941401" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.voleitotal&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/volei-total/">Alles über Vôlei Total →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone wide"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/volei-jogo-quadra-2.jpg"><source src="/media/volei-jogo-quadra-2.mp4" type="video/mp4"></video>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Vôlei Total-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/volei-jogo-quadra-2"><img src="/media/volei-jogo-quadra-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Halle 6:6</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/volei-jogo-praia-2"><img src="/media/volei-jogo-praia-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Strand 2:2</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/volei-jogo-adulta-2"><img src="/media/volei-jogo-adulta-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Realistische Spieler</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/volei-quadra.jpg" alt="Schnelles Spiel in der Halle, Brasilien gegen Samurais" loading="lazy"><figcaption>Halle 6:6</figcaption></figure>
-      <figure class="reveal"><img src="/media/volei-praia.jpg" alt="Beachvolleyball 2:2 im Sand" loading="lazy"><figcaption>Strand 2:2</figcaption></figure>
-      <figure class="reveal"><img src="/media/volei-craque.jpg" alt="Bildschirm Mein Star: Name, Nummer, Haut und Haare" loading="lazy"><figcaption>Erstelle deinen Star</figcaption></figure>
-      <figure class="reveal"><img src="/media/volei-conquistas.jpg" alt="Liste der 13 Erfolge des Spiels" loading="lazy"><figcaption>13 Erfolge</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ================= GOL DE PLACA ================= -->
-  <section class="game gol" data-vista="jogos" id="gol">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/gol.png" alt="Gol de Placa-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Neues Spiel</p><h2>Gol de Placa</h2></div>
-        </div>
-        <p class="tag">Elfmeter und Freistöße: sei Schütze oder Torwart ⚽🧤</p>
-        <span class="price">⚽ Neues Spiel · Ohne Werbung</span>
-        <ul class="feats">
-          <li><i>🌐</i><span><b>Online mit Freunden</b> und ein elastischer Torwart</span></li>
-          <li><i>🏟️</i><span><b>Nationalteams und Vereine</b>, mit realistischen Fans</span></li>
-          <li><i>🌧️</i><span><b>Regen, Schnee und Nacht</b> im Stadion</span></li>
-          <li><i>🎙️</i><span><b>Kommentar in 14 Sprachen</b> und eine Erwachsenen-Version</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>14.11. bis 13.12.:</b> Event Pokal-Elfmeter, Finalsaison 🏆</p>
-          <p><b>Neu:</b> alles im Download enthalten (Freistöße, Torwart, Teams und Turnier), ohne In-App-Käufe</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6823608331" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/gol-de-placa/">Alles über Gol de Placa →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/gol-adulta.jpg"><source src="/media/gol-adulta.mp4" type="video/mp4"></video>
-          <button class="sound" type="button" aria-label="Ton einschalten"><svg><use href="#i-muted"/></svg></button>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Gol de Placa-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/gol-adulta"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Erwachsenen-Version</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gol-penalti"><img src="/media/gol-penalti.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Elfmeter</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gol-falta-neve"><img src="/media/gol-falta-neve.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Freistoß im Schnee</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gol-defesa-chuva"><img src="/media/gol-defesa-chuva.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Parade im Regen</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gol-noite"><img src="/media/gol-noite.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Tor bei Nacht</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gol-craque"><img src="/media/gol-craque.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Mein Spieler</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/gol-shot-craque.jpg" alt="Bildschirm Mein Spieler: Haare, Schuhe, Jubel, Nummer 10 und der Name Arial auf dem Trikot" loading="lazy"><figcaption>Gestalte deinen Spieler</figcaption></figure>
-      <figure class="reveal"><img src="/media/gol-shot-gol.jpg" alt="Eine Spielerin jubelt über ein Tor bei Nacht und bekommt den Sticker Tor bei Nacht" loading="lazy"><figcaption>Tor! Und ein neuer Sticker</figcaption></figure>
-      <figure class="reveal"><img src="/media/gol-shot-falta.jpg" alt="Freistoß mit Mauer und Schnee auf dem Rasen" loading="lazy"><figcaption>Freistoß mit Mauer, im Schnee</figcaption></figure>
-      <figure class="reveal"><img src="/media/gol-shot-goleiro.jpg" alt="Torwart streckt sich im Regen" loading="lazy"><figcaption>Jetzt halt ihn!</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ================= XODÓ ================= -->
-  <section class="game xodo flip" data-vista="jogos" id="xodo">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/xodo.png" alt="Xodó-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Neues Spiel</p><h2>Xodó</h2></div>
-        </div>
-        <p class="tag">Das Schlüsselanhänger-Haustier der 90er ist zurück, mit Tieren aus Brasilien 🥚🦫</p>
-        <span class="price">🥚 Neues Spiel</span><span class="price free">🚫 Ohne Werbung</span>
-        <ul class="feats">
-          <li><i>🦫</i><span><b>6 Tiere aus Brasilien</b>: Wasserschwein, Löwenäffchen, Gürteltier, Ara, Flussdelfin und Ameisenbär</span></li>
-          <li><i>⏰</i><span><b>Echtzeit</b>, auch wenn die App geschlossen ist</span></li>
-          <li><i>💚</i><span><b>Es stirbt nie</b>: perfekt für Kinder</span></li>
-          <li><i>🎮</i><span><b>Minispiele und Album</b>, mit 18 Formen zum Entdecken</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Jetzt im App Store und bei Google Play</b>, für iPhone, iPad und Android: das komplette Spiel, ohne Werbung und ohne In-App-Käufe.</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6836941077" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.xodo&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/xodo/">Alles über Xodó →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/xodo-jogo-retro-2.jpg"><source src="/media/xodo-jogo-retro-2.mp4" type="video/mp4"></video>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Xodó-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/xodo-jogo-retro-2"><img src="/media/xodo-jogo-retro-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Retro</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/xodo-jogo-minijogo-2"><img src="/media/xodo-jogo-minijogo-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Minispiel</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/xodo-jogo-moderno-2"><img src="/media/xodo-jogo-moderno-2.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Modern</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/xodo-retro-en.jpg" alt="Retro-Ei mit grünem LCD-Display und den Tasten A, B und C" loading="lazy"><figcaption>Retro-Look</figcaption></figure>
-      <figure class="reveal"><img src="/media/xodo-minijogos-en.jpg" alt="Spielmenü mit den Minispielen Welche Richtung?, Stammsprung und Obstfang" loading="lazy"><figcaption>3 Minispiele</figcaption></figure>
-      <figure class="reveal"><img src="/media/xodo-album-en.jpg" alt="Album mit den 18 Tierformen zum Entdecken" loading="lazy"><figcaption>Tieralbum</figcaption></figure>
-      <figure class="reveal"><img src="/media/xodo-inicio-en.jpg" alt="Startbildschirm: Wähle zwischen Retro- und Modern-Look" loading="lazy"><figcaption>Retro oder modern</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ================= ESCONDE-ESCONDE ================= -->
-  <section class="game esconde" data-vista="jogos" id="esconde">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/esconde.png" alt="Esconde-Esconde-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Für die Familie</p><h2>Esconde-Esconde</h2></div>
-        </div>
-        <p class="tag">Verstecken gegen den Computer oder einen Freund 🙈</p>
-        <span class="price">🙈 Ohne Werbung · für die ganze Familie</span>
-        <ul class="feats">
-          <li><i>🌐</i><span><b>Online mit Freunden</b>, jeder auf seinem Handy, mit Raumcode</span></li>
-          <li><i>🗺️</i><span><b>24 Orte</b>: Strand, Gletscher, Piratenschiff, Raumstation…</span></li>
-          <li><i>📡</i><span><b>Heiß-oder-kalt-Radar</b>, ganz wie du willst</span></li>
-          <li><i>🦆</i><span><b>Modus für die Kleinen</b> und ein Erzähler, der alles kommentiert</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Neu:</b> alle 24 Orte im Download enthalten, ohne In-App-Käufe</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6819893974" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/esconde-esconde/">Alles über Esconde-Esconde →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/esconde-lua.jpg"><source src="/media/esconde-lua.mp4" type="video/mp4"></video>
-          <button class="sound" type="button" aria-label="Ton einschalten"><svg><use href="#i-muted"/></svg></button>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Esconde-Esconde-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/esconde-lua"><img src="/media/esconde-lua.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Auf dem Mond</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/esconde-maquina"><img src="/media/esconde-maquina.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Gegen den Computer</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/esconde-pirata"><img src="/media/esconde-pirata.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Piratenschiff</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/esconde-geleira"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Gletscher</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/esconde-dia-noite"><img src="/media/esconde-dia-noite.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Tag und Nacht</button>
-        </div>
-      </div>
-    </div>
-    <div class="places reveal">
-      <div class="wrap"><h3>Verstecke bei Tag und bei Nacht</h3></div>
-      <div class="track"><div class="row"><figure><img src="/media/lugares/casa-dia.jpg" alt="Haus bei Tag" loading="lazy" width="150" height="219"><figcaption>🏠 Haus</figcaption></figure><figure><img src="/media/lugares/praia-dia.jpg" alt="Strand bei Tag" loading="lazy" width="150" height="219"><figcaption>🏖️ Strand</figcaption></figure><figure><img src="/media/lugares/sitio-dia.jpg" alt="Bauernhof bei Tag" loading="lazy" width="150" height="219"><figcaption>🐄 Bauernhof</figcaption></figure><figure><img src="/media/lugares/acamp-dia.jpg" alt="Zeltplatz bei Tag" loading="lazy" width="150" height="219"><figcaption>⛺ Zeltplatz</figcaption></figure><figure><img src="/media/lugares/geleira-dia.jpg" alt="Gletscher bei Tag" loading="lazy" width="150" height="219"><figcaption>🏔️ Gletscher</figcaption></figure><figure><img src="/media/lugares/parque-dia.jpg" alt="Freizeitpark bei Tag" loading="lazy" width="150" height="219"><figcaption>🎡 Freizeitpark</figcaption></figure><figure><img src="/media/lugares/escola-dia.jpg" alt="Schule bei Tag" loading="lazy" width="150" height="219"><figcaption>🏫 Schule</figcaption></figure><figure><img src="/media/lugares/navio-dia.jpg" alt="Piratenschiff bei Tag" loading="lazy" width="150" height="219"><figcaption>🏴‍☠️ Piratenschiff</figcaption></figure><figure><img src="/media/lugares/espaco-dia.jpg" alt="Raumstation bei Tag" loading="lazy" width="150" height="219"><figcaption>🚀 Raumstation</figcaption></figure><figure><img src="/media/lugares/halloween-dia.jpg" alt="Spukhaus bei Tag" loading="lazy" width="150" height="219"><figcaption>🎃 Spukhaus</figcaption></figure><figure><img src="/media/lugares/natal-dia.jpg" alt="Weihnachtsdorf bei Tag" loading="lazy" width="150" height="219"><figcaption>🎅 Weihnachtsdorf</figcaption></figure><figure><img src="/media/lugares/fundomar-dia.jpg" alt="Unter Wasser bei Tag" loading="lazy" width="150" height="219"><figcaption>🐠 Unter Wasser</figcaption></figure><figure><img src="/media/lugares/castelo-dia.jpg" alt="Burg bei Tag" loading="lazy" width="150" height="219"><figcaption>🏰 Burg</figcaption></figure><figure><img src="/media/lugares/dinos-dia.jpg" alt="Dinoland bei Tag" loading="lazy" width="150" height="219"><figcaption>🦕 Dinoland</figcaption></figure><figure><img src="/media/lugares/circo-dia.jpg" alt="Zirkus bei Tag" loading="lazy" width="150" height="219"><figcaption>🎪 Zirkus</figcaption></figure><figure><img src="/media/lugares/mercado-dia.jpg" alt="Supermarkt bei Tag" loading="lazy" width="150" height="219"><figcaption>🛒 Supermarkt</figcaption></figure><figure><img src="/media/lugares/museu-dia.jpg" alt="Museum bei Tag" loading="lazy" width="150" height="219"><figcaption>🏛️ Museum</figcaption></figure><figure><img src="/media/lugares/deserto-dia.jpg" alt="Wüste und Pyramiden bei Tag" loading="lazy" width="150" height="219"><figcaption>🐪 Wüste und Pyramiden</figcaption></figure><figure><img src="/media/lugares/ferias-dia.jpg" alt="Sommerferien bei Tag" loading="lazy" width="150" height="219"><figcaption>🍉 Sommerferien</figcaption></figure><figure><img src="/media/lugares/zoo-dia.jpg" alt="Zoo bei Tag" loading="lazy" width="150" height="219"><figcaption>🦁 Zoo</figcaption></figure><figure><img src="/media/lugares/doces-dia.jpg" alt="Süßigkeitenland bei Tag" loading="lazy" width="150" height="219"><figcaption>🍭 Süßigkeitenland</figcaption></figure><figure><img src="/media/lugares/cidade-dia.jpg" alt="Stadt bei Tag" loading="lazy" width="150" height="219"><figcaption>🚂 Stadt</figcaption></figure><figure><img src="/media/lugares/estadio-dia.jpg" alt="Fußballstadion bei Tag" loading="lazy" width="150" height="219"><figcaption>⚽ Fußballstadion</figcaption></figure><figure><img src="/media/lugares/aeroporto-dia.jpg" alt="Flughafen bei Tag" loading="lazy" width="150" height="219"><figcaption>✈️ Flughafen</figcaption></figure></div><div class="row" aria-hidden="true"><figure><img src="/media/lugares/casa-dia.jpg" alt="Haus bei Tag" loading="lazy" width="150" height="219"><figcaption>🏠 Haus</figcaption></figure><figure><img src="/media/lugares/praia-dia.jpg" alt="Strand bei Tag" loading="lazy" width="150" height="219"><figcaption>🏖️ Strand</figcaption></figure><figure><img src="/media/lugares/sitio-dia.jpg" alt="Bauernhof bei Tag" loading="lazy" width="150" height="219"><figcaption>🐄 Bauernhof</figcaption></figure><figure><img src="/media/lugares/acamp-dia.jpg" alt="Zeltplatz bei Tag" loading="lazy" width="150" height="219"><figcaption>⛺ Zeltplatz</figcaption></figure><figure><img src="/media/lugares/geleira-dia.jpg" alt="Gletscher bei Tag" loading="lazy" width="150" height="219"><figcaption>🏔️ Gletscher</figcaption></figure><figure><img src="/media/lugares/parque-dia.jpg" alt="Freizeitpark bei Tag" loading="lazy" width="150" height="219"><figcaption>🎡 Freizeitpark</figcaption></figure><figure><img src="/media/lugares/escola-dia.jpg" alt="Schule bei Tag" loading="lazy" width="150" height="219"><figcaption>🏫 Schule</figcaption></figure><figure><img src="/media/lugares/navio-dia.jpg" alt="Piratenschiff bei Tag" loading="lazy" width="150" height="219"><figcaption>🏴‍☠️ Piratenschiff</figcaption></figure><figure><img src="/media/lugares/espaco-dia.jpg" alt="Raumstation bei Tag" loading="lazy" width="150" height="219"><figcaption>🚀 Raumstation</figcaption></figure><figure><img src="/media/lugares/halloween-dia.jpg" alt="Spukhaus bei Tag" loading="lazy" width="150" height="219"><figcaption>🎃 Spukhaus</figcaption></figure><figure><img src="/media/lugares/natal-dia.jpg" alt="Weihnachtsdorf bei Tag" loading="lazy" width="150" height="219"><figcaption>🎅 Weihnachtsdorf</figcaption></figure><figure><img src="/media/lugares/fundomar-dia.jpg" alt="Unter Wasser bei Tag" loading="lazy" width="150" height="219"><figcaption>🐠 Unter Wasser</figcaption></figure><figure><img src="/media/lugares/castelo-dia.jpg" alt="Burg bei Tag" loading="lazy" width="150" height="219"><figcaption>🏰 Burg</figcaption></figure><figure><img src="/media/lugares/dinos-dia.jpg" alt="Dinoland bei Tag" loading="lazy" width="150" height="219"><figcaption>🦕 Dinoland</figcaption></figure><figure><img src="/media/lugares/circo-dia.jpg" alt="Zirkus bei Tag" loading="lazy" width="150" height="219"><figcaption>🎪 Zirkus</figcaption></figure><figure><img src="/media/lugares/mercado-dia.jpg" alt="Supermarkt bei Tag" loading="lazy" width="150" height="219"><figcaption>🛒 Supermarkt</figcaption></figure><figure><img src="/media/lugares/museu-dia.jpg" alt="Museum bei Tag" loading="lazy" width="150" height="219"><figcaption>🏛️ Museum</figcaption></figure><figure><img src="/media/lugares/deserto-dia.jpg" alt="Wüste und Pyramiden bei Tag" loading="lazy" width="150" height="219"><figcaption>🐪 Wüste und Pyramiden</figcaption></figure><figure><img src="/media/lugares/ferias-dia.jpg" alt="Sommerferien bei Tag" loading="lazy" width="150" height="219"><figcaption>🍉 Sommerferien</figcaption></figure><figure><img src="/media/lugares/zoo-dia.jpg" alt="Zoo bei Tag" loading="lazy" width="150" height="219"><figcaption>🦁 Zoo</figcaption></figure><figure><img src="/media/lugares/doces-dia.jpg" alt="Süßigkeitenland bei Tag" loading="lazy" width="150" height="219"><figcaption>🍭 Süßigkeitenland</figcaption></figure><figure><img src="/media/lugares/cidade-dia.jpg" alt="Stadt bei Tag" loading="lazy" width="150" height="219"><figcaption>🚂 Stadt</figcaption></figure><figure><img src="/media/lugares/estadio-dia.jpg" alt="Fußballstadion bei Tag" loading="lazy" width="150" height="219"><figcaption>⚽ Fußballstadion</figcaption></figure><figure><img src="/media/lugares/aeroporto-dia.jpg" alt="Flughafen bei Tag" loading="lazy" width="150" height="219"><figcaption>✈️ Flughafen</figcaption></figure></div></div>
-      <div class="track rev"><div class="row"><figure><img src="/media/lugares/casa-noite.jpg" alt="Haus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏠 Haus</figcaption></figure><figure><img src="/media/lugares/praia-noite.jpg" alt="Strand bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏖️ Strand</figcaption></figure><figure><img src="/media/lugares/sitio-noite.jpg" alt="Bauernhof bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐄 Bauernhof</figcaption></figure><figure><img src="/media/lugares/acamp-noite.jpg" alt="Zeltplatz bei Nacht" loading="lazy" width="150" height="219"><figcaption>⛺ Zeltplatz</figcaption></figure><figure><img src="/media/lugares/geleira-noite.jpg" alt="Gletscher bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏔️ Gletscher</figcaption></figure><figure><img src="/media/lugares/parque-noite.jpg" alt="Freizeitpark bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎡 Freizeitpark</figcaption></figure><figure><img src="/media/lugares/escola-noite.jpg" alt="Schule bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏫 Schule</figcaption></figure><figure><img src="/media/lugares/navio-noite.jpg" alt="Piratenschiff bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏴‍☠️ Piratenschiff</figcaption></figure><figure><img src="/media/lugares/espaco-noite.jpg" alt="Raumstation bei Nacht" loading="lazy" width="150" height="219"><figcaption>🚀 Raumstation</figcaption></figure><figure><img src="/media/lugares/halloween-noite.jpg" alt="Spukhaus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎃 Spukhaus</figcaption></figure><figure><img src="/media/lugares/natal-noite.jpg" alt="Weihnachtsdorf bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎅 Weihnachtsdorf</figcaption></figure><figure><img src="/media/lugares/fundomar-noite.jpg" alt="Unter Wasser bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐠 Unter Wasser</figcaption></figure><figure><img src="/media/lugares/castelo-noite.jpg" alt="Burg bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏰 Burg</figcaption></figure><figure><img src="/media/lugares/dinos-noite.jpg" alt="Dinoland bei Nacht" loading="lazy" width="150" height="219"><figcaption>🦕 Dinoland</figcaption></figure><figure><img src="/media/lugares/circo-noite.jpg" alt="Zirkus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎪 Zirkus</figcaption></figure><figure><img src="/media/lugares/mercado-noite.jpg" alt="Supermarkt bei Nacht" loading="lazy" width="150" height="219"><figcaption>🛒 Supermarkt</figcaption></figure><figure><img src="/media/lugares/museu-noite.jpg" alt="Museum bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏛️ Museum</figcaption></figure><figure><img src="/media/lugares/deserto-noite.jpg" alt="Wüste und Pyramiden bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐪 Wüste und Pyramiden</figcaption></figure><figure><img src="/media/lugares/ferias-noite.jpg" alt="Sommerferien bei Nacht" loading="lazy" width="150" height="219"><figcaption>🍉 Sommerferien</figcaption></figure><figure><img src="/media/lugares/zoo-noite.jpg" alt="Zoo bei Nacht" loading="lazy" width="150" height="219"><figcaption>🦁 Zoo</figcaption></figure><figure><img src="/media/lugares/doces-noite.jpg" alt="Süßigkeitenland bei Nacht" loading="lazy" width="150" height="219"><figcaption>🍭 Süßigkeitenland</figcaption></figure><figure><img src="/media/lugares/cidade-noite.jpg" alt="Stadt bei Nacht" loading="lazy" width="150" height="219"><figcaption>🚂 Stadt</figcaption></figure><figure><img src="/media/lugares/estadio-noite.jpg" alt="Fußballstadion bei Nacht" loading="lazy" width="150" height="219"><figcaption>⚽ Fußballstadion</figcaption></figure><figure><img src="/media/lugares/aeroporto-noite.jpg" alt="Flughafen bei Nacht" loading="lazy" width="150" height="219"><figcaption>✈️ Flughafen</figcaption></figure></div><div class="row" aria-hidden="true"><figure><img src="/media/lugares/casa-noite.jpg" alt="Haus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏠 Haus</figcaption></figure><figure><img src="/media/lugares/praia-noite.jpg" alt="Strand bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏖️ Strand</figcaption></figure><figure><img src="/media/lugares/sitio-noite.jpg" alt="Bauernhof bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐄 Bauernhof</figcaption></figure><figure><img src="/media/lugares/acamp-noite.jpg" alt="Zeltplatz bei Nacht" loading="lazy" width="150" height="219"><figcaption>⛺ Zeltplatz</figcaption></figure><figure><img src="/media/lugares/geleira-noite.jpg" alt="Gletscher bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏔️ Gletscher</figcaption></figure><figure><img src="/media/lugares/parque-noite.jpg" alt="Freizeitpark bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎡 Freizeitpark</figcaption></figure><figure><img src="/media/lugares/escola-noite.jpg" alt="Schule bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏫 Schule</figcaption></figure><figure><img src="/media/lugares/navio-noite.jpg" alt="Piratenschiff bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏴‍☠️ Piratenschiff</figcaption></figure><figure><img src="/media/lugares/espaco-noite.jpg" alt="Raumstation bei Nacht" loading="lazy" width="150" height="219"><figcaption>🚀 Raumstation</figcaption></figure><figure><img src="/media/lugares/halloween-noite.jpg" alt="Spukhaus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎃 Spukhaus</figcaption></figure><figure><img src="/media/lugares/natal-noite.jpg" alt="Weihnachtsdorf bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎅 Weihnachtsdorf</figcaption></figure><figure><img src="/media/lugares/fundomar-noite.jpg" alt="Unter Wasser bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐠 Unter Wasser</figcaption></figure><figure><img src="/media/lugares/castelo-noite.jpg" alt="Burg bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏰 Burg</figcaption></figure><figure><img src="/media/lugares/dinos-noite.jpg" alt="Dinoland bei Nacht" loading="lazy" width="150" height="219"><figcaption>🦕 Dinoland</figcaption></figure><figure><img src="/media/lugares/circo-noite.jpg" alt="Zirkus bei Nacht" loading="lazy" width="150" height="219"><figcaption>🎪 Zirkus</figcaption></figure><figure><img src="/media/lugares/mercado-noite.jpg" alt="Supermarkt bei Nacht" loading="lazy" width="150" height="219"><figcaption>🛒 Supermarkt</figcaption></figure><figure><img src="/media/lugares/museu-noite.jpg" alt="Museum bei Nacht" loading="lazy" width="150" height="219"><figcaption>🏛️ Museum</figcaption></figure><figure><img src="/media/lugares/deserto-noite.jpg" alt="Wüste und Pyramiden bei Nacht" loading="lazy" width="150" height="219"><figcaption>🐪 Wüste und Pyramiden</figcaption></figure><figure><img src="/media/lugares/ferias-noite.jpg" alt="Sommerferien bei Nacht" loading="lazy" width="150" height="219"><figcaption>🍉 Sommerferien</figcaption></figure><figure><img src="/media/lugares/zoo-noite.jpg" alt="Zoo bei Nacht" loading="lazy" width="150" height="219"><figcaption>🦁 Zoo</figcaption></figure><figure><img src="/media/lugares/doces-noite.jpg" alt="Süßigkeitenland bei Nacht" loading="lazy" width="150" height="219"><figcaption>🍭 Süßigkeitenland</figcaption></figure><figure><img src="/media/lugares/cidade-noite.jpg" alt="Stadt bei Nacht" loading="lazy" width="150" height="219"><figcaption>🚂 Stadt</figcaption></figure><figure><img src="/media/lugares/estadio-noite.jpg" alt="Fußballstadion bei Nacht" loading="lazy" width="150" height="219"><figcaption>⚽ Fußballstadion</figcaption></figure><figure><img src="/media/lugares/aeroporto-noite.jpg" alt="Flughafen bei Nacht" loading="lazy" width="150" height="219"><figcaption>✈️ Flughafen</figcaption></figure></div></div>
-    </div>
-  </section>
-
-  <!-- ================= GELADA ================= -->
-  <section class="game gelada flip" data-vista="jogos" id="gelada">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/gelada.png" alt="Gelada-Symbol" width="84" height="84">
-          <div><p class="eyebrow">Virtuelle Getränke</p><h2>Gelada</h2></div>
-        </div>
-        <p class="tag">Bier, Cocktails und sogar Kaffee auf deinem Handy. Füll das Glas und kipp zum Trinken 🍺</p>
-        <span class="price">🍺 Ohne Werbung · 0 % Alkohol</span>
-        <ul class="feats">
-          <li><i>🍹</i><span><b>100 Getränke</b>: Biere, Weine, Cocktails und Kaffees</span></li>
-          <li><i>🧑‍🍳</i><span><b>Sprechender Barkeeper</b> und eine Note von 0 bis 10 für deine Mischung</span></li>
-          <li><i>⭐</i><span><b>Drink des Tages</b>: jeden Tag ein neues Rezept</span></li>
-          <li><i>📱</i><span><b>Kipp dein Handy</b> und trink wirklich, ohne Alkohol</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Im Dezember:</b> Weihnachtsedition mit Eierlikör und Punsch 🎄</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6819882963" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/gelada/">Alles über Gelada →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/gelada-saude.jpg"><source src="/media/gelada-saude.mp4" type="video/mp4"></video>
-          <button class="sound" type="button" aria-label="Ton einschalten"><svg><use href="#i-muted"/></svg></button>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Gelada-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/gelada-saude"><img src="/media/gelada-saude.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Prost!</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gelada-cuba-libre"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Glatte 10</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gelada-caipirinha"><img src="/media/gelada-caipirinha.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Caipirinha</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/gelada-talhou"><img src="/media/gelada-talhou.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Geronnen!</button>
-        </div>
+      <div class="vitrine-head apps" id="apps"><p class="eyebrow">📱 Arial Gamer</p><h2>Apps</h2></div>
+      <div class="cards apps">
+        <article class="card turma" id="turma" data-video="/media/topo/turma.mp4">
+          <div class="card-img"><img src="/media/turma-topo.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/turma.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/turma/">Turma Arial</a></h3></div>
+            <p class="card-tag">Die kostenlose App von Arial Gamer für deine Clique: Teams auslosen, den Spielstand führen und von jedem unserer Spiele eine Kostprobe spielen.</p>
+            <p class="card-num"><b>8</b>Bereiche in der Gratis-App Turma Arial</p>
+            <div class="card-pe"><span class="card-preco">⭐ Kostenlos</span><span class="lojas"><a href="https://apps.apple.com/app/id6839198223" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.turma&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
+        <article class="card acervo" id="acervo" data-video="/media/fotos/acervo-colecao.mp4">
+          <div class="card-img"><img src="/media/fotos/acervo-colecao.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/acervo.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/de/acervo/">Acervo</a></h3></div>
+            <p class="card-tag">Der Katalog deiner Sammlung, mit dem Wert jedes Objekts ⌚🪙</p>
+            <div class="card-pe"><span class="card-preco">📦 Kostenlos starten · 🚫 Ohne Werbung</span><span class="lojas"><a href="https://apps.apple.com/app/id6832553837" target="_blank" rel="noopener" aria-label="App Store"><svg><use href="#i-apple"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=de" target="_blank" rel="noopener" aria-label="Google Play"><svg><use href="#i-play"/></svg></a></span></div>
+            <span class="ver" aria-hidden="true">Zum Spiel →</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= APLICATIVOS ================= -->
-  <div class="divisao" id="apps" data-vista="apps"><div class="wrap"><p class="eyebrow">📱 Arial Gamer</p><h2>Apps</h2><p class="sub">Um deine Sammlung zu ordnen</p></div></div>
-
-  <!-- ================= ACERVO ================= -->
-  <section class="game acervo flip" data-vista="apps" id="acervo">
-    <div class="wrap">
-      <div class="info reveal">
-        <div class="head">
-          <img src="/acervo.png" alt="Symbol von Acervo: Deine Sammlung" width="84" height="84">
-          <div><p class="eyebrow">App · neu</p><h2>Acervo: Deine Sammlung</h2></div>
-        </div>
-        <p class="tag">Der Katalog deiner Sammlung, mit dem Wert jedes Objekts ⌚🪙</p>
-        <span class="price">📦 Kostenlos starten · 🚫 Ohne Werbung</span>
-        <ul class="feats">
-          <li><i>📸</i><span><b>Mit Fotos erfassen</b>: Uhren, Münzen, Karten, Schallplatten und mehr</span></li>
-          <li><i>✨</i><span><b>Erkennung anhand der Fotos</b> mit KI (Premium; einmal im kostenlosen Tarif)</span></li>
-          <li><i>💰</i><span><b>Was es auf dem Gebrauchtmarkt wert ist</b>, in deinem Land und deiner Währung</span></li>
-          <li><i>☁️</i><span><b>In der Cloud und offline</b>, mit Bericht und Tabelle</span></li>
-        </ul>
-        <div class="soon">
-          <p><b>Kostenlos:</b> 1 Objekt mit bis zu 3 Fotos, Bericht, Cloud, 1 Erkennung per Foto und 1 vollständige Bewertung. <b>Premium:</b> unbegrenzt viele Objekte, bis zu 20 Fotos und alle KI-Bewertungen, monatlich oder jährlich (7 Tage gratis beim Jahresabo).</p>
-          <p><b>Neu in Version 1.1:</b> 8 Sprachen, Sammler deines Modells finden und ein Objekt per Link teilen 🔎🔗</p>
-        </div>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6832553837" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=de" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>Jetzt bei</small><strong>Google Play</strong></span></a>
-        </div>
-        <a class="more" href="/de/acervo/">Alles über Acervo →</a>
-      </div>
-      <div class="player reveal" data-player>
-        <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/fotos/acervo-colecao.jpg"><source src="/media/fotos/acervo-colecao.mp4" type="video/mp4"></video>
-        </div></div>
-        <div class="clips" role="group" aria-label="Wähle ein Acervo-Video">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/fotos/acervo-colecao"><img src="/media/fotos/acervo-colecao.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Sammlung</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/acervo-detalhe"><img src="/media/fotos/acervo-detalhe.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Was es wert ist</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/acervo-identificar"><img src="/media/fotos/acervo-identificar.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Erkennen</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/acervo-relatorio"><img src="/media/fotos/acervo-relatorio.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Bericht</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap shots">
-      <figure class="reveal"><img src="/media/acervo-shot-detalhe-de.jpg" alt="Uhrendetails mit Mindest-, typischem und Höchstpreis" loading="lazy"><figcaption>Was jedes Objekt wert ist</figcaption></figure>
-      <figure class="reveal"><img src="/media/acervo-shot-identificar-de.jpg" alt="Erkennung anhand der Fotos füllt Name, Modell und Jahr aus" loading="lazy"><figcaption>Anhand der Fotos erkennen</figcaption></figure>
-      <figure class="reveal"><img src="/media/acervo-shot-relatorio-de.jpg" alt="Bericht mit Gesamtwert und Wertzuwachs" loading="lazy"><figcaption>Bericht der Sammlung</figcaption></figure>
-      <figure class="reveal"><img src="/media/acervo-shot-colecao-de.jpg" alt="Acervo: Uhrensammlung mit geschätztem Gesamtwert" loading="lazy"><figcaption>Alles geordnet</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ================= REDES ================= -->
   <section class="social" id="siga">
     <div class="wrap">
       <div class="card reveal">
@@ -1391,9 +1030,9 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
           <div class="nums"><div class="num"><strong>8</strong><span>Spiele</span></div><div class="num"><strong>2</strong><span>Apps: Turma Arial und Acervo</span></div><div class="num"><strong>8</strong><span>Sprachen</span></div><div class="num"><strong>0</strong><span>Werbung</span></div></div>
         </div>
         <ul class="promessas"><li><b>🚫 Keine Werbung</b>In keinem Spiel, niemals.</li><li><b>🔒 Keine Datensammlung</b>Unsere Spiele brauchen keine Anmeldung und speichern keine persönlichen Daten.</li><li><b>💳 Klare Preise</b>Du siehst den Preis vor dem Download. Ohne Tricks.</li><li><b>🌎 8 Sprachen</b>Deutsch, Englisch, Portugiesisch, Spanisch, Französisch, Italienisch, Japanisch und Chinesisch.</li></ul>
-        <h3>Was jedes Spiel kostet</h3>
+        <details class="precos-box"><summary>Was jedes Spiel kostet</summary>
         <table class="precos"><thead><tr><th>Spiel</th><th>Preis</th><th>Wo spielen</th><th>Datenschutz</th></tr></thead><tbody><tr><td><a href="/de/turma/">Turma Arial</a></td><td class="pr">Kostenlos</td><td class="pf">iPhone, iPad und Android. Ohne Werbung und ohne Käufe.</td><td class="pv"><a href="/turma-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/deicida/">Deicida</a></td><td class="pr">Kostenlos + Kapitel</td><td class="pf">iPhone, iPad und Android. Kostenlos: Prolog und Level 1 (Sobek). Kapitel einzeln (je 1,99 US$) oder der Deicida-Pass mit allen 11 (13,99 US$).</td><td class="pv"><a href="/deicida-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/golaco/">Golaço Total</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone und iPad; Android bald. Vollversion, ohne In-App-Käufe.</td><td class="pv"><a href="/golaco-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/rota-estelar/">Rota Estelar</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Vollversion, keine In-App-Käufe.</td><td class="pv"><a href="/rota-estelar-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/volei-total/">Vôlei Total</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Vollversion, keine In-App-Käufe.</td><td class="pv"><a href="/volei-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/gol-de-placa/">Gol de Placa</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Alles freigeschaltet, keine In-App-Käufe.</td><td class="pv"><a href="/gol-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/xodo/">Xodó</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Vollversion, keine In-App-Käufe.</td><td class="pv"><a href="/xodo-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/esconde-esconde/">Esconde-Esconde</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Alle 24 Orte frei, keine In-App-Käufe.</td><td class="pv"><a href="/esconde-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/gelada/">Gelada</a></td><td class="pr">Einmalkauf</td><td class="pf">iPhone, iPad und Android. Keine In-App-Käufe.</td><td class="pv"><a href="/gelada-privacidade/#de">Richtlinie</a></td></tr><tr><td><a href="/de/acervo/">Acervo</a></td><td class="pr">Kostenlos</td><td class="pf">iPhone und Android. Optionales Premium-Abo, mit 7 Tagen gratis beim Jahresabo.</td><td class="pv"><a href="/acervo/privacidade/#de">Richtlinie</a></td></tr></tbody></table>
-        <p class="nota">Der App Store und Google Play zeigen den genauen Preis in deiner Landeswährung.</p>
+        <p class="nota">Der App Store und Google Play zeigen den genauen Preis in deiner Landeswährung.</p></details>
         <h3>Überzeug dich selbst</h3>
         <div class="confia">
           <a class="btn ghost" href="https://apps.apple.com/de/developer/renato-nogueira/id6819882965" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Unsere Spiele im App Store</a>
@@ -1532,44 +1171,6 @@ body:not(.no-js):not(.vista-apps) [data-vista="apps"], body.vista-apps [data-vis
 document.body.classList.remove('no-js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Abas Jogos | Aplicativos: mostra só os jogos (padrão) ou só os aplicativos; redes, apoie e comentários aparecem nas duas
-const abas = [...document.querySelectorAll('.abas a')];
-let vista = 'jogos';
-const vistaDe = (id) => {
-  if (id === 'jogos' || id === 'apps') return id;
-  const el = id && document.getElementById(id);
-  const v = el && el.closest('[data-vista]');
-  return v ? v.dataset.vista : null;
-};
-const mostrar = (v) => {
-  vista = v;
-  document.body.classList.toggle('vista-apps', v === 'apps');
-  abas.forEach((a) => (a.dataset.aba === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  dispatchEvent(new Event('vista'));
-};
-document.addEventListener('click', (ev) => {
-  const a = ev.target.closest('a[href^="#"]');
-  if (!a) return;
-  const v = vistaDe(decodeURIComponent(a.getAttribute('href').slice(1)));
-  if (a.dataset.aba) {  // troca de aba sem pular na página
-    ev.preventDefault();
-    if (v !== vista) mostrar(v);
-    history.replaceState(null, '', v === 'apps' ? '#apps' : location.pathname + location.search);
-  } else if (v && v !== vista) mostrar(v);  // link para um jogo ou para o Acervo: troca de aba e o navegador rola até lá
-});
-const abrirHash = () => {
-  const id = decodeURIComponent(location.hash.slice(1));
-  const v = vistaDe(id);
-  if (!v || v === vista) return;
-  mostrar(v);
-  requestAnimationFrame(() => {
-    if (id === 'apps') scrollTo(0, 0);
-    else { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
-  });
-};
-addEventListener('hashchange', abrirHash);
-abrirHash();
-
 // Barra do topo fica sólida ao rolar
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('solid', scrollY > 20);
@@ -1689,5 +1290,6 @@ if (fale) fale.addEventListener('submit', async (ev) => {
 <script src="/voo.js" defer></script>
 <script src="/galeria.js" defer></script>
 <script src="/mascote.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>
