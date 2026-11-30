@@ -87,7 +87,7 @@ for lg in LS:
     m = re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2[^"]*">', s)
     s = s[:m.end()] + nl_em(s, m.end()) + '<link rel="stylesheet" href="/mascote.css">' + s[m.end():]
     i = s.index('<ul id="nav-menu">'); j = s.index('<li><a href="#turma">', i)
-    s = s[:j] + f'<li><a href="#mascote">{HOME[lg]["menu"]}</a></li>' + nl_em(s, i) + "      " + s[j:]
+    s = s[:j] + f'<li><a href="/{lg}/mascote/">{HOME[lg]["menu"]}</a></li>' + nl_em(s, i) + "      " + s[j:]
     i = s.index('      <div class="fan"'); nl = nl_em(s, i)
     k = s.index("</section>", i); w = s.rindex("    </div>", i, k)
     s = s[:i] + '      <div class="lado">' + nl + '      <div class="mascote-topo" data-mascote></div>' + nl + s[i:w] + "      </div>" + nl + s[w:]

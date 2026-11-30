@@ -122,7 +122,7 @@ def menu(s, lg, D, nl):
     novo = (f'<ul id="nav-menu">{nl}'
             f'{ind}<li class="drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="menu-jogos">🎮 {jogos_txt}</button>{nl}'
             f'{ind}  <ul class="sub" id="menu-jogos">{sub}{nl}{ind}  </ul>{nl}{ind}</li>{nl}'
-            f'{ind}<li><a href="#mascote">{MASC_MENU[lg]}</a></li>{nl}'
+            f'{ind}<li><a href="{"/" if lg == "pt" else f"/{lg}/"}mascote/">{MASC_MENU[lg]}</a></li>{nl}'
             f'{ind}<li><a href="#sobre">{sobre}</a></li>{nl}'
             f'{ind}<li><a href="#apoie">{apoie}</a></li>{nl}'
             f'{ind}{redes}{nl}    </ul>')
