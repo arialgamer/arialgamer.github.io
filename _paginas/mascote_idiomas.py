@@ -76,7 +76,7 @@ def secao(lg, nl):
               f'      <h2>{h["h2"]}</h2>',
               f'      <p class="sub">{h["sub"]}</p>',
               f'      <div class="masc-videos">']
-    linhas += [f'        <button class="masc-card" type="button" data-mascote-video="{k}"><img src="/media/mascote/{k}.jpg" alt="" loading="lazy" width="540" height="960"><span>{r}</span></button>' for k, r in cards]
+    linhas += [f'        <button class="masc-card" type="button" data-mascote-video="{k}"><img src="/media/mascote/{"" if lg not in ("en", "es") else lg + "/"}{k}.jpg" alt="" loading="lazy" width="540" height="960"><span>{r}</span></button>' for k, r in cards]
     linhas += [f'      </div>', f'      <a class="btn ghost" href="/{lg}/mascote/">{h["btn"]}</a>', f'    </div>', f'  </section>', "", ""]
     return nl.join(linhas)
 
