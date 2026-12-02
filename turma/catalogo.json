@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "games": [
   {
    "id": "gol",
@@ -21,6 +21,28 @@
     "zh": "带解说、庆祝动作和真实比赛的足球游戏。",
     "ja": "実況、ゴールパフォーマンス、本格的な試合が楽しめるサッカー。"
    }
+  },
+  {
+   "id": "golaco",
+   "name": "Golaço Total",
+   "icon": "golaco.webp",
+   "apple": "6839199363",
+   "play": "com.arial.golacototal",
+   "state": {
+    "ios": "na_loja",
+    "android": "na_loja"
+   },
+   "pitch": {
+    "pt": "Futsal 5 contra 5 na quadra e na areia, com controle de verdade.",
+    "en": "5-a-side futsal on the court and on the sand, with real control.",
+    "es": "Fútbol sala 5 contra 5 en pista y en la arena, con control de verdad.",
+    "de": "Futsal 5 gegen 5 in der Halle und im Sand, mit echter Steuerung.",
+    "fr": "Futsal à 5 contre 5 en salle et sur le sable, avec un vrai contrôle.",
+    "it": "Calcio a 5 al chiuso e sulla sabbia, con controllo vero.",
+    "zh": "室内和沙滩上的 5 人制足球，真正的操控手感。",
+    "ja": "コートとビーチで遊べる5対5のフットサル。本格操作で楽しめる。"
+   },
+   "isNew": true
   },
   {
    "id": "volei",
