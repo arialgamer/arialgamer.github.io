@@ -15,6 +15,7 @@
 ## Apps
 - [Turma Arial](https://arialgamer.com.br/en/turma/): free app to enjoy with friends: team draw, scoreboard and a mini game from each Arial Gamer game. On the App Store and Google Play.
 - [Acervo: Your Collection](https://arialgamer.com.br/en/acervo/): catalog and value collections (watches, coins, stamps, vinyl, trading cards).
+- [Finanças: Expenses by Voice](https://arialgamer.com.br/en/financas/): expense tracker you can talk to: say what you spent and the AI assistant logs it. Accounts, cards, installments, budgets, reports and family sharing, offline and in the cloud, no ads. App in English and Portuguese. On Google Play; coming soon to the App Store.
 
 ## More
 - [Press kit](https://arialgamer.com.br/press/): facts, logos, icons, screenshots and gameplay videos.

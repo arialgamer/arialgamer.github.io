@@ -86,3 +86,7 @@
   .nav.aberto .drop-btn::after { display: none }
   .nav.aberto ul.sub { display: flex; position: static; min-width: 0; max-height: none; overflow: visible; padding: 0 0 6px; background: none; border: 0; box-shadow: none; animation: none }
 }
+
+/* Finanças: cor do cartão e a App Store ainda "em breve" (ícone apagado, sem link) */
+.cards .card.financas { --c: #2DD4BF; --c-ink: #042F2E; --glow: rgba(45,212,191,.25) }
+.card .lojas .breve { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.45); cursor: default }

@@ -13,7 +13,10 @@
     'gol-shot-craque': 'gol-craque', 'gol-shot-gol': 'gol-noite', 'gol-shot-falta': 'gol-falta-neve', 'gol-shot-goleiro': 'gol-defesa-chuva',
     'xodo-retro': 'xodo-jogo-retro-2', 'xodo-minijogos': 'xodo-jogo-minijogo-2', 'xodo-album': 'fotos/xodo-album', 'xodo-inicio': 'xodo-jogo-moderno-2',
     'acervo-shot-detalhe': 'fotos/acervo-detalhe', 'acervo-shot-identificar': 'fotos/acervo-identificar', 'acervo-shot-relatorio': 'fotos/acervo-relatorio', 'acervo-shot-colecao': 'fotos/acervo-colecao',
+    'financas-shot-assistente': 'fotos/financas-assistente', 'financas-shot-lancamentos': 'fotos/financas-lancamento',
   };
+  // o Finanças só existe em português e inglês: fora do português, os vídeos dele são os gravados em inglês
+  const EM_INGLES = /^fotos\/financas-/;
   // a luta contra o deus final de cada uma das 11 mitologias do Deicida
   for (let i = 1; i <= 11; i++) { const n = String(i).padStart(2, '0'); VIDEO['deicida-mito-' + n] = 'mitos/deicida-mito-' + n; }
   const TXT = {
@@ -22,7 +25,8 @@
   };
   // nome da foto sem pasta, sem extensão e sem o sufixo do idioma (xodo-album-en.jpg → xodo-album)
   const chave = (img) => img.getAttribute('src').split('/').pop().replace(/\.\w+$/, '').replace(/-(en|es|de|fr|it|ja|zh)$/, '');
-  const [FECHAR, VER] = TXT[(document.documentElement.lang || 'pt').slice(0, 2)] || TXT.pt;
+  const IDIOMA = (document.documentElement.lang || 'pt').slice(0, 2);
+  const [FECHAR, VER] = TXT[IDIOMA] || TXT.pt;
 
   const figuras = [...document.querySelectorAll('.shots figure, .mitos figure')].filter((f) => {
     const img = f.querySelector('img');
@@ -82,7 +86,8 @@
 
   function abrirVideo(img, nome, texto) {
     video.poster = img.currentSrc || img.src;
-    video.src = '/media/' + VIDEO[nome] + '.mp4';
+    const arquivo = VIDEO[nome] + (IDIOMA !== 'pt' && EM_INGLES.test(VIDEO[nome]) ? '-en' : '');
+    video.src = '/media/' + arquivo + '.mp4';
     video.setAttribute('aria-label', texto);
     legenda.textContent = texto;
     dlg.showModal();

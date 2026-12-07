@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://arialgamer.com.br/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
-  <url><loc>https://arialgamer.com.br/en/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/es/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/de/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/fr/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/it/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/ja/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
-  <url><loc>https://arialgamer.com.br/zh/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://arialgamer.com.br/en/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/es/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/de/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/fr/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/it/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/ja/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://arialgamer.com.br/zh/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
   <url><loc>https://arialgamer.com.br/mascote/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority><video:video><video:thumbnail_loc>https://arialgamer.com.br/media/mascote/apresenta.jpg</video:thumbnail_loc><video:title>Prazer, Mascote Arial!</video:title><video:description>O Mascote Arial é o robozinho com cabeça de console que joga todos os jogos da Arial Gamer e mostra tudo em vídeos curtos.</video:description><video:content_loc>https://arialgamer.com.br/media/mascote/apresenta.mp4</video:content_loc><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://arialgamer.com.br/mascote/figurinhas/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority><image:image><image:loc>https://arialgamer.com.br/media/mascote/figurinhas/capa.jpg</image:loc></image:image></url>
   <url><loc>https://arialgamer.com.br/en/mascote/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority><video:video><video:thumbnail_loc>https://arialgamer.com.br/media/mascote/en/apresenta.jpg</video:thumbnail_loc><video:title>Hi, I'm Mascote Arial!</video:title><video:description>The little robot with a console for a head who plays every Arial Gamer game.</video:description><video:content_loc>https://arialgamer.com.br/media/mascote/en/apresenta.mp4</video:content_loc><video:family_friendly>yes</video:family_friendly></video:video></url>
@@ -59,14 +59,14 @@
   <url><loc>https://arialgamer.com.br/zh/gol-de-placa/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority><video:video><video:thumbnail_loc>https://arialgamer.com.br/media/gol-adulta.jpg</video:thumbnail_loc><video:title>Gol de Placa：手机点球和任意球足球游戏</video:title><video:description>Gol de Placa：手机上的 3D 点球和任意球。射向死角或当守门员，打造你的球星，和朋友在线对战。国家队、俱乐部、雨天、雪天和解说。iPhone 和 Android 版，无广告。</video:description><video:content_loc>https://arialgamer.com.br/media/gol-adulta.mp4</video:content_loc><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://arialgamer.com.br/zh/rota-estelar/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority><video:video><video:thumbnail_loc>https://arialgamer.com.br/media/rota-chefe.jpg</video:thumbnail_loc><video:title>Rota Estelar：手机太空飞船射击游戏</video:title><video:description>Rota Estelar：驾驶飞船从地球飞向迄今发现的最遥远的行星。31 颗真实行星、20 种生物、巨型首领、10 艘飞船和 6 种武器，有旁白，还有适合孩子的简单模式。已登陆 iPhone（App Store）和 Android（Google Play），无广告。</video:description><video:content_loc>https://arialgamer.com.br/media/rota-chefe.mp4</video:content_loc><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://arialgamer.com.br/zh/deicida/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority><video:video><video:thumbnail_loc>https://arialgamer.com.br/media/deicida-barca.jpg</video:thumbnail_loc><video:title>Deicida：挑战埃及众神的动作游戏</video:title><video:description>Deicida：一个凡人追猎并击杀埃及众神。从埃及到希腊，共 11 种神话。手机上的电影级砍杀动作游戏，每个神话的武器与护甲、连招、格挡反击和慢动作终结技。iPhone 和 Android 版均免费，无广告。</video:description><video:content_loc>https://arialgamer.com.br/media/deicida-barca.mp4</video:content_loc><video:family_friendly>yes</video:family_friendly></video:video></url>
-  <url><loc>https://arialgamer.com.br/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/imprensa/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/es/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/de/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/fr/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/it/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/ja/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://arialgamer.com.br/zh/press/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/imprensa/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/es/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/de/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/fr/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/it/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/ja/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/zh/press/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://arialgamer.com.br/gol-privacidade/</loc><lastmod>2026-11-05</lastmod><priority>0.2</priority></url>
   <url><loc>https://arialgamer.com.br/deicida-privacidade/</loc><lastmod>2026-11-17</lastmod><priority>0.2</priority></url>
   <url><loc>https://arialgamer.com.br/rota-estelar-privacidade/</loc><lastmod>2026-11-12</lastmod><priority>0.2</priority></url>
@@ -75,6 +75,15 @@
   <url><loc>https://arialgamer.com.br/golaco-privacidade/</loc><lastmod>2026-11-25</lastmod><priority>0.2</priority></url>
   <url><loc>https://arialgamer.com.br/turma-privacidade/</loc><lastmod>2026-11-25</lastmod><priority>0.2</priority></url>
   <url><loc>https://arialgamer.com.br/acervo/privacidade/</loc><lastmod>2026-11-28</lastmod><priority>0.2</priority></url>
+  <url><loc>https://arialgamer.com.br/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/en/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/es/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/de/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/fr/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/it/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/ja/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/zh/financas/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://arialgamer.com.br/financas-privacidade/</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
   <url><loc>https://arialgamer.com.br/acervo/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://arialgamer.com.br/acervo/relogios/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://arialgamer.com.br/acervo/moedas/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>

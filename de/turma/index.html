@@ -615,6 +615,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (max-width: 560px) { .tv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .tv-fan { height: 360px } .tv-fan .phone { width: 140px } .tv-tiles a, .tv-tiles span.t { text-align: left } }
 .turma-vitrine h1 { font-size: clamp(40px, 5.4vw, 66px); font-weight: 800; margin: 0 } .turma-vitrine h1 span { color: #e9b949 }
 .turma-vitrine { padding-top: 34px } .tv-fan video { width: 100%; height: 100%; object-fit: cover; display: block }
+/* Finanças no site: 11 fotos no "Siga" (6 por linha, a última linha no meio e a letra um pouco menor para os nomes caberem) e dois apps seguidos no menu */
+.grid6 { display: flex; flex-wrap: wrap; justify-content: center }
+.grid6 a { flex: 0 0 calc((100% - 60px) / 6) }
+@media (min-width: 561px) { .grid6 span { font-size: 12px; padding: 24px 6px 8px } }
+@media (max-width: 560px) { .grid6 a { flex-basis: calc((100% - 12px) / 2) } }
+.nav ul li.app + li.app { margin-left: 0; padding-left: 0 }
+.nav.aberto ul li.app + li.app { margin-top: 0; padding-top: 0; border-top: 0 }
+/* menu dos jogos aberto entre 1261 e 1365 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
+@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
 </style>
 </head>
 <body class="no-js">
@@ -651,6 +660,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li><a href="/de/esconde-esconde/">Esconde-Esconde</a></li>
       <li><a href="/de/gelada/">Gelada</a></li>
       <li class="app"><a href="/de/acervo/">Acervo</a></li>
+      <li class="app"><a href="/de/financas/">Finanças</a></li>
       <li><a href="#siga">Netzwerke</a></li>
     </ul>
     <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
@@ -729,6 +739,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/de/esconde-esconde/"><img src="/esconde.png" alt="" width="72" height="72"><span><b>Esconde-Esconde</b>Verstecken gegen den Computer oder einen Freund 🙈</span></a>
         <a href="/de/gelada/"><img src="/gelada.png" alt="" width="72" height="72"><span><b>Gelada</b>Bier, Cocktails und sogar Kaffee auf deinem Handy. Füll das Glas und kipp zum Trinken 🍺</span></a>
         <a href="/de/acervo/"><img src="/acervo.png" alt="" width="72" height="72"><span><b>Acervo</b>Der Katalog deiner Sammlung, mit dem Wert jedes Objekts ⌚🪙</span></a>
+        <a href="/de/financas/"><img src="/financas.png" alt="" width="72" height="72"><span><b>Finanças</b>Jetzt für Android · Sag, was du ausgegeben hast, und der Assistent trägt es ein 🎙️💸</span></a>
       </div>
     </div>
   </section>
@@ -759,6 +770,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/de/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/de/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/de/acervo/"><img src="/media/acervo-shot-colecao-de.jpg" alt="" loading="lazy"><span>Acervo</span></a>
+          <a href="/de/financas/"><img src="/media/financas-shot-assistente-en.jpg" alt="" loading="lazy"><span>Finanças</span></a>
         </div>
       </div>
     </div>
@@ -853,6 +865,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/de/esconde-esconde/">Esconde-Esconde</a>
         <a href="/de/gelada/">Gelada</a>
         <a href="/de/acervo/">Acervo</a>
+        <a href="/de/financas/">Finanças</a>
       </nav>
     </div>
     <div class="fpriv">
@@ -868,6 +881,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/esconde-privacidade/#de">Datenschutz Esconde-Esconde</a>
         <a href="/gelada-privacidade/#de">Datenschutz Gelada</a>
         <a href="/acervo/privacidade/#de">Datenschutz Acervo</a>
+        <a href="/financas-privacidade/#en">Datenschutz Finanças</a>
       </nav>
     </div>
     <div class="fidiomas">
