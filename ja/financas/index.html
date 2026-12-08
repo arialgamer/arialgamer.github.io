@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finanças：話すだけで記録できる家計簿アプリ · Arial Gamer</title>
-<meta name="description" content="Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。アプリは英語とポルトガル語。">
+<meta name="description" content="Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://arialgamer.com.br/ja/financas/">
 <link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/financas/">
@@ -22,8 +22,8 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://arialgamer.com.br/ja/financas/">
 <meta property="og:title" content="Finanças：話すだけで記録できる家計簿アプリ · Arial Gamer">
-<meta property="og:description" content="Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。アプリは英語とポルトガル語。">
-<meta property="og:image" content="https://arialgamer.com.br/media/financas-destaque-en.jpg">
+<meta property="og:description" content="Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。">
+<meta property="og:image" content="https://arialgamer.com.br/media/financas-destaque-ja.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,8 +54,8 @@
   {
    "@type": "MobileApplication",
    "@id": "https://arialgamer.com.br/financas/#app",
-   "name": "Finanças: Expenses by Voice",
-   "description": "Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。アプリは英語とポルトガル語。",
+   "name": "Finanças：声で家計簿",
+   "description": "Finanças は話すだけでお金を管理できるアプリ。使った金額を話せば、アシスタントが記録します。口座、カード、分割払い、予算、レポートに対応し、広告なし。Android で配信中、iPhone 版は近日公開。",
    "url": "https://arialgamer.com.br/ja/financas/",
    "image": "https://arialgamer.com.br/financas.png",
    "applicationCategory": "FinanceApplication",
@@ -65,7 +65,13 @@
    ],
    "inLanguage": [
     "pt-BR",
-    "en"
+    "en",
+    "es",
+    "de",
+    "fr",
+    "it",
+    "ja",
+    "zh-Hans"
    ],
    "author": {
     "@id": "https://arialgamer.com.br/#org"
@@ -140,7 +146,7 @@
      "name": "アカウントを削除するには？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "アプリの Settings → Your account → Delete account から削除できます。アカウントとすべてのデータが消去されます。アカウントを削除してもサブスクリプションは解約されないので、Google Play または App Store で解約してください。"
+      "text": "アプリの「設定 → あなたのアカウント → アカウントを削除」から削除できます。アカウントとすべてのデータが消去されます。アカウントを削除してもサブスクリプションは解約されないので、Google Play または App Store で解約してください。"
      }
     },
     {
@@ -148,7 +154,7 @@
      "name": "対応する端末と言語は？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Android 版は Google Play で配信中です。iPhone・iPad 版はまもなく App Store に登場します。アプリは英語とポルトガル語に対応しています。"
+      "text": "Android 版は Google Play で配信中です。iPhone・iPad 版はまもなく App Store に登場します。アプリは日本語、英語、ポルトガル語、スペイン語、ドイツ語、フランス語、イタリア語、中国語に対応しています。"
      }
     }
    ]
@@ -499,6 +505,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 .financas.solo .more { margin-right: 18px }
 .financas.solo .info h1 { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.04 }
 @media (max-width: 860px) { .financas.solo .head { align-items: flex-start } .financas.solo .head img { width: 64px; height: 64px } .financas.solo .info h1 { font-size: 34px } }
+.financas.solo .info h1 .inteiro { white-space: nowrap }
 </style>
 </head>
 <body class="no-js">
@@ -538,34 +545,34 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="info">
         <div class="head">
           <img src="/financas.png" alt="" width="84" height="84">
-          <div><p class="eyebrow">Arial Gamer のアプリ</p><h1>Finanças: Expenses by Voice</h1></div>
+          <div><p class="eyebrow">Arial Gamer のアプリ</p><h1>Finanças：<span class="inteiro">声で家計簿</span></h1></div>
         </div>
         <p class="tag">使ったお金を話すだけ。アシスタントが記録します 🎙️💸</p>
-        <p class="lead">口座、カード、分割払い、予算をひとつのアプリで。話しても入力してもOK、オフラインでも使え、クラウドに保存できます。アプリは英語とポルトガル語に対応しています。</p>
+        <p class="lead">口座、カード、分割払い、予算をひとつのアプリで。話しても入力してもOK、オフラインでも使え、クラウドに保存できます。</p>
         <span class="price">📦 無料で始められる · 🚫 広告なし</span>
         <div class="stores">
           <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.financas&amp;hl=ja" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>入手先</small><strong>Google Play</strong></span></a>
           <span class="store outline wait"><svg><use href="#i-apple"/></svg><span><small>近日公開</small><strong>App Store</strong></span></span>
         </div>
-        <a class="more" href="/financas-privacidade/#en">Finanças のプライバシーポリシー →</a>
+        <a class="more" href="/financas-privacidade/#ja">Finanças のプライバシーポリシー →</a>
       </div>
       <div class="player" data-player>
         <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/fotos/financas-assistente-en.jpg"><source src="/media/fotos/financas-assistente-en.mp4" type="video/mp4"></video>
+          <video muted playsinline preload="none" poster="/media/fotos/financas-assistente-ja.jpg"><source src="/media/fotos/financas-assistente-ja.mp4" type="video/mp4"></video>
         </div></div>
         <div class="clips" role="group" aria-label="Finanças の動画を選ぶ">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/fotos/financas-assistente-en"><img src="/media/fotos/financas-assistente-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>アシスタント</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-inicio-en"><img src="/media/fotos/financas-inicio-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>ホーム</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-lancamento-en"><img src="/media/fotos/financas-lancamento-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>記録</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-relatorios-en"><img src="/media/fotos/financas-relatorios-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>レポート</button>
+          <button class="clip" type="button" aria-pressed="true" data-src="/media/fotos/financas-assistente-ja"><img src="/media/fotos/financas-assistente-ja.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>アシスタント</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-inicio-ja"><img src="/media/fotos/financas-inicio-ja.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>ホーム</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-lancamento-ja"><img src="/media/fotos/financas-lancamento-ja.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>記録</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-relatorios-ja"><img src="/media/fotos/financas-relatorios-ja.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>レポート</button>
         </div>
       </div>
     </div>
     <div class="wrap shots">
-      <figure class="reveal"><img src="/media/financas-shot-assistente-en.jpg" alt="アシスタントが薬局の支出を記録し、食料品の合計を答える画面" loading="lazy"><figcaption>話して質問・記録</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-planejamento-en.jpg" alt="カテゴリごとの残りがわかる今月の予算" loading="lazy"><figcaption>カテゴリ別の予算</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-cartoes-en.jpg" alt="明細・締め日・支払日・利用可能額が表示されたクレジットカード" loading="lazy"><figcaption>カードと明細</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-lancamentos-en.jpg" alt="収入と支出が並ぶ今月の記録" loading="lazy"><figcaption>1か月の記録</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-assistente-ja.jpg" alt="アシスタントが薬局の支出を記録し、食料品の合計を答える画面" loading="lazy"><figcaption>話して質問・記録</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-planejamento-ja.jpg" alt="カテゴリごとの残りがわかる今月の予算" loading="lazy"><figcaption>カテゴリ別の予算</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-cartoes-ja.jpg" alt="明細・締め日・支払日・利用可能額が表示されたクレジットカード" loading="lazy"><figcaption>カードと明細</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-lancamentos-ja.jpg" alt="収入と支出が並ぶ今月の記録" loading="lazy"><figcaption>1か月の記録</figcaption></figure>
     </div>
   </section>
 
@@ -603,8 +610,8 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
         <details><summary>話して記録するには？</summary><p>マイクをタップして、いくら・何に・どう払ったかを話します。アシスタントが金額・カテゴリ・支払い方法・日付を理解し、編集や取り消しができるカードで記録を表示します。文字で入力もできます。</p></details>
         <details><summary>銀行口座と連携しますか？</summary><p>いいえ。Finanças は銀行のパスワードを求めず、口座にもアクセスしません。金額は話す・入力する・共有するだけ。広告もトラッキングもありません。</p></details>
         <details><summary>オフラインでも使えますか？</summary><p>はい。記録、口座、レポートは接続なしで使えます。メールアドレスでログインすれば、接続が戻ったときにすべてクラウドに保存されます。アシスタントにはインターネットが必要です。</p></details>
-        <details><summary>アカウントを削除するには？</summary><p>アプリの Settings → Your account → Delete account から削除できます。アカウントとすべてのデータが消去されます。アカウントを削除してもサブスクリプションは解約されないので、Google Play または App Store で解約してください。</p></details>
-        <details><summary>対応する端末と言語は？</summary><p>Android 版は Google Play で配信中です。iPhone・iPad 版はまもなく App Store に登場します。アプリは英語とポルトガル語に対応しています。</p></details>
+        <details><summary>アカウントを削除するには？</summary><p>アプリの「設定 → あなたのアカウント → アカウントを削除」から削除できます。アカウントとすべてのデータが消去されます。アカウントを削除してもサブスクリプションは解約されないので、Google Play または App Store で解約してください。</p></details>
+        <details><summary>対応する端末と言語は？</summary><p>Android 版は Google Play で配信中です。iPhone・iPad 版はまもなく App Store に登場します。アプリは日本語、英語、ポルトガル語、スペイン語、ドイツ語、フランス語、イタリア語、中国語に対応しています。</p></details>
       </div>
     </div>
   </section>
@@ -635,7 +642,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
     <nav aria-label="Finanças">
       <a href="/ja/financas/">Finanças</a>
       <a href="/financas/baixar/">Finanças をダウンロード</a>
-      <a href="/financas-privacidade/#en">Finanças のプライバシーポリシー</a>
+      <a href="/financas-privacidade/#ja">Finanças のプライバシーポリシー</a>
       <a href="/ja/acervo/">Acervo</a>
       <a href="/ja/#jogos">ゲーム</a>
     </nav>

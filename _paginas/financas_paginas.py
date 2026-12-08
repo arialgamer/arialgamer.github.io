@@ -14,8 +14,10 @@ SITE = "https://arialgamer.com.br/"
 PLAY = "https://play.google.com/store/apps/details?id=com.arial.financas"
 IOS = None  # ex.: "https://apps.apple.com/app/id0000000000" quando a Apple aprovar
 HL = {"pt": "", "en": "&hl=en", "es": "&hl=es", "de": "&hl=de", "fr": "&hl=fr", "it": "&hl=it", "ja": "&hl=ja", "zh": "&hl=zh-CN"}
-VIDEOS = ["assistente", "inicio", "lancamento", "relatorios"]          # /media/fotos/financas-<nome>(-en).mp4 e .jpg
-TELAS = ["assistente", "planejamento", "cartoes", "lancamentos"]       # /media/financas-shot-<nome>(-en).jpg
+VIDEOS = ["assistente", "inicio", "lancamento", "relatorios"]          # /media/fotos/financas-<nome>(-<idioma>).mp4 e .jpg
+TELAS = ["assistente", "planejamento", "cartoes", "lancamentos"]       # /media/financas-shot-<nome>(-<idioma>).jpg
+# Telas, vídeos e a imagem de destaque saem do próprio app, no idioma da página (o app tem os mesmos 8 idiomas do site):
+# telas de store/capturas/iphone/<idioma>/ (600 × 1300), vídeos de store/videos-site.spec.ts e destaque de store/graficos/.
 e = html.escape
 
 
@@ -31,9 +33,14 @@ def url(cod):
     return f"{SITE}{pre(cod)}financas/"
 
 
+def sfx(cod):
+    """Fim do nome das telas, dos vídeos e da imagem de destaque do idioma ("" no português)."""
+    return "" if cod == "pt" else "-" + cod
+
+
 def priv(cod):
-    """A política do Finanças só tem português e inglês."""
-    return "/financas-privacidade/" + ("" if cod == "pt" else "#en")
+    """A política do Finanças tem uma parte para cada idioma (a do português é a primeira, sem âncora)."""
+    return "/financas-privacidade/" + ("" if cod == "pt" else "#" + cod)
 
 
 def um(rx, s, flags=re.S):
@@ -78,7 +85,17 @@ CSS_EXTRA = """
 .financas.solo .more { margin-right: 18px }
 .financas.solo .info h1 { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.04 }
 @media (max-width: 860px) { .financas.solo .head { align-items: flex-start } .financas.solo .head img { width: 64px; height: 64px } .financas.solo .info h1 { font-size: 34px } }
+.financas.solo .info h1 .inteiro { white-space: nowrap }
 """
+
+
+def nome_h1(cod):
+    """No japonês e no chinês a linha quebra entre quaisquer letras ("声で家 / 計簿"): o nome depois do "：" fica inteiro."""
+    nome = T[cod]["nome"]
+    if cod in ("ja", "zh") and "：" in nome:
+        antes, depois = nome.split("：", 1)
+        return f'{e(antes)}：<span class="inteiro">{e(depois)}</span>'
+    return e(nome)
 
 
 def lojas(cod):
@@ -99,7 +116,7 @@ def jsonld(cod):
     app = {"@type": "MobileApplication", "@id": SITE + "financas/#app", "name": t["nome"], "description": t["desc"],
            "url": url(cod), "image": SITE + "financas.png", "applicationCategory": "FinanceApplication",
            "operatingSystem": "Android" + (", iOS" if IOS else ""), "installUrl": [PLAY] + ([IOS] if IOS else []),
-           "inLanguage": ["pt-BR", "en"], "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
+           "inLanguage": [hl for _, hl, _ in m["idiomas"]], "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "availability": "https://schema.org/InStock"},
            "sameAs": [PLAY] + ([IOS] if IOS else [])}
     migalhas = {"@type": "BreadcrumbList", "itemListElement": [
@@ -122,18 +139,17 @@ def cabecalho(cod):
 
 
 def pagina(cod):
-    t = T[cod]; m = M[cod]; p = pre(cod)
-    sfx = "" if cod == "pt" else "-en"   # telas e vídeos: o app só tem português e inglês
+    t = T[cod]; m = M[cod]; p = pre(cod); s = sfx(cod)
     alternos = "".join(f'<link rel="alternate" hreflang="{hl}" href="{url(c)}">\n' for c, hl, _ in m["idiomas"])
     alternos += f'<link rel="alternate" hreflang="x-default" href="{url("pt")}">\n'
     banner = f'<meta name="apple-itunes-app" content="app-id={IOS.rsplit("id", 1)[1]}">\n' if IOS else ""
     chips = "".join(f'<span class="price{" free" if i else ""}">{e(c)}</span>' for i, c in enumerate(t["chips"]))
     clips = "\n".join(
-        f'          <button class="clip" type="button" aria-pressed="{"true" if i == 0 else "false"}" data-src="/media/fotos/financas-{v}{sfx}">'
-        f'<img src="/media/fotos/financas-{v}{sfx}.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>{e(nome)}</button>'
+        f'          <button class="clip" type="button" aria-pressed="{"true" if i == 0 else "false"}" data-src="/media/fotos/financas-{v}{s}">'
+        f'<img src="/media/fotos/financas-{v}{s}.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>{e(nome)}</button>'
         for i, (v, nome) in enumerate(zip(VIDEOS, t["clips"])))
     telas = "\n".join(
-        f'      <figure class="reveal"><img src="/media/financas-shot-{tela}{sfx}.jpg" alt="{e(alt)}" loading="lazy"><figcaption>{e(leg)}</figcaption></figure>'
+        f'      <figure class="reveal"><img src="/media/financas-shot-{tela}{s}.jpg" alt="{e(alt)}" loading="lazy"><figcaption>{e(leg)}</figcaption></figure>'
         for tela, (leg, alt) in zip(TELAS, t["shots"]))
     cards = "\n".join(f'        <article class="reveal"><div class="em">{em}</div><h3>{e(h)}</h3><p>{e(d)}</p></article>' for em, h, d in t["cards"])
     faq = "\n".join(f'        <details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in t["faq"])
@@ -157,7 +173,7 @@ def pagina(cod):
 <meta property="og:url" content="{url(cod)}">
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="{SITE}media/financas-destaque{sfx}.jpg">
+<meta property="og:image" content="{SITE}media/financas-destaque{s}.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
@@ -185,7 +201,7 @@ def pagina(cod):
       <div class="info">
         <div class="head">
           <img src="/financas.png" alt="" width="84" height="84">
-          <div><p class="eyebrow">{e(t["eyebrow"])}</p><h1>{e(t["nome"])}</h1></div>
+          <div><p class="eyebrow">{e(t["eyebrow"])}</p><h1>{nome_h1(cod)}</h1></div>
         </div>
         <p class="tag">{e(t["tag"])}</p>
         <p class="lead">{e(t["lead"])}</p>
@@ -195,7 +211,7 @@ def pagina(cod):
       </div>
       <div class="player" data-player>
         <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/fotos/financas-{VIDEOS[0]}{sfx}.jpg"><source src="/media/fotos/financas-{VIDEOS[0]}{sfx}.mp4" type="video/mp4"></video>
+          <video muted playsinline preload="none" poster="/media/fotos/financas-{VIDEOS[0]}{s}.jpg"><source src="/media/fotos/financas-{VIDEOS[0]}{s}.mp4" type="video/mp4"></video>
         </div></div>
         <div class="clips" role="group" aria-label="{e(t["clips_aria"])}">
 {clips}

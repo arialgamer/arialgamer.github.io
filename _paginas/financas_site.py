@@ -3,7 +3,8 @@
 #  - página inicial: menu, cartão em "Aplicativos" (Google Play já; App Store em breve), JSON-LD, números e preços do "Sobre"
 #    e os textos que citam os apps (descrição, título de compartilhar, texto do topo, botão Compartilhar);
 #  - páginas do Acervo (menu e "Também da Arial Gamer"), kit de imprensa (8 idiomas e zip), /baixar/, 404, llms.txt e sitemap.
-# A política de privacidade do Finanças (/financas-privacidade/) só tem português e inglês: fora do português o link vai para #en.
+# O app tem os mesmos 8 idiomas do site: a foto do "Siga" e o vídeo do cartão da inicial saem no idioma da página, e o link da
+# política de privacidade (/financas-privacidade/) vai para a parte do idioma (#es, #de…; o português não tem âncora).
 # Pode rodar mais de uma vez: cada troca confere se já foi feita. Depois rode financas_paginas.py (a página do Finanças copia a do Acervo).
 #   python _paginas/financas_site.py && python _paginas/financas_paginas.py
 import glob, json, os, re, sys, zipfile
@@ -34,12 +35,34 @@ def lang_de(rel):
     return p if p in LANGS[1:] else "pt"
 
 
-def sfx(lang):  # telas e vídeos do app: só português e inglês
-    return "" if lang == "pt" else "-en"
+def sfx(lang):  # telas e vídeos do app no idioma da página
+    return "" if lang == "pt" else "-" + lang
 
 
-def anc(lang):  # política do Finanças: só português e inglês
-    return "" if lang == "pt" else "#en"
+def anc(lang):  # parte da política do Finanças no idioma da página
+    return "" if lang == "pt" else "#" + lang
+
+
+TROCAS_VELHAS = {  # textos da inicial da versão anterior, já com o nome do idioma, que repetiriam o nome do app
+ "de": [("Finanças: Ausgaben per Sprache, um Ausgaben per Sprache einzutragen.", "Finanças: Ausgaben per Sprache, das Haushaltsbuch mit KI-Assistent.")],
+ "fr": [("Finanças : Dépenses à la voix, pour noter vos dépenses à la voix.", "Finanças : Dépenses à la voix, pour tenir votre budget en parlant.")],
+ "it": [("Finanças: Spese a voce, per registrare le spese a voce.", "Finanças: Spese a voce, per gestire il budget parlando.")],
+}
+
+
+def no_idioma(s, lang):
+    """Até 07/12/2026 o app só tinha português e inglês: as páginas dos outros idiomas usavam o nome em inglês, a foto, o vídeo
+    e a política em inglês. Troca tudo pelo do idioma da página (não faz nada se já estiver trocado)."""
+    if lang in ("pt", "en"):
+        return s
+    s2 = re.sub(r"Finanças ?: Expenses by Voice", lambda _: T[lang]["nome"], s)
+    for velho, novo in TROCAS_VELHAS.get(lang, []):
+        s2 = s2.replace(velho, novo)
+    s2 = re.sub(r'(/media/(?:fotos/)?financas-[a-z-]+?)-en\.(jpg|mp4)"', rf'\g<1>-{lang}.\g<2>"', s2)
+    s2 = s2.replace('financas-privacidade/#en"', f'financas-privacidade/#{lang}"')
+    if s2 != s:
+        FEITO["nome, foto, vídeo e política no idioma"] += 1
+    return s2
 
 
 def depois(s, rx, novo, onde=None, nome=""):
@@ -148,22 +171,22 @@ TEXTOS_HOME = {  # (antes, depois): descrição, título e descrição de compar
         ("Plus Acervo 📦 for your collection.", "Plus Acervo 📦 for your collection and Finanças 💸 for your spending."),
         (", and Acervo, to catalog your collection.", ", Acervo, to catalog your collection, and Finanças, to log your spending by voice."),
         ("Gol de Placa and Acervo, for your collection 🎮📦", "Gol de Placa, Acervo, for your collection, and Finanças, for your spending 🎮📦💸")],
- "es": [("Y Acervo: Tu Colección, app gratis para catalogar y valorar colecciones.", "Y Acervo: Tu Colección, app gratis para catalogar y valorar colecciones, y la nueva Finanças: Expenses by Voice, para registrar tus gastos hablando."),
+ "es": [("Y Acervo: Tu Colección, app gratis para catalogar y valorar colecciones.", "Y Acervo: Tu Colección, app gratis para catalogar y valorar colecciones, y la nueva Finanças: Gastos por Voz, para registrar tus gastos hablando."),
         ("Gelada y Acervo", "Gelada, Acervo y Finanças"),
         ("Y Acervo 📦, para tu colección.", "Y Acervo 📦, para tu colección, y Finanças 💸, para tus gastos."),
         (", y Acervo, para catalogar tu colección.", ", Acervo, para catalogar tu colección, y Finanças, para registrar tus gastos hablando."),
         ("Gol de Placa y Acervo, para tu colección 🎮📦", "Gol de Placa, Acervo, para tu colección, y Finanças, para tus gastos 🎮📦💸")],
- "de": [("Dazu Acervo: Deine Sammlung, eine kostenlose App zum Erfassen und Bewerten von Sammlungen.", "Dazu Acervo: Deine Sammlung, eine kostenlose App zum Erfassen und Bewerten von Sammlungen, und neu Finanças: Expenses by Voice, um Ausgaben per Sprache einzutragen."),
+ "de": [("Dazu Acervo: Deine Sammlung, eine kostenlose App zum Erfassen und Bewerten von Sammlungen.", "Dazu Acervo: Deine Sammlung, eine kostenlose App zum Erfassen und Bewerten von Sammlungen, und neu Finanças: Ausgaben per Sprache, das Haushaltsbuch mit KI-Assistent."),
         ("Gelada und Acervo", "Gelada, Acervo und Finanças"),
         ("Dazu Acervo 📦 für deine Sammlung.", "Dazu Acervo 📦 für deine Sammlung und Finanças 💸 für deine Ausgaben."),
         ("für deine Clique und Acervo, um deine Sammlung zu erfassen.", "für deine Clique, Acervo, um deine Sammlung zu erfassen, und Finanças, um Ausgaben per Sprache einzutragen."),
         ("Gol de Placa und Acervo für deine Sammlung 🎮📦", "Gol de Placa, Acervo für deine Sammlung und Finanças für deine Ausgaben 🎮📦💸")],
- "fr": [("Et Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections.", "Et Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections, et la nouvelle Finanças : Expenses by Voice, pour noter vos dépenses à la voix."),
+ "fr": [("Et Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections.", "Et Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections, et la nouvelle Finanças : Dépenses à la voix, pour tenir votre budget en parlant."),
         ("Gelada et Acervo", "Gelada, Acervo et Finanças"),
         ("Et Acervo 📦 pour votre collection.", "Et Acervo 📦 pour votre collection, et Finanças 💸 pour vos dépenses."),
         (", et Acervo, pour cataloguer votre collection.", ", Acervo, pour cataloguer votre collection, et Finanças, pour noter vos dépenses à la voix."),
         ("Gol de Placa et Acervo, pour ta collection 🎮📦", "Gol de Placa, Acervo, pour ta collection, et Finanças, pour tes dépenses 🎮📦💸")],
- "it": [("E Acervo: La Tua Collezione, app gratuita per catalogare e valutare le collezioni.", "E Acervo: La Tua Collezione, app gratuita per catalogare e valutare le collezioni, e la nuova Finanças: Expenses by Voice, per registrare le spese a voce."),
+ "it": [("E Acervo: La Tua Collezione, app gratuita per catalogare e valutare le collezioni.", "E Acervo: La Tua Collezione, app gratuita per catalogare e valutare le collezioni, e la nuova Finanças: Spese a voce, per gestire il budget parlando."),
         ("Gelada e Acervo", "Gelada, Acervo e Finanças"),
         ("E Acervo 📦 per la tua collezione.", "E Acervo 📦 per la tua collezione e Finanças 💸 per le tue spese."),
         ("da usare con gli amici e Acervo, per catalogare la tua collezione.", "da usare con gli amici, Acervo, per catalogare la tua collezione, e Finanças, per registrare le spese a voce."),
@@ -311,8 +334,35 @@ PRESS = {  # descrição (antes, depois), fato "Apps", texto de apresentação (
 PRESS_ARQ = {"pt": "imprensa/index.html", "en": "press/index.html", **{l: f"{l}/press/index.html" for l in LANGS[2:]}}
 
 
-def imprensa(lang, s):
+def cartao_imprensa(lang, s):
+    """Cartão do Finanças no kit de imprensa, logo depois do Acervo (troca o de uma versão anterior, de quando o app tinha 2 idiomas)."""
     P = PRESS[lang]; t = T[lang]; pre = "" if lang == "pt" else lang + "/"
+    a = s.index('<h2 id="acervo">'); a = s.index('<article class="pk-game">', a); b = s.index("</article>", a) + len("</article>")
+    art = s[a:b]
+    icone = re.search(r'<img src="([^"]*)acervo-icon.png" alt="([^"]*)"', art)
+    img, alt = icone.group(1), icone.group(2).replace("Acervo", "Finanças")
+    fatos = re.findall(r"<div><dt>([^<]*)</dt><dd>([^<]*)</dd></div>", re.search(r'<dl class="pk-facts">.*?</dl>', art, re.S).group(0))
+    (plat_t, _), (cat_t, _), (idi_t, _), (anu_t, anu_v) = fatos[:4]
+    btn = re.search(r'<a class="btn primary" href="[^"]*">([^<]*)</a>', art).group(1)
+    hl = re.search(r'details\?id=com\.arial\.acervo([^"]*)"', art).group(1)
+    novo = f"""<article class="pk-game" id="financas">
+      <div class="pk-head"><img src="{img}financas-icon.png" alt="{alt}" width="72" height="72"><div><p class="eyebrow">{P["eyebrow"]}</p><h3>{t["nome"]}</h3></div></div>
+      <p>{t["desc"]}</p>
+      <dl class="pk-facts"><div><dt>{plat_t}</dt><dd>{P["plat"]}</dd></div><div><dt>{cat_t}</dt><dd>{P["cat"]}</dd></div><div><dt>{idi_t}</dt><dd>8</dd></div><div><dt>{anu_t}</dt><dd>{anu_v}</dd></div></dl>
+      <div class="pk-acts"><a class="btn primary" href="/{pre}financas/">{btn}</a> <a class="btn ghost" href="{PLAY}{hl}" target="_blank" rel="noopener">Google Play</a></div>
+    </article>"""
+    m = re.search(r'<article class="pk-game" id="financas">.*?</article>', s, re.S)
+    if not m:
+        FEITO["imprensa: cartão"] += 1
+        return s[:b] + "\n\n    " + novo + s[b:]
+    if m.group(0) != novo:
+        FEITO["imprensa: cartão (versão nova)"] += 1
+        return s[:m.start()] + novo + s[m.end():]
+    return s
+
+
+def imprensa(lang, s):
+    P = PRESS[lang]
     for chave in ("desc", "og", "lead"):
         if chave in P and P[chave][1] not in s and P[chave][0] in s:
             FEITO["imprensa: textos"] += s.count(P[chave][0]); s = s.replace(P[chave][0], P[chave][1])
@@ -321,23 +371,7 @@ def imprensa(lang, s):
     s2 = re.sub(r'(<div><dt>[^<]*</dt><dd>Acervo[^<]*)(</dd></div>)', lambda m: m.group(1) + ("、" if lang in ("ja", "zh") else ", ") + P["fato"] + m.group(2) if "Finanças" not in m.group(1) else m.group(0), s, count=1)
     if s2 != s:
         FEITO["imprensa: fatos"] += 1; s = s2
-    if 'id="financas"' not in s:
-        a = s.index('<h2 id="acervo">'); a = s.index('<article class="pk-game">', a); b = s.index("</article>", a) + len("</article>")
-        art = s[a:b]
-        icone = re.search(r'<img src="([^"]*)acervo-icon.png" alt="([^"]*)"', art)
-        img, alt = icone.group(1), icone.group(2).replace("Acervo", "Finanças")
-        fatos = re.findall(r"<div><dt>([^<]*)</dt><dd>([^<]*)</dd></div>", re.search(r'<dl class="pk-facts">.*?</dl>', art, re.S).group(0))
-        (plat_t, _), (cat_t, _), (idi_t, _), (anu_t, anu_v) = fatos[:4]
-        btn = re.search(r'<a class="btn primary" href="[^"]*">([^<]*)</a>', art).group(1)
-        hl = re.search(r'details\?id=com\.arial\.acervo([^"]*)"', art).group(1)
-        novo = f"""<article class="pk-game" id="financas">
-      <div class="pk-head"><img src="{img}financas-icon.png" alt="{alt}" width="72" height="72"><div><p class="eyebrow">{P["eyebrow"]}</p><h3>{t["nome"]}</h3></div></div>
-      <p>{t["desc"]}</p>
-      <dl class="pk-facts"><div><dt>{plat_t}</dt><dd>{P["plat"]}</dd></div><div><dt>{cat_t}</dt><dd>{P["cat"]}</dd></div><div><dt>{idi_t}</dt><dd>2</dd></div><div><dt>{anu_t}</dt><dd>{anu_v}</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/{pre}financas/">{btn}</a> <a class="btn ghost" href="{PLAY}{hl}" target="_blank" rel="noopener">Google Play</a></div>
-    </article>"""
-        s = s[:b] + "\n\n    " + novo + s[b:]
-        FEITO["imprensa: cartão"] += 1
+    s = cartao_imprensa(lang, s)
     if "financas-assistant.jpg" not in s:
         m = re.search(r'(?P<nl>\r?\n)(?P<ind>[ \t]*)<a href="(?P<img>[^"]*)acervo-report.jpg" download>.*?</a>', s)
         g = re.search(r'<a href="[^"]*acervo-icon.png" download><img src="[^"]*" alt="([^"]*)"', s).group(1).replace("Acervo", "Finanças")
@@ -393,13 +427,19 @@ def pagina_404(s):
                   '<a href="/financas/"><img src="/financas.png" alt="" width="56" height="56">Finanças</a>', None, "404")
 
 
+LLMS = ("- [Finanças: Expenses by Voice](https://arialgamer.com.br/en/financas/): expense tracker you can talk to: say what you spent and the AI assistant logs it. "
+        "Accounts, cards, installments, budgets, reports and family sharing, offline and in the cloud, no ads. "
+        "In English, Portuguese, Spanish, German, French, Italian, Japanese and Chinese. On Google Play; coming soon to the App Store.")
+
+
 def llms(s):
-    if "/financas/" in s:
+    m = re.search(r"- \[Finanças: [^\]]*\]\(https://arialgamer\.com\.br/en/financas/\)[^\r\n]*", s)
+    if m:  # linha de uma versão anterior (o app tinha 2 idiomas): troca pela atual
+        if m.group(0) != LLMS:
+            s = s[:m.start()] + LLMS + s[m.end():]
+            FEITO["llms.txt (versão nova)"] += 1
         return s
-    return depois(s, r'(?P<nl>\r?\n)(?P<ind>)- \[Acervo: Your Collection\][^\r\n]*',
-                  "- [Finanças: Expenses by Voice](https://arialgamer.com.br/en/financas/): expense tracker you can talk to: say what you spent and the AI assistant logs it. "
-                  "Accounts, cards, installments, budgets, reports and family sharing, offline and in the cloud, no ads. App in English and Portuguese. "
-                  "On Google Play; coming soon to the App Store.", None, "llms.txt")
+    return depois(s, r'(?P<nl>\r?\n)(?P<ind>)- \[Acervo: Your Collection\][^\r\n]*', LLMS.replace("{", "{{").replace("}", "}}"), None, "llms.txt")
 
 
 def sitemap(s):
@@ -423,7 +463,7 @@ def main():
     todas = [f for f in todas if not f.startswith(("play-dev-page/", "_paginas/", ".claude/", "node_modules/")) and "/financas/" not in "/" + f]
     iniciais = {("" if l == "pt" else l + "/") + "index.html" for l in LANGS}
     for rel in todas:
-        s0 = ler(rel); s = s0
+        s0 = ler(rel); s = no_idioma(s0, lang_de(rel))
         if 'class="fjogos"' in s or 'class="others"' in s or '<li class="app">' in s:
             s = pagina_comum(rel, s)
         if re.match(r"(\w\w/)?acervo/", rel):
@@ -432,7 +472,7 @@ def main():
             s = pagina_inicial(rel, s)
         gravar(rel, s, s0)
     for lang, rel in PRESS_ARQ.items():
-        s0 = ler(rel); gravar(rel, imprensa(lang, s0), s0)
+        s0 = ler(rel); gravar(rel, imprensa(lang, no_idioma(s0, lang)), s0)
     zip_imprensa()
     s0 = ler("home.css")
     if ".card.financas" not in s0:

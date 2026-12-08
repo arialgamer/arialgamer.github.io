@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finanças：说一句就记账的记账应用 · Arial Gamer</title>
-<meta name="description" content="Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。应用提供英语和葡萄牙语。">
+<meta name="description" content="Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://arialgamer.com.br/zh/financas/">
 <link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/financas/">
@@ -22,8 +22,8 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://arialgamer.com.br/zh/financas/">
 <meta property="og:title" content="Finanças：说一句就记账的记账应用 · Arial Gamer">
-<meta property="og:description" content="Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。应用提供英语和葡萄牙语。">
-<meta property="og:image" content="https://arialgamer.com.br/media/financas-destaque-en.jpg">
+<meta property="og:description" content="Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。">
+<meta property="og:image" content="https://arialgamer.com.br/media/financas-destaque-zh.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,8 +54,8 @@
   {
    "@type": "MobileApplication",
    "@id": "https://arialgamer.com.br/financas/#app",
-   "name": "Finanças: Expenses by Voice",
-   "description": "Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。应用提供英语和葡萄牙语。",
+   "name": "Finanças：语音记账",
+   "description": "Finanças 让你用说话管理钱：说出花了多少，助手就帮你记账。支持账户、信用卡、分期、预算和报表，无广告。Android 版已上架，iPhone 版即将推出。",
    "url": "https://arialgamer.com.br/zh/financas/",
    "image": "https://arialgamer.com.br/financas.png",
    "applicationCategory": "FinanceApplication",
@@ -65,7 +65,13 @@
    ],
    "inLanguage": [
     "pt-BR",
-    "en"
+    "en",
+    "es",
+    "de",
+    "fr",
+    "it",
+    "ja",
+    "zh-Hans"
    ],
    "author": {
     "@id": "https://arialgamer.com.br/#org"
@@ -140,7 +146,7 @@
      "name": "如何删除我的账户？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "在应用中进入 Settings → Your account → Delete account。账户和所有数据都会被删除。删除账户不会取消订阅：请在 Google Play 或 App Store 中取消。"
+      "text": "在应用中进入“设置 → 你的账号 → 注销账号”。账户和所有数据都会被删除。删除账户不会取消订阅：请在 Google Play 或 App Store 中取消。"
      }
     },
     {
@@ -148,7 +154,7 @@
      "name": "支持哪些手机和语言？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Android 版已在 Google Play 上架。iPhone 和 iPad 版即将登陆 App Store。应用提供英语和葡萄牙语版本。"
+      "text": "Android 版已在 Google Play 上架。iPhone 和 iPad 版即将登陆 App Store。应用提供简体中文、英语、葡萄牙语、西班牙语、德语、法语、意大利语和日语版本。"
      }
     }
    ]
@@ -499,6 +505,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 .financas.solo .more { margin-right: 18px }
 .financas.solo .info h1 { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.04 }
 @media (max-width: 860px) { .financas.solo .head { align-items: flex-start } .financas.solo .head img { width: 64px; height: 64px } .financas.solo .info h1 { font-size: 34px } }
+.financas.solo .info h1 .inteiro { white-space: nowrap }
 </style>
 </head>
 <body class="no-js">
@@ -538,34 +545,34 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="info">
         <div class="head">
           <img src="/financas.png" alt="" width="84" height="84">
-          <div><p class="eyebrow">Arial Gamer 出品的应用</p><h1>Finanças: Expenses by Voice</h1></div>
+          <div><p class="eyebrow">Arial Gamer 出品的应用</p><h1>Finanças：<span class="inteiro">语音记账</span></h1></div>
         </div>
         <p class="tag">说出花了多少，就搞定：助手帮你记账 🎙️💸</p>
-        <p class="lead">账户、信用卡、分期和预算，全在一个应用里。用说的或用打字，离线也能用，所有数据都存到云端。应用提供英语和葡萄牙语版本。</p>
+        <p class="lead">账户、信用卡、分期和预算，全在一个应用里。用说的或用打字，离线也能用，所有数据都存到云端。</p>
         <span class="price">📦 免费开始 · 🚫 无广告</span>
         <div class="stores">
           <a class="store" href="https://play.google.com/store/apps/details?id=com.arial.financas&amp;hl=zh-CN" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span><small>获取于</small><strong>Google Play</strong></span></a>
           <span class="store outline wait"><svg><use href="#i-apple"/></svg><span><small>即将登陆</small><strong>App Store</strong></span></span>
         </div>
-        <a class="more" href="/financas-privacidade/#en">Finanças 隐私政策 →</a>
+        <a class="more" href="/financas-privacidade/#zh">Finanças 隐私政策 →</a>
       </div>
       <div class="player" data-player>
         <div class="phone"><div class="screen">
-          <video muted playsinline preload="none" poster="/media/fotos/financas-assistente-en.jpg"><source src="/media/fotos/financas-assistente-en.mp4" type="video/mp4"></video>
+          <video muted playsinline preload="none" poster="/media/fotos/financas-assistente-zh.jpg"><source src="/media/fotos/financas-assistente-zh.mp4" type="video/mp4"></video>
         </div></div>
         <div class="clips" role="group" aria-label="选择 Finanças 视频">
-          <button class="clip" type="button" aria-pressed="true" data-src="/media/fotos/financas-assistente-en"><img src="/media/fotos/financas-assistente-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>助手</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-inicio-en"><img src="/media/fotos/financas-inicio-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>首页</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-lancamento-en"><img src="/media/fotos/financas-lancamento-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>记账</button>
-          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-relatorios-en"><img src="/media/fotos/financas-relatorios-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>报表</button>
+          <button class="clip" type="button" aria-pressed="true" data-src="/media/fotos/financas-assistente-zh"><img src="/media/fotos/financas-assistente-zh.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>助手</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-inicio-zh"><img src="/media/fotos/financas-inicio-zh.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>首页</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-lancamento-zh"><img src="/media/fotos/financas-lancamento-zh.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>记账</button>
+          <button class="clip" type="button" aria-pressed="false" data-src="/media/fotos/financas-relatorios-zh"><img src="/media/fotos/financas-relatorios-zh.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>报表</button>
         </div>
       </div>
     </div>
     <div class="wrap shots">
-      <figure class="reveal"><img src="/media/financas-shot-assistente-en.jpg" alt="助手记下一笔药店支出并回答买菜花了多少" loading="lazy"><figcaption>说话提问和记账</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-planejamento-en.jpg" alt="本月预算，显示每个类别还剩多少" loading="lazy"><figcaption>按类别的预算</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-cartoes-en.jpg" alt="显示账单、账单日、还款日和可用额度的信用卡" loading="lazy"><figcaption>信用卡和账单</figcaption></figure>
-      <figure class="reveal"><img src="/media/financas-shot-lancamentos-en.jpg" alt="本月的收入和支出记录" loading="lazy"><figcaption>整个月的收支</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-assistente-zh.jpg" alt="助手记下一笔药店支出并回答这个月超市花了多少" loading="lazy"><figcaption>说话提问和记账</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-planejamento-zh.jpg" alt="本月预算，显示每个类别还剩多少" loading="lazy"><figcaption>按类别的预算</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-cartoes-zh.jpg" alt="显示账单、账单日、还款日和可用额度的信用卡" loading="lazy"><figcaption>信用卡和账单</figcaption></figure>
+      <figure class="reveal"><img src="/media/financas-shot-lancamentos-zh.jpg" alt="本月的收入和支出记录" loading="lazy"><figcaption>整个月的收支</figcaption></figure>
     </div>
   </section>
 
@@ -603,8 +610,8 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
         <details><summary>怎么用说话记账？</summary><p>点麦克风，说出花了多少、花在哪、怎么付的。助手能听懂金额、类别、付款方式和日期，并把记录显示在一张可以编辑或撤销的卡片上。也可以打字。</p></details>
         <details><summary>应用会连接我的银行吗？</summary><p>不会。Finanças 从不索要银行密码，也不访问你的账户：金额由你说出、输入或分享。没有广告，没有追踪。</p></details>
         <details><summary>离线能用吗？</summary><p>能。记账、账户和报表无需联网。用邮箱登录后，联网时所有数据都会保存到云端。助手需要联网。</p></details>
-        <details><summary>如何删除我的账户？</summary><p>在应用中进入 Settings → Your account → Delete account。账户和所有数据都会被删除。删除账户不会取消订阅：请在 Google Play 或 App Store 中取消。</p></details>
-        <details><summary>支持哪些手机和语言？</summary><p>Android 版已在 Google Play 上架。iPhone 和 iPad 版即将登陆 App Store。应用提供英语和葡萄牙语版本。</p></details>
+        <details><summary>如何删除我的账户？</summary><p>在应用中进入“设置 → 你的账号 → 注销账号”。账户和所有数据都会被删除。删除账户不会取消订阅：请在 Google Play 或 App Store 中取消。</p></details>
+        <details><summary>支持哪些手机和语言？</summary><p>Android 版已在 Google Play 上架。iPhone 和 iPad 版即将登陆 App Store。应用提供简体中文、英语、葡萄牙语、西班牙语、德语、法语、意大利语和日语版本。</p></details>
       </div>
     </div>
   </section>
@@ -635,7 +642,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
     <nav aria-label="Finanças">
       <a href="/zh/financas/">Finanças</a>
       <a href="/financas/baixar/">下载 Finanças</a>
-      <a href="/financas-privacidade/#en">Finanças 隐私政策</a>
+      <a href="/financas-privacidade/#zh">Finanças 隐私政策</a>
       <a href="/zh/acervo/">Acervo</a>
       <a href="/zh/#jogos">游戏</a>
     </nav>
