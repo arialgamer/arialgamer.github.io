@@ -15,8 +15,8 @@
     'acervo-shot-detalhe': 'fotos/acervo-detalhe', 'acervo-shot-identificar': 'fotos/acervo-identificar', 'acervo-shot-relatorio': 'fotos/acervo-relatorio', 'acervo-shot-colecao': 'fotos/acervo-colecao',
     'financas-shot-assistente': 'fotos/financas-assistente', 'financas-shot-lancamentos': 'fotos/financas-lancamento',
   };
-  // o Finanças só existe em português e inglês: fora do português, os vídeos dele são os gravados em inglês
-  const EM_INGLES = /^fotos\/financas-/;
+  // o Finanças e o Acervo têm os vídeos gravados em cada idioma do site (fotos/financas-assistente-de.mp4, fotos/acervo-colecao-de.mp4): fora do português, abre o do idioma da página
+  const POR_IDIOMA = /^fotos\/(financas|acervo)-/;
   // a luta contra o deus final de cada uma das 11 mitologias do Deicida
   for (let i = 1; i <= 11; i++) { const n = String(i).padStart(2, '0'); VIDEO['deicida-mito-' + n] = 'mitos/deicida-mito-' + n; }
   const TXT = {
@@ -86,7 +86,7 @@
 
   function abrirVideo(img, nome, texto) {
     video.poster = img.currentSrc || img.src;
-    const arquivo = VIDEO[nome] + (IDIOMA !== 'pt' && EM_INGLES.test(VIDEO[nome]) ? '-en' : '');
+    const arquivo = VIDEO[nome] + (IDIOMA !== 'pt' && TXT[IDIOMA] && POR_IDIOMA.test(VIDEO[nome]) ? '-' + IDIOMA : '');
     video.src = '/media/' + arquivo + '.mp4';
     video.setAttribute('aria-label', texto);
     legenda.textContent = texto;
