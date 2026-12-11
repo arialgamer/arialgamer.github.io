@@ -157,7 +157,7 @@ def jsonld(k, j):
         {"@type": "ListItem", "position": 2, "name": j["nome"], "item": url}]}
     faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in j["faq"]]}
     vids = [{"@type": "VideoObject", "name": n, "description": n + ". Vídeo gravado no jogo.", "thumbnailUrl": SITE + f"media/{v}.jpg",
-             "contentUrl": SITE + f"media/{v}.mp4", "uploadDate": "2026-11-05", "duration": duracao(v), "inLanguage": "pt-BR",
+             "contentUrl": SITE + f"media/{v}.mp4", "uploadDate": "2026-11-05T12:00:00-03:00", "duration": duracao(v), "inLanguage": "pt-BR",
              "about": {"@id": url + "#app"}} for v, n in j["videos"]]
     return json.dumps({"@context": "https://schema.org", "@graph": [org, app, crumbs, faq] + vids}, ensure_ascii=False, indent=1)
 
