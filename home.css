@@ -92,3 +92,7 @@
 /* Finanças: cor do cartão e a App Store ainda "em breve" (ícone apagado, sem link) */
 .cards .card.financas { --c: #2DD4BF; --c-ink: #042F2E; --glow: rgba(45,212,191,.25) }
 .card .lojas .breve { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.45); cursor: default }
+
+/* Tabela de preços: o preço do Deicida ("Grátis para começar · jogo completo R$ 49,99") é longo; só essa célula (class "pr longo") quebra a linha */
+.sobre .precos-box > .precos td.pr.longo { white-space: normal; min-width: 10em }
+@media (max-width: 640px) { .sobre .precos-box > .precos td.pr.longo { min-width: 0; text-align: right } }

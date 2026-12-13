@@ -69,7 +69,7 @@ T = {
   h3p="Quanto custa cada jogo", th=("Jogo", "Preço", "Onde jogar", "Privacidade"),
   priv="Política",
   linhas={
-   "deicida": ("Grátis", "iPhone, iPad e Android. Prólogo e 1ª fase liberados; as fases 2 a 10 chegam por compra dentro do jogo."),
+   "deicida": ("Grátis para começar&nbsp;· jogo completo R$&nbsp;49,99", "iPhone, iPad e Android. Grátis: prólogo e fase 1 (Sobek). Jogo completo, com as 11 mitologias, por R$ 49,99 em compra única."),
    "rota": ("R$ 4,90", "iPhone, iPad e Android. Jogo completo, sem compras dentro do app."),
    "volei": ("R$ 4,90", "iPhone, iPad e Android. Jogo completo, sem compras dentro do app."),
    "gol": ("R$ 3,90", "iPhone, iPad e Android. Tudo liberado, sem compras dentro do app."),
@@ -90,7 +90,7 @@ T = {
   h3p="What each game costs", th=("Game", "Price", "Where to play", "Privacy"),
   priv="Policy",
   linhas={
-   "deicida": ("Free", "iPhone, iPad and Android. Prologue and level 1 unlocked; levels 2 to 10 coming as an in-app purchase."),
+   "deicida": ("Free to start&nbsp;· full game US$&nbsp;9.99", "iPhone, iPad and Android. Free: prologue and level 1 (Sobek). The full game, with all 11 mythologies, is a one-time purchase of US$ 9.99."),
    "rota": ("Paid, one-time", "iPhone, iPad and Android. Full game, no in-app purchases."),
    "volei": ("Paid, one-time", "iPhone, iPad and Android. Full game, no in-app purchases."),
    "gol": ("Paid, one-time", "iPhone, iPad and Android. Everything unlocked, no in-app purchases."),
@@ -111,7 +111,7 @@ T = {
   h3p="Cuánto cuesta cada juego", th=("Juego", "Precio", "Dónde jugar", "Privacidad"),
   priv="Política",
   linhas={
-   "deicida": ("Gratis", "iPhone, iPad y Android. Prólogo y nivel 1 desbloqueados; los niveles 2 a 10 llegarán como compra dentro del juego."),
+   "deicida": ("Gratis para empezar&nbsp;· juego completo US$&nbsp;9,99", "iPhone, iPad y Android. Gratis: prólogo y fase 1 (Sobek). Juego completo, con las 11 mitologías, en una compra única (US$ 9,99)."),
    "rota": ("De pago, pago único", "iPhone, iPad y Android. Juego completo, sin compras dentro de la app."),
    "volei": ("De pago, pago único", "iPhone, iPad y Android. Juego completo, sin compras dentro de la app."),
    "gol": ("De pago, pago único", "iPhone, iPad y Android. Todo desbloqueado, sin compras dentro de la app."),
@@ -132,7 +132,7 @@ T = {
   h3p="Was jedes Spiel kostet", th=("Spiel", "Preis", "Wo spielen", "Datenschutz"),
   priv="Richtlinie",
   linhas={
-   "deicida": ("Kostenlos", "iPhone, iPad und Android. Prolog und Level 1 frei; Level 2 bis 10 kommen als In-App-Kauf."),
+   "deicida": ("Kostenlos starten&nbsp;· Vollversion 9,99&nbsp;US$", "iPhone, iPad und Android. Kostenlos: Prolog und Level 1 (Sobek). Die Vollversion mit allen 11 Mythologien als einmaliger Kauf (9,99 US$)."),
    "rota": ("Einmalkauf", "iPhone, iPad und Android. Vollversion, keine In-App-Käufe."),
    "volei": ("Einmalkauf", "iPhone, iPad und Android. Vollversion, keine In-App-Käufe."),
    "gol": ("Einmalkauf", "iPhone, iPad und Android. Alles freigeschaltet, keine In-App-Käufe."),
@@ -153,7 +153,7 @@ T = {
   h3p="Combien coûte chaque jeu", th=("Jeu", "Prix", "Où jouer", "Confidentialité"),
   priv="Politique",
   linhas={
-   "deicida": ("Gratuit", "iPhone, iPad et Android. Prologue et niveau 1 débloqués ; les niveaux 2 à 10 arriveront en achat intégré."),
+   "deicida": ("Gratuit pour commencer&nbsp;· jeu complet 9,99&nbsp;$&nbsp;US", "iPhone, iPad et Android. Gratuit : prologue et niveau 1 (Sobek). Le jeu complet, avec les 11 mythologies, en achat unique (9,99 $ US)."),
    "rota": ("Payant, achat unique", "iPhone, iPad et Android. Jeu complet, sans achats intégrés."),
    "volei": ("Payant, achat unique", "iPhone, iPad et Android. Jeu complet, sans achats intégrés."),
    "gol": ("Payant, achat unique", "iPhone, iPad et Android. Tout débloqué, sans achats intégrés."),
@@ -174,7 +174,7 @@ T = {
   h3p="Quanto costa ogni gioco", th=("Gioco", "Prezzo", "Dove giocare", "Privacy"),
   priv="Informativa",
   linhas={
-   "deicida": ("Gratis", "iPhone, iPad e Android. Prologo e livello 1 sbloccati; i livelli da 2 a 10 arriveranno come acquisto in-app."),
+   "deicida": ("Gratis per iniziare&nbsp;· gioco completo 9,99&nbsp;US$", "iPhone, iPad e Android. Gratis: prologo e livello 1 (Sobek). Il gioco completo, con tutte le 11 mitologie, in un acquisto unico (9,99 US$)."),
    "rota": ("A pagamento, una tantum", "iPhone, iPad e Android. Gioco completo, senza acquisti in-app."),
    "volei": ("A pagamento, una tantum", "iPhone, iPad e Android. Gioco completo, senza acquisti in-app."),
    "gol": ("A pagamento, una tantum", "iPhone, iPad e Android. Tutto sbloccato, senza acquisti in-app."),
@@ -195,7 +195,7 @@ T = {
   h3p="各ゲームの価格", th=("ゲーム", "価格", "対応機種", "プライバシー"),
   priv="ポリシー",
   linhas={
-   "deicida": ("無料", "iPhone・iPad・Android。プロローグとステージ 1 は無料、ステージ 2〜10 はアプリ内課金で近日追加。"),
+   "deicida": ("無料で始められる・完全版 US$9.99", "iPhone・iPad・Android。無料：プロローグとステージ1（ソベク）。11の神話すべてを収めた完全版は買い切り US$9.99。"),
    "rota": ("買い切り", "iPhone・iPad・Android。完全版、アプリ内課金なし。"),
    "volei": ("買い切り", "iPhone・iPad・Android。完全版、アプリ内課金なし。"),
    "gol": ("買い切り", "iPhone・iPad・Android。すべて解放済み、アプリ内課金なし。"),
@@ -216,7 +216,7 @@ T = {
   h3p="每款游戏的价格", th=("游戏", "价格", "平台", "隐私"),
   priv="政策",
   linhas={
-   "deicida": ("免费", "iPhone、iPad 和 Android。序章和第 1 关免费，第 2 至 10 关将以应用内购买推出。"),
+   "deicida": ("免费开始&nbsp;· 完整版 9.99&nbsp;美元", "iPhone、iPad 和 Android。免费：序章和第 1 关（索贝克）。包含全部 11 个神话的完整版，一次性购买 9.99 美元。"),
    "rota": ("付费，一次买断", "iPhone、iPad 和 Android。完整版，无应用内购买。"),
    "volei": ("付费，一次买断", "iPhone、iPad 和 Android。完整版，无应用内购买。"),
    "gol": ("付费，一次买断", "iPhone、iPad 和 Android。全部解锁，无应用内购买。"),
@@ -238,7 +238,8 @@ def secao(L, pre):
     linhas = ""
     for j, (preco, onde) in L["linhas"].items():
         pag, priv = ROTAS[j]
-        linhas += (f'<tr><td><a href="{pre}{pag}">{NOMES[j]}</a></td><td class="pr">{preco}</td>'
+        cls = "pr longo" if j == "deicida" else "pr"  # o preço do Deicida é longo e pode quebrar a linha: ver home.css
+        linhas += (f'<tr><td><a href="{pre}{pag}">{NOMES[j]}</a></td><td class="{cls}">{preco}</td>'
                    f'<td class="pf">{onde}</td><td class="pv"><a href="{priv}">{L["priv"]}</a></td></tr>')
     return f"""{MARCA_INI}
   <section class="extra sobre" id="sobre">

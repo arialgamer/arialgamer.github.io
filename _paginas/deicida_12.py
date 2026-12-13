@@ -2,6 +2,9 @@
 # armas e armaduras de cada mitologia no lugar das "duas khopesh", cartões e pergunta da 1.2, nos 8 idiomas.
 # Mexe só nos trechos do Deicida (página do jogo, bloco da home, linha da tabela de preços, kit de imprensa,
 # sitemap e llms.txt). Uso: python _paginas/deicida_12.py
+# ATENÇÃO (09/12/2026): os preços por capítulo e o Passe acima acabaram em 05/12/2026 (ver _paginas/deicida_preco_0512.py).
+# Hoje o prólogo e a luta contra Sobek são grátis e o jogo completo custa R$ 49,99 / US$ 9.99, em compra única, sem anúncios.
+# Por isso as trocas de preço (PT_PRICES, US_PRICES) estão vazias e o llms.txt recebe o texto de hoje: rodar de novo não volta os preços velhos.
 import io, json, re, sys
 from pathlib import Path
 
@@ -20,9 +23,8 @@ def esc(t):  # texto para HTML (as páginas escrevem o apóstrofo como &#x27;)
 
 
 # preços: só dentro dos trechos do Deicida
-PT_PRICES = [('R$ 14,90', 'R$ 9,99'), ('R$&nbsp;14,90', 'R$&nbsp;9,99'), ('R$ 79,90', 'R$ 69,99'), ('R$&nbsp;79,90', 'R$&nbsp;69,99'),
-             ('R$&nbsp;163,90', 'R$&nbsp;109,89'), ('R$ 163,90', 'R$ 109,89')]
-US_PRICES = [('2.99', '1.99'), ('2,99', '1,99'), ('14.99', '13.99'), ('14,99', '13,99'), ('32.89', '21.89'), ('32,89', '21,89')]
+PT_PRICES = []  # (até 05/12: capítulo R$ 9,99 e Passe R$ 69,99; não existem mais)
+US_PRICES = []  # (até 05/12: capítulo US$ 1.99 e Passe US$ 13.99; não existem mais)
 
 
 def prices(l, t):
@@ -278,6 +280,7 @@ p = ROOT / 'sitemap.xml'; s = load(p); t = s
 for l in LANGS: t = t.replace(*META[l])
 save(p, s, t)
 p = ROOT / 'llms.txt'; s = load(p)
-save(p, s, s.replace('US$ 2.99 each, or US$ 14.99 for the Deicida Pass', 'US$ 1.99 each, or US$ 13.99 for the Deicida Pass'))
+save(p, s, re.sub(r'Free on iPhone and Android with the prologue and the first level; the other chapters are in-app purchases \([^)]*\)\.',
+                  'Free prologue and first battle; full game US$ 9.99 (R$ 49,99), one-time purchase, no ads.', s))
 
 print('\n'.join(sorted(changed)))
