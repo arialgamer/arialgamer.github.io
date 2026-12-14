@@ -677,6 +677,8 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     const select = (k) => { i = k; clips.forEach((c, n) => { c.setAttribute('aria-pressed', n === k); c.querySelector('.bar span').style.width = '0'; });
       const base = clips[k].dataset.src; video.poster = base + '.jpg'; video.src = base + '.mp4'; video.play().catch(() => {}); };
     clips.forEach((c, n) => c.addEventListener('click', () => select(n)));
+    // com mouse, passar o mouse na miniatura já troca o vídeo (como o leque da home); o clique continua valendo
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) clips.forEach((c, n) => { let t; c.addEventListener('mouseenter', () => { t = setTimeout(() => { if (n !== i) select(n); }, 120); }); c.addEventListener('mouseleave', () => clearTimeout(t)); });
     video.addEventListener('ended', () => select((i + 1) % clips.length));
     video.addEventListener('timeupdate', () => { if (video.duration) clips[i].querySelector('.bar span').style.width = (video.currentTime / video.duration * 100) + '%'; });
     new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !reduzir) { video.preload = 'auto'; video.play().catch(() => {}); } else video.pause(); }), { threshold: .4 }).observe(video);

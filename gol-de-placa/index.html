@@ -922,6 +922,8 @@ document.querySelectorAll('[data-player]').forEach((p) => {
     if (play) video.play().catch(() => {});
   };
   clips.forEach((c, n) => c.addEventListener('click', () => select(n)));
+  // com mouse, passar o mouse na miniatura já troca o vídeo (como o leque da home); o clique continua valendo
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) clips.forEach((c, n) => { let t; c.addEventListener('mouseenter', () => { t = setTimeout(() => { if (n !== i) select(n); }, 120); }); c.addEventListener('mouseleave', () => clearTimeout(t)); });
   video.addEventListener('ended', () => select((i + 1) % clips.length));
   video.addEventListener('timeupdate', () => {
     if (video.duration) clips[i].querySelector('.bar span').style.width = (video.currentTime / video.duration * 100) + '%';

@@ -109,6 +109,35 @@
     abrirVideo(b.dataset.mascoteVideo);
   });
 
+  // com mouse, passar o mouse num cartão já toca o vídeo ali mesmo (sem som, em loop), como os cartões da home;
+  // o clique continua abrindo a janela com som. No celular e com "reduzir movimento" fica só o clique.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const css = document.createElement('style');
+    css.textContent = '.masc-previa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; pointer-events: none }'
+      + ' .masc-card.previa .masc-previa { opacity: 1 } .masc-card.previa::after { opacity: 0 } .masc-card span { z-index: 1 }';
+    document.head.appendChild(css);
+    document.querySelectorAll('.masc-card[data-mascote-video]').forEach((c) => {
+      let v = null, dentro = false;
+      c.addEventListener('mouseenter', () => {
+        dentro = true;
+        if (!v) {
+          const id = c.dataset.mascoteVideo;
+          v = document.createElement('video');
+          v.className = 'masc-previa';
+          v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+          v.setAttribute('aria-hidden', 'true');
+          v.src = `/media/mascote/${pasta(id)}${id}.mp4`;
+          c.querySelector('img').after(v);
+        }
+        v.currentTime = 0;
+        v.play().then(() => { if (dentro) c.classList.add('previa'); else v.pause(); }).catch(() => {});
+      });
+      const parar = () => { dentro = false; c.classList.remove('previa'); if (v) v.pause(); };
+      c.addEventListener('mouseleave', parar);
+      c.addEventListener('click', parar);
+    });
+  }
+
   // ---------- o mascote que conversa ----------
   function montar(el) {
     const classe = `masc-bot${EPOCA ? ' ' + EPOCA : ''}`, pulo0 = `<span class="masc-pulo">${ROBO_EP}</span>`;
