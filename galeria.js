@@ -1,7 +1,9 @@
 /* Fotos embaixo de cada jogo viram vídeo: clicar (ou tocar) numa foto abre uma janela com o vídeo daquela cena.
    Vale também para as lutas contra o deus final de cada mitologia do Deicida (faixa .mitos e cartões .mito-foto).
    O vídeo só carrega no clique e começa sem som (dá para ligar nos controles). Fecha no X, clicando fora ou com Esc.
-   Foto sem vídeo na lista continua como está. */
+   Foto sem vídeo na lista continua como está.
+   No computador (mouse), passar o mouse na foto já toca o vídeo ali mesmo, sem som e em loop, como os cartões da home;
+   o clique continua abrindo a janela grande. No celular e com "reduzir movimento" fica só o clique. */
 (() => {
   // foto (nome do arquivo, sem .jpg) → vídeo (em /media, sem .mp4)
   const VIDEO = {
@@ -38,10 +40,14 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  .tem-video { cursor: pointer }
+  .tem-video { cursor: pointer; position: relative }
+  .gv-previa { position: absolute; object-fit: cover; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 1; background: #000 }
+  .tem-video.previa .gv-previa { opacity: 1 }
+  .tem-video > figcaption { z-index: 2 } /* a legenda fica por cima do vídeo, como fica por cima da foto */
+  .tem-video.previa::after { opacity: 0 }
   .gv-foto { display: block; position: relative; margin: 0 0 14px; border-radius: 14px }
   .gv-foto .mito-foto { margin: 0 }
-  .tem-video::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%;
+  .tem-video::after { z-index: 2; content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%;
     background: rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5.5v13l11-6.5z'/%3E%3C/svg%3E") 56% 50% / 30px no-repeat;
     border: 2px solid rgba(255,255,255,.85); box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .25s, background-color .25s; pointer-events: none }
   .mitos .tem-video::after { width: 46px; height: 46px; margin: -30px 0 0 -23px; background-size: 24px }
@@ -84,10 +90,38 @@
     abrirVideo(img, chave(img), legendaDe(fig));
   }
 
+  const arquivoDe = (nome) => VIDEO[nome] + (IDIOMA !== 'pt' && TXT[IDIOMA] && POR_IDIOMA.test(VIDEO[nome]) ? '-' + IDIOMA : '');
+
+  // prévia ao passar o mouse (só computador com mouse e sem "reduzir movimento")
+  const COM_MOUSE = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const previas = [];
+  function previa(caixa, img) {
+    if (!COM_MOUSE) return;
+    let v = null, dentro = false;
+    caixa.addEventListener('mouseenter', () => {
+      dentro = true;
+      if (!v) {
+        v = document.createElement('video');
+        v.className = 'gv-previa';
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-hidden', 'true');
+        v.src = '/media/' + arquivoDe(chave(img)) + '.mp4';
+        caixa.appendChild(v);
+        previas.push(() => { dentro = false; caixa.classList.remove('previa'); v.pause(); });
+      }
+      // cobre exatamente a foto (a legenda embaixo continua à mostra)
+      Object.assign(v.style, { left: img.offsetLeft + 'px', top: img.offsetTop + 'px', width: img.offsetWidth + 'px', height: img.offsetHeight + 'px',
+        borderRadius: getComputedStyle(img).borderRadius });
+      v.currentTime = 0;
+      v.play().then(() => { if (dentro) caixa.classList.add('previa'); else v.pause(); }).catch(() => {});
+    });
+    caixa.addEventListener('mouseleave', () => { dentro = false; caixa.classList.remove('previa'); if (v) v.pause(); });
+  }
+
   function abrirVideo(img, nome, texto) {
+    previas.forEach((parar) => parar());
     video.poster = img.currentSrc || img.src;
-    const arquivo = VIDEO[nome] + (IDIOMA !== 'pt' && TXT[IDIOMA] && POR_IDIOMA.test(VIDEO[nome]) ? '-' + IDIOMA : '');
-    video.src = '/media/' + arquivo + '.mp4';
+    video.src = '/media/' + arquivoDe(nome) + '.mp4';
     video.setAttribute('aria-label', texto);
     legenda.textContent = texto;
     dlg.showModal();
@@ -99,6 +133,7 @@
     const texto = legendaDe(fig);
     fig.classList.add('tem-video');
     fig.addEventListener('click', () => abrir(fig));
+    previa(fig, fig.querySelector('img'));
     // a cópia da faixa que gira (aria-hidden) também abre no clique, mas fica fora do teclado e do leitor de tela
     if (fig.closest('[aria-hidden="true"]')) continue;
     fig.tabIndex = 0;
@@ -118,6 +153,7 @@
     // a foto abre o vídeo; o resto do cartão continua abrindo a lista de deuses
     const ver = (e) => { e.preventDefault(); e.stopPropagation(); abrirVideo(img, chave(img), img.alt); };
     moldura.addEventListener('click', ver);
+    previa(moldura, img);
     moldura.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') ver(e); });
   }
 })();
