@@ -8,7 +8,7 @@ import os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS_ID = "/* ---------- Feito no Brasil + Feito junto com você ---------- */"
 CSS = CSS_ID + """
-.hero h1 .grad.brasil { background: linear-gradient(92deg, #00b84f 0%, #22d36a 30%, #ffdf00 44%, #ffe94d 56%, #3b7bff 72%, #6a9cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.hero h1 .grad.brasil { background: linear-gradient(92deg, #00b84f 0%, #1fd16a 40%, #ffdf00 47%, #ffe233 61%, #3b7bff 67%, #6a9cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
 .juntos { display: flex; align-items: center; gap: 12px; margin: -12px 0 28px; padding: 12px 18px 12px 12px; border-radius: 16px; background: linear-gradient(100deg, rgba(0,184,79,.14), rgba(59,123,255,.14)); border: 1px solid rgba(61,220,132,.5); max-width: 46ch }
 .juntos i { font-style: normal; font-size: 28px; line-height: 1 }
 .juntos b { display: block; font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--green) }
