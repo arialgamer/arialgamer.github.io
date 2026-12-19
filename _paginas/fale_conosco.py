@@ -88,7 +88,7 @@ for lang, (h1a, h1n, dest, ca, cn) in T.items():
     for dirpath, dirs, files in os.walk(base):
         if lang == ".":
             rel = os.path.relpath(dirpath, RAIZ).split(os.sep)[0]
-            if rel in T or rel.startswith((".", "_")): continue
+            if rel != "." and (rel in T or rel.startswith((".", "_"))): continue
         if "index.html" not in files: continue
         p = os.path.join(dirpath, "index.html"); s = ler(p); antes = s
         if 'id="contato"' not in s: continue
