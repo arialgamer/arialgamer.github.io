@@ -843,6 +843,14 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 .nav.aberto ul li.app + li.app { margin-top: 0; padding-top: 0; border-top: 0 }
 /* menu dos jogos aberto entre 1261 e 1365 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
 @media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* ---------- Feito no Brasil + Feito junto com você ---------- */
+.hero h1 .grad.brasil { background: linear-gradient(92deg, #00b84f 0%, #22d36a 30%, #ffdf00 44%, #ffe94d 56%, #3b7bff 72%, #6a9cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.juntos { display: flex; align-items: center; gap: 12px; margin: -12px 0 28px; padding: 12px 18px 12px 12px; border-radius: 16px; background: linear-gradient(100deg, rgba(0,184,79,.14), rgba(59,123,255,.14)); border: 1px solid rgba(61,220,132,.5); max-width: 46ch }
+.juntos i { font-style: normal; font-size: 28px; line-height: 1 }
+.juntos b { display: block; font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--green) }
+.juntos span { display: block; color: var(--muted); font-size: 15px; line-height: 1.35 }
+.juntos a { display: inline-block; margin-top: 6px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.juntos a:hover { color: var(--green) }
 </style>
 </head>
 <body class="no-js">
@@ -904,9 +912,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="wrap">
       <div>
         <p class="eyebrow">Arial Gamer · Games &amp; Apps</p>
-        <h1>Jogos para celular <span class="grad">feitos no Brasil</span></h1>
+        <h1>Jogos para celular <span class="grad brasil">feitos no Brasil</span></h1>
         <p class="lead">Enfrente os deuses de 11 mitologias. Jogue futsal e futebol de areia 5 contra 5. Pilote uma nave até o planeta mais distante. Solte a Super Cortada no vôlei. Bata o pênalti ou defenda no último minuto. Cuide de um bichinho com bichos do Brasil. Esconda-se até atrás da lua. Encha um copo e incline para beber. Oito jogos para jogar sozinho ou com um amigo, a Turma Arial, grátis, para curtir com a turma, o Acervo, para catalogar a sua coleção, e o Finanças, para lançar os gastos falando.</p>
         <p class="noads"><span class="luz a" aria-hidden="true"></span><span class="luz b" aria-hidden="true"></span><i aria-hidden="true">🚫</i><span><b>Sem anúncios</b><span>Nenhum dos nossos jogos tem propaganda. Nada interrompe a diversão.</span></span></p>
+        <p class="juntos"><i aria-hidden="true">🤝</i><span><b>Feito junto com você</b><span>A Arial Gamer trabalha em conjunto com quem joga: suas sugestões e ideias de melhoria entram nos jogos e apps, em evolução contínua.</span><a href="#contato">Mande sua sugestão no Fale conosco →</a></span></p>
         <div class="ctas">
           <a class="btn primary" href="#deicida">Conhecer os jogos</a>
           <a class="btn ghost" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Ver no TikTok</a>

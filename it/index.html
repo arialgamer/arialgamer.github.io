@@ -801,6 +801,14 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 .nav.aberto ul li.app + li.app { margin-top: 0; padding-top: 0; border-top: 0 }
 /* menu dos jogos aberto entre 1261 e 1365 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
 @media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* ---------- Feito no Brasil + Feito junto com você ---------- */
+.hero h1 .grad.brasil { background: linear-gradient(92deg, #00b84f 0%, #22d36a 30%, #ffdf00 44%, #ffe94d 56%, #3b7bff 72%, #6a9cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.juntos { display: flex; align-items: center; gap: 12px; margin: -12px 0 28px; padding: 12px 18px 12px 12px; border-radius: 16px; background: linear-gradient(100deg, rgba(0,184,79,.14), rgba(59,123,255,.14)); border: 1px solid rgba(61,220,132,.5); max-width: 46ch }
+.juntos i { font-style: normal; font-size: 28px; line-height: 1 }
+.juntos b { display: block; font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--green) }
+.juntos span { display: block; color: var(--muted); font-size: 15px; line-height: 1.35 }
+.juntos a { display: inline-block; margin-top: 6px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.juntos a:hover { color: var(--green) }
 </style>
 </head>
 <!-- Página gerada por _paginas/idiomas.py a partir do index.html. Não edite à mão. -->
@@ -863,9 +871,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="wrap">
       <div>
         <p class="eyebrow">Arial Gamer · Games &amp; Apps</p>
-        <h1>Giochi per smartphone <span class="grad">fatti in Brasile</span></h1>
+        <h1>Giochi per smartphone <span class="grad brasil">fatti in Brasile</span></h1>
         <p class="lead">Sfida gli dèi di 11 mitologie. Gioca a futsal e beach soccer 5 contro 5. Pilota un'astronave fino al pianeta più lontano. Scatena la Super Schiacciata a pallavolo. Tira il rigore o paralo all'ultimo minuto. Cresci un animaletto del Brasile. Nasconditi dietro la luna. Riempi un bicchiere e inclina per bere. Otto giochi da fare da solo o con un amico, l'app gratuita Turma Arial da usare con gli amici, Acervo, per catalogare la tua collezione, e Finanças, per registrare le spese a voce.</p>
         <p class="noads"><span class="luz a" aria-hidden="true"></span><span class="luz b" aria-hidden="true"></span><i aria-hidden="true">🚫</i><span><b>Senza pubblicità</b><span>Nessuno dei nostri giochi ha pubblicità. Niente interrompe il divertimento.</span></span></p>
+        <p class="juntos"><i aria-hidden="true">🤝</i><span><b>Fatto insieme a te</b><span>Arial Gamer lavora insieme a chi gioca: i tuoi suggerimenti e le tue idee di miglioramento entrano nei nostri giochi e app, in continua evoluzione.</span><a href="#contato">Mandaci il tuo suggerimento in Contattaci →</a></span></p>
         <div class="ctas">
           <a class="btn primary" href="#deicida">Scopri i giochi</a>
           <a class="btn ghost" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Guarda su TikTok</a>
@@ -1121,9 +1130,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="wrap">
       <div class="card talk reveal">
         <div>
-          <p class="eyebrow">Scrivici</p>
-          <h2>Commenti e suggerimenti</h2>
-          <p>Ti è piaciuto un gioco, hai trovato un problema o hai una nuova idea? Raccontacelo. Leggiamo tutti i messaggi.</p>
+          <p class="eyebrow">Suggerimenti e idee</p>
+          <h2>Contattaci</h2>
+          <p>Arial Gamer cresce insieme a chi gioca. Mandaci il tuo suggerimento, un'idea di miglioramento o un problema che hai trovato: leggiamo tutti i messaggi.</p>
         </div>
         <form class="fale" id="fale" action="https://formsubmit.co/e4fa4681c8ab06fbc3e89e01790799df" method="POST">
           <input type="hidden" name="_subject" value="Comentário no site Arial Gamer">
@@ -1153,7 +1162,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <img class="sig" src="/assinatura.svg" alt="Arial">
       <nav aria-label="Arial Gamer">
         <a href="#sobre">Chi è Arial Gamer</a>
-        <a href="#contato">Commenti e suggerimenti</a>
+        <a href="#contato">Contattaci</a>
         <a href="#apoie">Sostieni Arial Gamer</a>
       </nav>
     </div>
