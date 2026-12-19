@@ -66,15 +66,32 @@ def ler(p):
 def gravar(p, s):
     with open(p, "w", encoding="utf-8", newline="") as f: f.write(s)
 
+# 19/12: ele escolheu "degradê letra a letra": cada letra com um tom, do verde ao azul e ao amarelo
+def frase(h1):
+    i = h1.index('<span class="grad brasil">') + len('<span class="grad brasil">')
+    return h1[i:h1.index('</span>', i)]
+def letras(txt):
+    V, A, Y = (0x1f, 0xd1, 0x6a), (0x4d, 0x8b, 0xff), (0xff, 0xdf, 0x00)
+    mix = lambda c1, c2, t: tuple(round(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
+    n = len([c for c in txt if c != " "]); k = 0; out = []
+    for c in txt:
+        if c == " ": out.append(" "); continue
+        t = k / (n - 1); k += 1
+        cor = mix(V, A, t / 0.5) if t <= 0.5 else mix(A, Y, (t - 0.5) / 0.5)
+        out.append('<span style="color:#%02x%02x%02x">%s</span>' % (cor + (c,)))
+    return '<span class="brletras">' + "".join(out) + '</span>'
+
 NOADS_FIM = "</span></span></p>"
 mudou = 0
 for lang, (h1a, h1n, dest, ca, cn) in T.items():
     # 1) home: h1 com as cores do Brasil, destaque e CSS
     home = os.path.join(RAIZ, lang, "index.html")
     s = ler(home); antes = s
-    if h1n not in s:
-        assert s.count(h1a) == 1, (home, "h1")
-        s = s.replace(h1a, h1n)
+    h1l = h1n.replace('<span class="grad brasil">%s</span>' % frase(h1n), letras(frase(h1n)))
+    if h1l not in s:
+        velho = h1n if h1n in s else h1a
+        assert s.count(velho) == 1, (home, "h1")
+        s = s.replace(velho, h1l)
     if 'class="juntos"' not in s:
         i = s.index('<p class="noads">'); j = s.index(NOADS_FIM, i) + len(NOADS_FIM)
         bloco = ('\n        <p class="juntos"><i aria-hidden="true">🤝</i><span><b>%s</b><span>%s</span>'
