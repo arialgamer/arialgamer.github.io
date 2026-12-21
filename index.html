@@ -712,6 +712,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (max-width: 960px) { .game.wide .wrap:not(.shots), .game.wide.flip .wrap:not(.shots) { grid-template-columns: 1fr } }
 .volei { --c: #ffc93a; --c-ink: #2a1d00; --glow: rgba(60,130,255,.22); --gx: 72%; background: linear-gradient(180deg, transparent, rgba(10,30,70,.55), transparent) }
 .xodo { --c: #b99bff; --c-ink: #1c0b3d; --glow: rgba(180,140,255,.22); --gx: 72% }
+.estilo { --c: #ff8fd2; --c-ink: #3a0a2c; --glow: rgba(255,120,200,.22); --gx: 72% }
+.estilo .screen img { width: 100%; height: 100%; object-fit: cover; display: block }
 .volei .screen img, .xodo .screen img { width: 100%; height: 100%; object-fit: cover; display: block }
 @media (min-width: 1241px) { .fan .phone { width: 210px } }
 .fan .phone:nth-child(1) { transform: translateX(-164%) rotate(-22deg) translateY(142px) scale(0.56); z-index: 1 }
@@ -885,6 +887,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><a href="/volei-total/"><img src="/volei.png" alt="" width="30" height="30" loading="lazy">Vôlei Total</a></li>
           <li><a href="/gol-de-placa/"><img src="/gol.png" alt="" width="30" height="30" loading="lazy">Gol de Placa</a></li>
           <li><a href="/xodo/"><img src="/xodo.png" alt="" width="30" height="30" loading="lazy">Xodó</a></li>
+          <li><a href="/estilo-moda-arial/"><img src="/estilo.png" alt="" width="30" height="30" loading="lazy">Estilo e Moda Arial</a></li>
           <li><a href="/esconde-esconde/"><img src="/esconde.png" alt="" width="30" height="30" loading="lazy">Esconde-Esconde</a></li>
           <li><a href="/gelada/"><img src="/gelada.png" alt="" width="30" height="30" loading="lazy">Gelada</a></li>
           <li><a href="/turma/"><img src="/turma.png" alt="" width="30" height="30" loading="lazy">Turma Arial</a></li>
@@ -1030,6 +1033,16 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
             <span class="ver" aria-hidden="true">Ver o jogo →</span>
           </div>
         </article>
+        <article class="card estilo" id="estilo">
+          <div class="card-img"><img src="/media/estilo-4-pt.jpg" alt="" loading="lazy" width="540" height="1170"></div>
+          <div class="card-body">
+            <div class="card-head"><img src="/estilo.png" alt="" width="58" height="58" loading="lazy"><h3><a href="/estilo-moda-arial/">Estilo e Moda Arial</a></h3></div>
+            <p class="card-tag">Crie o modelo, monte o look e desfile: a banca fala a nota! 👗✨</p>
+            <p class="card-num"><b>50</b>ocasiões para vestir o modelo</p>
+            <div class="card-pe"><span class="card-preco">👗 R$ 2,90</span><span class="lojas"><span class="breve" role="img" aria-label="Em breve na App Store" title="Em breve na App Store"><svg><use href="#i-apple"/></svg></span><span class="breve" role="img" aria-label="Em breve na Google Play" title="Em breve na Google Play"><svg><use href="#i-play"/></svg></span></span></div>
+            <span class="ver" aria-hidden="true">Ver o jogo →</span>
+          </div>
+        </article>
         <article class="card esconde" id="esconde" data-video="/media/topo/esconde-lua.mp4">
           <div class="card-img"><img src="/media/esconde-lua.jpg" alt="" loading="lazy" width="540" height="1170"></div>
           <div class="card-body">
@@ -1107,6 +1120,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/volei-total/"><img src="/media/volei-topo.jpg" alt="" loading="lazy"><span>Vôlei Total</span></a>
           <a href="/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/xodo/"><img src="/media/xodo-moderno.jpg" alt="" loading="lazy"><span>Xodó</span></a>
+          <a href="/estilo-moda-arial/"><img src="/media/estilo-3-pt.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
           <a href="/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/acervo/"><img src="/media/acervo-shot-colecao.jpg" alt="" loading="lazy"><span>Acervo</span></a>
@@ -1131,7 +1145,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         </div>
         <ul class="promessas"><li><b>🚫 Sem anúncios</b>Em nenhum jogo, nunca.</li><li><b>🔒 Sem coleta de dados</b>Os jogos não pedem cadastro e não guardam dados pessoais.</li><li><b>💳 Preço claro</b>Você vê o valor antes de baixar. Sem pegadinha.</li><li><b>🌎 8 idiomas</b>Português, inglês, espanhol, alemão, francês, italiano, japonês e chinês.</li></ul>
         <details class="precos-box"><summary>Quanto custa cada jogo</summary>
-        <table class="precos"><thead><tr><th>Jogo</th><th>Preço</th><th>Onde jogar</th><th>Privacidade</th></tr></thead><tbody><tr><td><a href="/turma/">Turma Arial</a></td><td class="pr">Grátis</td><td class="pf">iPhone, iPad e Android. Sem anúncios e sem compras.</td><td class="pv"><a href="/turma-privacidade/">Política</a></td></tr><tr><td><a href="/deicida/">Deicida</a></td><td class="pr longo">Grátis para começar&nbsp;· jogo completo R$&nbsp;49,99</td><td class="pf">iPhone, iPad e Android. Grátis: prólogo e fase 1 (Sobek). Jogo completo, com as 11 mitologias, por R$ 49,99 em compra única.</td><td class="pv"><a href="/deicida-privacidade/">Política</a></td></tr><tr><td><a href="/golaco/">Golaço Total</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/golaco-privacidade/">Política</a></td></tr><tr><td><a href="/rota-estelar/">Rota Estelar</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/rota-estelar-privacidade/">Política</a></td></tr><tr><td><a href="/volei-total/">Vôlei Total</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/volei-privacidade/">Política</a></td></tr><tr><td><a href="/gol-de-placa/">Gol de Placa</a></td><td class="pr">R$ 3,90</td><td class="pf">iPhone, iPad e Android. Tudo liberado, sem compras dentro do app.</td><td class="pv"><a href="/gol-privacidade/">Política</a></td></tr><tr><td><a href="/xodo/">Xodó</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/xodo-privacidade/">Política</a></td></tr><tr><td><a href="/esconde-esconde/">Esconde-Esconde</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Os 24 lugares liberados, sem compras dentro do app.</td><td class="pv"><a href="/esconde-privacidade/">Política</a></td></tr><tr><td><a href="/gelada/">Gelada</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Sem compras dentro do app.</td><td class="pv"><a href="/gelada-privacidade/">Política</a></td></tr><tr><td><a href="/acervo/">Acervo</a></td><td class="pr">Grátis</td><td class="pf">iPhone e Android. Premium opcional: R$ 9,90/mês ou R$ 79,90/ano, com 7 dias grátis no anual para quem nunca assinou.</td><td class="pv"><a href="/acervo/privacidade/">Política</a></td></tr><tr><td><a href="/financas/">Finanças</a></td><td class="pr">Grátis</td><td class="pf">Android (Google Play). Em breve no iPhone e iPad. Premium opcional: R$ 12,90/mês ou R$ 99,90/ano, com 7 dias grátis para quem assina pela primeira vez.</td><td class="pv"><a href="/financas-privacidade/">Política</a></td></tr></tbody></table>
+        <table class="precos"><thead><tr><th>Jogo</th><th>Preço</th><th>Onde jogar</th><th>Privacidade</th></tr></thead><tbody><tr><td><a href="/turma/">Turma Arial</a></td><td class="pr">Grátis</td><td class="pf">iPhone, iPad e Android. Sem anúncios e sem compras.</td><td class="pv"><a href="/turma-privacidade/">Política</a></td></tr><tr><td><a href="/deicida/">Deicida</a></td><td class="pr longo">Grátis para começar&nbsp;· jogo completo R$&nbsp;49,99</td><td class="pf">iPhone, iPad e Android. Grátis: prólogo e fase 1 (Sobek). Jogo completo, com as 11 mitologias, por R$ 49,99 em compra única.</td><td class="pv"><a href="/deicida-privacidade/">Política</a></td></tr><tr><td><a href="/golaco/">Golaço Total</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/golaco-privacidade/">Política</a></td></tr><tr><td><a href="/rota-estelar/">Rota Estelar</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/rota-estelar-privacidade/">Política</a></td></tr><tr><td><a href="/volei-total/">Vôlei Total</a></td><td class="pr">R$ 4,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/volei-privacidade/">Política</a></td></tr><tr><td><a href="/gol-de-placa/">Gol de Placa</a></td><td class="pr">R$ 3,90</td><td class="pf">iPhone, iPad e Android. Tudo liberado, sem compras dentro do app.</td><td class="pv"><a href="/gol-privacidade/">Política</a></td></tr><tr><td><a href="/xodo/">Xodó</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Jogo completo, sem compras dentro do app.</td><td class="pv"><a href="/xodo-privacidade/">Política</a></td></tr><tr><td><a href="/estilo-moda-arial/">Estilo e Moda Arial</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Em breve nas lojas. Jogo completo, sem anúncios e sem compras dentro do app.</td><td class="pv"><a href="/estilo-privacidade/">Política</a></td></tr><tr><td><a href="/esconde-esconde/">Esconde-Esconde</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Os 24 lugares liberados, sem compras dentro do app.</td><td class="pv"><a href="/esconde-privacidade/">Política</a></td></tr><tr><td><a href="/gelada/">Gelada</a></td><td class="pr">R$ 2,90</td><td class="pf">iPhone, iPad e Android. Sem compras dentro do app.</td><td class="pv"><a href="/gelada-privacidade/">Política</a></td></tr><tr><td><a href="/acervo/">Acervo</a></td><td class="pr">Grátis</td><td class="pf">iPhone e Android. Premium opcional: R$ 9,90/mês ou R$ 79,90/ano, com 7 dias grátis no anual para quem nunca assinou.</td><td class="pv"><a href="/acervo/privacidade/">Política</a></td></tr><tr><td><a href="/financas/">Finanças</a></td><td class="pr">Grátis</td><td class="pf">Android (Google Play). Em breve no iPhone e iPad. Premium opcional: R$ 12,90/mês ou R$ 99,90/ano, com 7 dias grátis para quem assina pela primeira vez.</td><td class="pv"><a href="/financas-privacidade/">Política</a></td></tr></tbody></table>
         <p class="nota">Preços da App Store e do Google Play no Brasil; em outros países, a loja mostra o valor na moeda local.</p></details>
         <h3>Confira por conta própria</h3>
         <div class="confia">
@@ -1231,6 +1245,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="volei-total/">Vôlei Total</a>
         <a href="gol-de-placa/">Gol de Placa</a>
         <a href="xodo/">Xodó</a>
+        <a href="estilo-moda-arial/">Estilo e Moda Arial</a>
         <a href="esconde-esconde/">Esconde-Esconde</a>
         <a href="gelada/">Gelada</a>
         <a href="acervo/">Acervo</a>
@@ -1247,6 +1262,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="volei-privacidade/">Privacidade Vôlei Total</a>
         <a href="gol-privacidade/">Privacidade Gol de Placa</a>
         <a href="xodo-privacidade/">Privacidade Xodó</a>
+        <a href="estilo-privacidade/">Privacidade Estilo e Moda Arial</a>
         <a href="esconde-privacidade/">Privacidade Esconde-Esconde</a>
         <a href="gelada-privacidade/">Privacidade Gelada</a>
         <a href="acervo/privacidade/">Privacidade Acervo</a>
