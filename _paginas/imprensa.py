@@ -28,8 +28,8 @@ LANGS_ARIA = {'pt': 'Idioma', 'en': 'Language', 'es': 'Idioma', 'de': 'Sprache',
 T = {
 'pt': {
  'Contact': 'Contato', 'Download kit': 'Baixar o kit', 'Press kit': 'Kit de imprensa',
- 'Arial Gamer is an independent mobile game studio from Brazil. We make short, joyful games for phones that families and friends can play together: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde and Gelada. All games are ad-free, need no sign-up, collect no data and are available in 8 languages. In 2026 we also launched Acervo, an app to catalog and value collections. New: Deicida, a cinematic hack and slash against the gods of 11 mythologies (out now on Android), and Rota Estelar, a space shooter for the whole family. New on iPhone: Vôlei Total, arcade volleyball, and Xodó, a virtual pet with Brazilian animals.':
- 'A Arial Gamer é um estúdio independente de jogos para celular, do Brasil. Fazemos jogos curtos e alegres para jogar em família e com os amigos: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde e Gelada. Todos os jogos são sem anúncios, sem cadastro, não coletam dados e estão em 8 idiomas. Em 2026 também lançamos o Acervo, um app para catalogar e avaliar coleções. Novidades: Deicida, um hack and slash cinematográfico contra os deuses de 11 mitologias (já no Android), e Rota Estelar, um jogo de nave para toda a família. Novos no iPhone: Vôlei Total, vôlei de arcade, e Xodó, um bichinho virtual com animais brasileiros.',
+ 'Arial Gamer is an independent mobile game studio from Brazil. We make short, joyful games for phones that families and friends can play together: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde and Gelada. All games are ad-free, need no sign-up, collect no data and are available in 8 languages. In 2026 we also launched Acervo, an app to catalog and value collections. New: Deicida, a cinematic hack and slash against the gods of 11 mythologies (out now on Android). Plus Rota Estelar, a space shooter for the whole family. Also on iPhone: Vôlei Total, arcade volleyball, and Xodó, a virtual pet with Brazilian animals.':
+ 'A Arial Gamer é um estúdio independente de jogos para celular, do Brasil. Fazemos jogos curtos e alegres para jogar em família e com os amigos: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde e Gelada. Todos os jogos são sem anúncios, sem cadastro, não coletam dados e estão em 8 idiomas. Em 2026 também lançamos o Acervo, um app para catalogar e avaliar coleções. Novidade: Deicida, um hack and slash cinematográfico contra os deuses de 11 mitologias (já no Android). E ainda Rota Estelar, um jogo de nave para toda a família. No iPhone também: Vôlei Total, vôlei de arcade, e Xodó, um bichinho virtual com animais brasileiros.',
  'Studio': 'Estúdio', 'Based in': 'Sede', 'Brazil': 'Brasil', 'Games': 'Jogos',
  '7, all out now on iPhone and Android': '7, todos já lançados no iPhone e no Android',
  'Apps': 'Apps', 'Acervo (iPhone and Android)': 'Acervo (iPhone e Android)', 'Languages': 'Idiomas',
@@ -57,8 +57,8 @@ T = {
  'The 90s keychain virtual pet is back, with Brazilian animals: a capybara, a golden lion tamarin, an armadillo, a macaw, a river dolphin, an anteater, a jaguar, a toucan and a sea turtle. Hatch an egg, name your pet and look after it in real time, even with the app closed. It never dies, perfect for kids. Shake to bathe it, blow into the microphone to dry it, play 4 mini-games and fill an album with 27 forms. Retro or modern look. Paid download, no ads and no in-app purchases. Out now on the App Store for iPhone and iPad and on Google Play for Android.':
  'O bichinho virtual de chaveiro dos anos 90 está de volta, com animais brasileiros: capivara, mico-leão-dourado, tatu, arara, boto, tamanduá, onça-pintada, tucano e tartaruga-marinha. Choque um ovo, dê um nome ao bichinho e cuide dele em tempo real, mesmo com o app fechado. Ele nunca morre, ideal para crianças. Chacoalhe para dar banho, sopre no microfone para secar, jogue 4 minijogos e complete um álbum com 27 formas. Visual retrô ou moderno. Jogo pago, sem anúncios e sem compras no app. Já na App Store para iPhone e iPad e no Google Play.',
  'Simulation, virtual pet, family': 'Simulação, bichinho virtual, família', 'Hide and seek': 'Esconde-esconde',
- 'A brand-new hide-and-seek game made for the phone: hide, pass the phone and see if the other player finds you, or challenge the computer, which learns your tricks. 24 places by day and by night, a flashlight, a hot-or-cold radar, decoys, rain and lightning, a narrator and a mode for little ones. Online play with a room code.':
- 'Um esconde-esconde novinho, feito para o celular: esconda-se, passe o celular e veja se o outro jogador te acha, ou desafie a máquina, que aprende os seus truques. 24 lugares de dia e de noite, lanterna, radar quente ou frio, iscas, chuva e relâmpagos, narrador e modo para os pequenos. Partida online com código de sala.',
+ 'A hide-and-seek game made for the phone: hide, pass the phone and see if the other player finds you, or challenge the computer, which learns your tricks. 24 places by day and by night, a flashlight, a hot-or-cold radar, decoys, rain and lightning, a narrator and a mode for little ones. Online play with a room code.':
+ 'Um esconde-esconde feito para o celular: esconda-se, passe o celular e veja se o outro jogador te acha, ou desafie a máquina, que aprende os seus truques. 24 lugares de dia e de noite, lanterna, radar quente ou frio, iscas, chuva e relâmpagos, narrador e modo para os pequenos. Partida online com código de sala.',
  'Family, casual': 'Família, casual', '1–4, local or online': '1–4, local ou online', 'Virtual drinks': 'Bebidas virtuais',
  'Remember the app that turned your phone into a glass of beer? Gelada brings it back with 100 drinks, a mix mode where the order of the ingredients changes the result (milk with orange juice curdles!), a talking bartender, a drink of the day and a prank video mode. 100% virtual, 0% alcohol.':
  'Lembra do app que transformava o celular num copo de cerveja? O Gelada traz isso de volta com 100 bebidas, um modo de misturas em que a ordem dos ingredientes muda o resultado (leite com laranja talha!), um barman que fala, a bebida do dia e um modo de vídeo para pegadinhas. 100% virtual, 0% álcool.',
@@ -77,7 +77,7 @@ T = {
 },
 'es': {
  'Contact': 'Contacto', 'Download kit': 'Descargar kit', 'Press kit': 'Kit de prensa',
- 'LEAD': 'Arial Gamer es un estudio independiente de juegos para móviles de Brasil. Hacemos juegos cortos y alegres para jugar en familia y con amigos: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde y Gelada. Todos los juegos son sin anuncios, sin registro, no recogen datos y están en 8 idiomas. En 2026 también lanzamos Acervo, una app para catalogar y valorar colecciones. Novedades: Deicida, un hack and slash cinematográfico contra los dioses de 11 mitologías (ya en Android), y Rota Estelar, un juego de naves para toda la familia. Nuevos en iPhone: Vôlei Total, vóley arcade, y Xodó, una mascota virtual con animales brasileños.',
+ 'LEAD': 'Arial Gamer es un estudio independiente de juegos para móviles de Brasil. Hacemos juegos cortos y alegres para jugar en familia y con amigos: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde y Gelada. Todos los juegos son sin anuncios, sin registro, no recogen datos y están en 8 idiomas. En 2026 también lanzamos Acervo, una app para catalogar y valorar colecciones. Novedad: Deicida, un hack and slash cinematográfico contra los dioses de 11 mitologías (ya en Android). Y también Rota Estelar, un juego de naves para toda la familia. También en iPhone: Vôlei Total, vóley arcade, y Xodó, una mascota virtual con animales brasileños.',
  'Studio': 'Estudio', 'Based in': 'Sede', 'Brazil': 'Brasil', 'Games': 'Juegos',
  '7, all out now on iPhone and Android': '7, todos ya disponibles en iPhone y Android',
  'Apps': 'Apps', 'Acervo (iPhone and Android)': 'Acervo (iPhone y Android)', 'Languages': 'Idiomas',
@@ -100,7 +100,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': 'Mascota virtual · Ya en iPhone y Android',
  'XODO': 'Vuelve la mascota virtual de llavero de los 90, con animales brasileños: un carpincho, un tití león dorado, un armadillo, un guacamayo, un delfín rosado, un oso hormiguero, un jaguar, un tucán y una tortuga marina. Abre un huevo, ponle nombre a tu mascota y cuídala en tiempo real, incluso con la app cerrada. Nunca muere, ideal para niños. Agita el móvil para bañarla, sopla en el micrófono para secarla, juega 4 minijuegos y completa un álbum con 27 formas. Estilo retro o moderno. Juego de pago, sin anuncios ni compras en la app. Ya en la App Store para iPhone y iPad y en Google Play.',
  'Simulation, virtual pet, family': 'Simulación, mascota virtual, familia', 'Hide and seek': 'Escondite',
- 'ESCONDE': 'Un escondite totalmente nuevo hecho para el móvil: escóndete, pasa el móvil y mira si el otro jugador te encuentra, o desafía a la máquina, que aprende tus trucos. 24 lugares de día y de noche, linterna, radar frío o caliente, señuelos, lluvia y relámpagos, narrador y un modo para los peques. Partidas online con código de sala.',
+ 'ESCONDE': 'Un escondite hecho para el móvil: escóndete, pasa el móvil y mira si el otro jugador te encuentra, o desafía a la máquina, que aprende tus trucos. 24 lugares de día y de noche, linterna, radar frío o caliente, señuelos, lluvia y relámpagos, narrador y un modo para los peques. Partidas online con código de sala.',
  'Family, casual': 'Familia, casual', '1–4, local or online': '1–4, local u online', 'Virtual drinks': 'Bebidas virtuales',
  'GELADA': '¿Te acuerdas de la app que convertía el móvil en un vaso de cerveza? Gelada la recupera con 100 bebidas, un modo de mezclas en el que el orden de los ingredientes cambia el resultado (¡la leche con zumo de naranja se corta!), un barman que habla, la bebida del día y un modo de vídeo para bromas. 100% virtual, 0% alcohol.',
  'Simulation, casual, humor': 'Simulación, casual, humor', 'Collection catalog': 'Catálogo de colecciones',
@@ -116,7 +116,7 @@ T = {
 },
 'de': {
  'Contact': 'Kontakt', 'Download kit': 'Kit laden', 'Press kit': 'Pressekit',
- 'LEAD': 'Arial Gamer ist ein unabhängiges Studio für Handyspiele aus Brasilien. Wir machen kurze, fröhliche Spiele, die Familien und Freunde zusammen spielen können: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde und Gelada. Alle Spiele sind werbefrei, brauchen kein Konto, sammeln keine Daten und gibt es in 8 Sprachen. 2026 haben wir außerdem Acervo veröffentlicht, eine App, um Sammlungen zu katalogisieren und zu bewerten. Neu: Deicida, ein filmreifes Hack and Slash gegen die Götter von 11 Mythologien (jetzt für Android), und Rota Estelar, ein Weltraum-Shooter für die ganze Familie. Neu auf dem iPhone: Vôlei Total, Arcade-Volleyball, und Xodó, ein virtuelles Haustier mit brasilianischen Tieren.',
+ 'LEAD': 'Arial Gamer ist ein unabhängiges Studio für Handyspiele aus Brasilien. Wir machen kurze, fröhliche Spiele, die Familien und Freunde zusammen spielen können: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde und Gelada. Alle Spiele sind werbefrei, brauchen kein Konto, sammeln keine Daten und gibt es in 8 Sprachen. 2026 haben wir außerdem Acervo veröffentlicht, eine App, um Sammlungen zu katalogisieren und zu bewerten. Neu: Deicida, ein filmreifes Hack and Slash gegen die Götter von 11 Mythologien (jetzt für Android). Dazu Rota Estelar, ein Weltraum-Shooter für die ganze Familie. Außerdem auf dem iPhone: Vôlei Total, Arcade-Volleyball, und Xodó, ein virtuelles Haustier mit brasilianischen Tieren.',
  'Studio': 'Studio', 'Based in': 'Sitz', 'Brazil': 'Brasilien', 'Games': 'Spiele',
  '7, all out now on iPhone and Android': '7, alle erschienen für iPhone und Android',
  'Apps': 'Apps', 'Acervo (iPhone and Android)': 'Acervo (iPhone und Android)', 'Languages': 'Sprachen',
@@ -139,7 +139,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': 'Virtuelles Haustier · Jetzt für iPhone und Android',
  'XODO': 'Das virtuelle Schlüsselanhänger-Haustier der 90er ist zurück, mit brasilianischen Tieren: Wasserschwein, Goldgelbes Löwenäffchen, Gürteltier, Ara, Flussdelfin, Ameisenbär, Jaguar, Tukan und Meeresschildkröte. Brüte ein Ei aus, gib deinem Haustier einen Namen und kümmere dich in Echtzeit darum, auch bei geschlossener App. Es stirbt nie, ideal für Kinder. Schütteln zum Baden, ins Mikrofon pusten zum Trocknen, 4 Minispiele und ein Album mit 27 Formen. Retro- oder moderner Look. Kostenpflichtig, ohne Werbung und ohne In-App-Käufe. Jetzt im App Store für iPhone und iPad und bei Google Play.',
  'Simulation, virtual pet, family': 'Simulation, virtuelles Haustier, Familie', 'Hide and seek': 'Verstecken',
- 'ESCONDE': 'Ein ganz neues Versteckspiel fürs Handy: Versteck dich, gib das Handy weiter und schau, ob der andere dich findet, oder fordere den Computer heraus, der deine Tricks lernt. 24 Orte bei Tag und Nacht, eine Taschenlampe, ein Heiß-oder-kalt-Radar, Köder, Regen und Blitze, ein Erzähler und ein Modus für die Kleinen. Online-Spiele mit Raumcode.',
+ 'ESCONDE': 'Ein Versteckspiel fürs Handy: Versteck dich, gib das Handy weiter und schau, ob der andere dich findet, oder fordere den Computer heraus, der deine Tricks lernt. 24 Orte bei Tag und Nacht, eine Taschenlampe, ein Heiß-oder-kalt-Radar, Köder, Regen und Blitze, ein Erzähler und ein Modus für die Kleinen. Online-Spiele mit Raumcode.',
  'Family, casual': 'Familie, Casual', '1–4, local or online': '1–4, lokal oder online', 'Virtual drinks': 'Virtuelle Drinks',
  'GELADA': 'Erinnerst du dich an die App, die dein Handy in ein Bierglas verwandelte? Gelada bringt sie zurück, mit 100 Getränken, einem Mix-Modus, in dem die Reihenfolge der Zutaten das Ergebnis ändert (Milch mit Orangensaft gerinnt!), einem sprechenden Barkeeper, dem Drink des Tages und einem Video-Modus für Streiche. 100 % virtuell, 0 % Alkohol.',
  'Simulation, casual, humor': 'Simulation, Casual, Humor', 'Collection catalog': 'Sammlungskatalog',
@@ -155,7 +155,7 @@ T = {
 },
 'fr': {
  'Contact': 'Contact', 'Download kit': 'Télécharger le kit', 'Press kit': 'Kit presse',
- 'LEAD': 'Arial Gamer est un studio indépendant de jeux mobiles basé au Brésil. Nous créons des jeux courts et joyeux, à jouer en famille et entre amis : Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde et Gelada. Tous nos jeux sont sans publicité, sans inscription, ne collectent aucune donnée et sont disponibles en 8 langues. En 2026, nous avons aussi lancé Acervo, une app pour cataloguer et estimer des collections. Nouveautés : Deicida, un hack and slash cinématographique contre les dieux de 11 mythologies (déjà sur Android), et Rota Estelar, un shoot spatial pour toute la famille. Nouveaux sur iPhone : Vôlei Total, du volley arcade, et Xodó, un animal virtuel avec des animaux brésiliens.',
+ 'LEAD': 'Arial Gamer est un studio indépendant de jeux mobiles basé au Brésil. Nous créons des jeux courts et joyeux, à jouer en famille et entre amis : Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde et Gelada. Tous nos jeux sont sans publicité, sans inscription, ne collectent aucune donnée et sont disponibles en 8 langues. En 2026, nous avons aussi lancé Acervo, une app pour cataloguer et estimer des collections. Nouveauté : Deicida, un hack and slash cinématographique contre les dieux de 11 mythologies (déjà sur Android). Et aussi Rota Estelar, un shoot spatial pour toute la famille. Aussi sur iPhone : Vôlei Total, du volley arcade, et Xodó, un animal virtuel avec des animaux brésiliens.',
  'Studio': 'Studio', 'Based in': 'Siège', 'Brazil': 'Brésil', 'Games': 'Jeux',
  '7, all out now on iPhone and Android': '7, tous disponibles sur iPhone et Android',
  'Apps': 'Apps', 'Acervo (iPhone and Android)': 'Acervo (iPhone et Android)', 'Languages': 'Langues',
@@ -178,7 +178,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': 'Animal virtuel · Disponible sur iPhone et Android',
  'XODO': 'L’animal virtuel porte-clés des années 90 est de retour, avec des animaux brésiliens : un capybara, un tamarin lion doré, un tatou, un ara, un dauphin de rivière, un fourmilier, un jaguar, un toucan et une tortue marine. Fais éclore un œuf, donne un nom à ton animal et occupe-t’en en temps réel, même app fermée. Il ne meurt jamais, idéal pour les enfants. Secoue pour le laver, souffle dans le micro pour le sécher, joue à 4 mini-jeux et remplis un album de 27 formes. Look rétro ou moderne. Jeu payant, sans publicité ni achats intégrés. Disponible sur l’App Store pour iPhone et iPad et sur Google Play.',
  'Simulation, virtual pet, family': 'Simulation, animal virtuel, famille', 'Hide and seek': 'Cache-cache',
- 'ESCONDE': 'Un tout nouveau cache-cache pensé pour le téléphone : cache-toi, passe le téléphone et vois si l’autre joueur te trouve, ou défie l’ordinateur, qui apprend tes astuces. 24 lieux de jour comme de nuit, une lampe torche, un radar chaud ou froid, des leurres, la pluie et les éclairs, un narrateur et un mode pour les petits. Parties en ligne avec un code de salon.',
+ 'ESCONDE': 'Un cache-cache pensé pour le téléphone : cache-toi, passe le téléphone et vois si l’autre joueur te trouve, ou défie l’ordinateur, qui apprend tes astuces. 24 lieux de jour comme de nuit, une lampe torche, un radar chaud ou froid, des leurres, la pluie et les éclairs, un narrateur et un mode pour les petits. Parties en ligne avec un code de salon.',
  'Family, casual': 'Famille, casual', '1–4, local or online': '1–4, en local ou en ligne', 'Virtual drinks': 'Boissons virtuelles',
  'GELADA': 'Tu te souviens de l’app qui transformait ton téléphone en verre de bière ? Gelada la fait revivre avec 100 boissons, un mode mélange où l’ordre des ingrédients change le résultat (le lait avec du jus d’orange tourne !), un barman qui parle, la boisson du jour et un mode vidéo pour les blagues. 100 % virtuel, 0 % alcool.',
  'Simulation, casual, humor': 'Simulation, casual, humour', 'Collection catalog': 'Catalogue de collections',
@@ -194,7 +194,7 @@ T = {
 },
 'it': {
  'Contact': 'Contatti', 'Download kit': 'Scarica il kit', 'Press kit': 'Kit stampa',
- 'LEAD': 'Arial Gamer è uno studio indipendente di giochi per smartphone dal Brasile. Creiamo giochi brevi e allegri da giocare in famiglia e con gli amici: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde e Gelada. Tutti i giochi sono senza pubblicità, senza registrazione, non raccolgono dati e sono disponibili in 8 lingue. Nel 2026 abbiamo lanciato anche Acervo, un’app per catalogare e valutare le collezioni. Novità: Deicida, un hack and slash cinematografico contro gli dèi di 11 mitologie (già su Android), e Rota Estelar, uno sparatutto spaziale per tutta la famiglia. Nuovi su iPhone: Vôlei Total, pallavolo arcade, e Xodó, un animaletto virtuale con animali brasiliani.',
+ 'LEAD': 'Arial Gamer è uno studio indipendente di giochi per smartphone dal Brasile. Creiamo giochi brevi e allegri da giocare in famiglia e con gli amici: Deicida, Rota Estelar, Gol de Placa, Esconde-Esconde e Gelada. Tutti i giochi sono senza pubblicità, senza registrazione, non raccolgono dati e sono disponibili in 8 lingue. Nel 2026 abbiamo lanciato anche Acervo, un’app per catalogare e valutare le collezioni. Novità: Deicida, un hack and slash cinematografico contro gli dèi di 11 mitologie (già su Android). E poi Rota Estelar, uno sparatutto spaziale per tutta la famiglia. Anche su iPhone: Vôlei Total, pallavolo arcade, e Xodó, un animaletto virtuale con animali brasiliani.',
  'Studio': 'Studio', 'Based in': 'Sede', 'Brazil': 'Brasile', 'Games': 'Giochi',
  '7, all out now on iPhone and Android': '7, tutti già usciti su iPhone e Android',
  'Apps': 'App', 'Acervo (iPhone and Android)': 'Acervo (iPhone e Android)', 'Languages': 'Lingue',
@@ -217,7 +217,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': 'Animaletto virtuale · Già su iPhone e Android',
  'XODO': 'Torna l’animaletto virtuale portachiavi degli anni ’90, con animali brasiliani: un capibara, un tamarino leone dorato, un armadillo, un ara, un delfino di fiume, un formichiere, un giaguaro, un tucano e una tartaruga marina. Fai schiudere un uovo, dai un nome al tuo animaletto e prenditene cura in tempo reale, anche con l’app chiusa. Non muore mai, perfetto per i bambini. Scuoti per lavarlo, soffia nel microfono per asciugarlo, gioca a 4 minigiochi e completa un album con 27 forme. Stile retrò o moderno. Gioco a pagamento, senza pubblicità né acquisti in-app. Già sull’App Store per iPhone e iPad e su Google Play.',
  'Simulation, virtual pet, family': 'Simulazione, animaletto virtuale, famiglia', 'Hide and seek': 'Nascondino',
- 'ESCONDE': 'Un nascondino tutto nuovo pensato per il telefono: nasconditi, passa il telefono e vedi se l’altro giocatore ti trova, oppure sfida il computer, che impara i tuoi trucchi. 24 luoghi di giorno e di notte, una torcia, un radar caldo o freddo, esche, pioggia e fulmini, un narratore e una modalità per i più piccoli. Partite online con codice stanza.',
+ 'ESCONDE': 'Un nascondino pensato per il telefono: nasconditi, passa il telefono e vedi se l’altro giocatore ti trova, oppure sfida il computer, che impara i tuoi trucchi. 24 luoghi di giorno e di notte, una torcia, un radar caldo o freddo, esche, pioggia e fulmini, un narratore e una modalità per i più piccoli. Partite online con codice stanza.',
  'Family, casual': 'Famiglia, casual', '1–4, local or online': '1–4, in locale o online', 'Virtual drinks': 'Bevande virtuali',
  'GELADA': 'Ti ricordi l’app che trasformava il telefono in un bicchiere di birra? Gelada la riporta in vita con 100 bevande, una modalità mix in cui l’ordine degli ingredienti cambia il risultato (il latte con il succo d’arancia caglia!), un barista che parla, la bevanda del giorno e una modalità video per gli scherzi. 100% virtuale, 0% alcol.',
  'Simulation, casual, humor': 'Simulazione, casual, umorismo', 'Collection catalog': 'Catalogo di collezioni',
@@ -233,7 +233,7 @@ T = {
 },
 'ja': {
  'Contact': 'お問い合わせ', 'Download kit': 'キットをダウンロード', 'Press kit': 'プレスキット',
- 'LEAD': 'Arial Gamer はブラジルのインディーモバイルゲームスタジオです。家族や友だちと一緒に遊べる、短くて楽しいスマホゲームを作っています：Deicida、Rota Estelar、Gol de Placa、Esconde-Esconde、Gelada。すべてのゲームは広告なし、登録不要、データ収集なしで、8か国語に対応しています。2026年にはコレクションを記録して評価するアプリ Acervo もリリースしました。新作：11の神話の神々に挑むシネマティックなハックアンドスラッシュ Deicida（Android で配信中）と、家族みんなで楽しめる宇宙シューティング Rota Estelar。iPhone の新作：アーケードバレーボール Vôlei Total と、ブラジルの動物たちと暮らすバーチャルペット Xodó。',
+ 'LEAD': 'Arial Gamer はブラジルのインディーモバイルゲームスタジオです。家族や友だちと一緒に遊べる、短くて楽しいスマホゲームを作っています：Deicida、Rota Estelar、Gol de Placa、Esconde-Esconde、Gelada。すべてのゲームは広告なし、登録不要、データ収集なしで、8か国語に対応しています。2026年にはコレクションを記録して評価するアプリ Acervo もリリースしました。新作：11の神話の神々に挑むシネマティックなハックアンドスラッシュ Deicida（Android で配信中）。家族みんなで楽しめる宇宙シューティング Rota Estelar も。iPhone ではさらに：アーケードバレーボール Vôlei Total と、ブラジルの動物たちと暮らすバーチャルペット Xodó。',
  'Studio': 'スタジオ', 'Based in': '拠点', 'Brazil': 'ブラジル', 'Games': 'ゲーム',
  '7, all out now on iPhone and Android': '7作品、すべて配信中（iPhone と Android）',
  'Apps': 'アプリ', 'Acervo (iPhone and Android)': 'Acervo（iPhone と Android）', 'Languages': '対応言語',
@@ -256,7 +256,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': 'バーチャルペット · iPhone と Android で配信中',
  'XODO': '90年代のキーホルダー型バーチャルペットが、ブラジルの動物たちと一緒に帰ってきました：カピバラ、ゴールデンライオンタマリン、アルマジロ、コンゴウインコ、アマゾンカワイルカ、アリクイ、ジャガー、オオハシ、ウミガメ。卵をかえして名前をつけ、アプリを閉じていてもリアルタイムでお世話します。死なないので子どもにもぴったり。振ってお風呂、マイクに息を吹きかけて乾かし、4つのミニゲームで遊び、27種類の姿が載るアルバムを集めましょう。レトロまたはモダンな見た目。買い切りで、広告もアプリ内課金もありません。iPhone・iPad 向け App Store と Google Play で配信中。',
  'Simulation, virtual pet, family': 'シミュレーション、バーチャルペット、ファミリー', 'Hide and seek': 'かくれんぼ',
- 'ESCONDE': 'スマホのために作られた新しいかくれんぼ。隠れてスマホを渡し、相手に見つかるか試したり、あなたの作戦を学習するコンピューターに挑戦したり。昼と夜の24の場所、懐中電灯、温度で知らせるレーダー、おとり、雨と稲妻、ナレーター、小さな子ども向けモード。ルームコードでオンライン対戦。',
+ 'ESCONDE': 'スマホのために作られたかくれんぼ。隠れてスマホを渡し、相手に見つかるか試したり、あなたの作戦を学習するコンピューターに挑戦したり。昼と夜の24の場所、懐中電灯、温度で知らせるレーダー、おとり、雨と稲妻、ナレーター、小さな子ども向けモード。ルームコードでオンライン対戦。',
  'Family, casual': 'ファミリー、カジュアル', '1–4, local or online': '1〜4人、ローカルまたはオンライン', 'Virtual drinks': 'バーチャルドリンク',
  'GELADA': 'スマホをビールのグラスに変えるアプリを覚えていますか？ Gelada が100種類のドリンクとともに復活。材料を入れる順番で結果が変わるミックスモード（牛乳とオレンジジュースは分離します！）、話すバーテンダー、今日のドリンク、いたずら動画モードも。100%バーチャル、アルコール0%。',
  'Simulation, casual, humor': 'シミュレーション、カジュアル、ユーモア', 'Collection catalog': 'コレクション管理',
@@ -272,7 +272,7 @@ T = {
 },
 'zh': {
  'Contact': '联系我们', 'Download kit': '下载资料包', 'Press kit': '媒体资料包',
- 'LEAD': 'Arial Gamer 是一家来自巴西的独立手机游戏工作室。我们制作简短、欢乐、适合家人和朋友一起玩的手机游戏：Deicida、Rota Estelar、Gol de Placa、Esconde-Esconde 和 Gelada。所有游戏都没有广告，无需注册，不收集任何数据，并支持 8 种语言。2026 年我们还推出了 Acervo，一款用来整理和估价收藏品的应用。新作：Deicida，一款对抗 11 个神话众神的电影级砍杀动作游戏（已在 Android 上线），以及适合全家的太空射击游戏 Rota Estelar。iPhone 新作：街机排球 Vôlei Total，以及与巴西动物相伴的电子宠物 Xodó。',
+ 'LEAD': 'Arial Gamer 是一家来自巴西的独立手机游戏工作室。我们制作简短、欢乐、适合家人和朋友一起玩的手机游戏：Deicida、Rota Estelar、Gol de Placa、Esconde-Esconde 和 Gelada。所有游戏都没有广告，无需注册，不收集任何数据，并支持 8 种语言。2026 年我们还推出了 Acervo，一款用来整理和估价收藏品的应用。新作：Deicida，一款对抗 11 个神话众神的电影级砍杀动作游戏（已在 Android 上线）。此外还有适合全家的太空射击游戏 Rota Estelar。iPhone 上还有：街机排球 Vôlei Total，以及与巴西动物相伴的电子宠物 Xodó。',
  'Studio': '工作室', 'Based in': '所在地', 'Brazil': '巴西', 'Games': '游戏',
  '7, all out now on iPhone and Android': '7 款，均已上线（iPhone 和 Android）',
  'Apps': '应用', 'Acervo (iPhone and Android)': 'Acervo（iPhone 和 Android）', 'Languages': '语言',
@@ -295,7 +295,7 @@ T = {
  'Virtual pet · Out now on iPhone and Android': '电子宠物 · 已在 iPhone 和 Android 上线',
  'XODO': '90 年代的钥匙扣电子宠物回来了，还带来了巴西动物：水豚、金狮面狨、犰狳、金刚鹦鹉、亚马逊河豚、食蚁兽、美洲豹、巨嘴鸟和海龟。孵化一颗蛋，给宠物起名，并实时照顾它，即使关闭应用也一样。它永远不会死，非常适合孩子。摇一摇给它洗澡，对着麦克风吹气把它吹干，玩 4 个小游戏，集满 27 种形态的图鉴。复古或现代风格。付费游戏，没有广告，也没有应用内购买。已在 App Store（iPhone 和 iPad）及 Google Play 上线。',
  'Simulation, virtual pet, family': '模拟、电子宠物、家庭', 'Hide and seek': '捉迷藏',
- 'ESCONDE': '一款专为手机打造的全新捉迷藏游戏：藏好后把手机交给对方，看他能不能找到你，或者挑战会学习你套路的电脑。白天和夜晚共 24 个地点，手电筒、冷热雷达、诱饵、雨和闪电、旁白，还有适合小朋友的模式。可用房间码在线对战。',
+ 'ESCONDE': '一款专为手机打造的捉迷藏游戏：藏好后把手机交给对方，看他能不能找到你，或者挑战会学习你套路的电脑。白天和夜晚共 24 个地点，手电筒、冷热雷达、诱饵、雨和闪电、旁白，还有适合小朋友的模式。可用房间码在线对战。',
  'Family, casual': '家庭、休闲', '1–4, local or online': '1–4 人，本地或在线', 'Virtual drinks': '虚拟饮品',
  'GELADA': '还记得那个把手机变成一杯啤酒的应用吗？Gelada 让它回归了：100 种饮品；混合模式中配料的顺序会改变结果（牛奶加橙汁会结块！）；会说话的调酒师、每日饮品，以及恶作剧视频模式。100% 虚拟，0% 酒精。',
  'Simulation, casual, humor': '模拟、休闲、幽默', 'Collection catalog': '收藏目录',
@@ -316,7 +316,7 @@ LONG = {}
 for k in T['pt']:
     for tag, start in [('LEAD', 'Arial Gamer is an independent'), ('DEICIDA', 'A cinematic hack and slash'),
                        ('ROTA', 'A landscape space shooter'), ('VOLEI', 'Fast, arcade-style'),
-                       ('GOL', 'A 3D penalty'), ('XODO', 'The 90s keychain'), ('ESCONDE', 'A brand-new hide'),
+                       ('GOL', 'A 3D penalty'), ('XODO', 'The 90s keychain'), ('ESCONDE', 'A hide-and-seek game made'),
                        ('GELADA', 'Remember the app'), ('ACERVO', 'Acervo is the catalog'), ('CLICK', 'Click any image')]:
         if k.startswith(start):
             LONG[tag] = k
