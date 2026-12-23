@@ -1,15 +1,14 @@
 /* Promoção de fim de ano 2026: mostra no site o que está no ar nas lojas e some sozinha na data.
    Valores conferidos nas lojas em 23/12/2026 (Brasil e exterior):
-   - Deicida, jogo completo: 50% na App Store, em todos os países, até 08/01/2027. No Android o jogo ainda cobra
-     o preço cheio (a oferta do Google Play não chega à tela de compra): ligar DEICIDA_ANDROID só depois de conferir
-     no celular que a compra sai pela metade.
+   - Deicida, jogo completo: 50% nas duas lojas, em todos os países, até 08/01/2027. No Google Play o desconto está no
+     preço padrão (o jogo não lê ofertas); conferido no celular em 23/12: a compra sai por R$ 24,90.
    - Golaço, Rota, Vôlei e Gol de Placa: 30% no Google Play, em todos os países, até 02/01/2027;
      no iPhone o desconto é só no Brasil, até 08/01/2027.
    Sem JavaScript, ou depois das datas, a página mostra o preço normal que já está no HTML. */
 (function () {
   const FIM_PLAY = Date.parse('2027-01-03T00:00:00-03:00');
   const FIM_TUDO = Date.parse('2027-01-08T00:00:00-03:00'); // a App Store volta ao preço normal no dia 08/01
-  const DEICIDA_ANDROID = false;
+  const DEICIDA_ANDROID = true;
   const agora = Date.now();
   if (agora >= FIM_TUDO) return;
   const play = agora < FIM_PLAY;
