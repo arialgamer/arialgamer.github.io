@@ -641,6 +641,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
   </div>
   <script src="/contador.js" defer></script>
   <script src="/promo.js" defer></script>
+  <script src="/origem.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
