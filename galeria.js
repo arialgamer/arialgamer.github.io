@@ -51,6 +51,8 @@
     background: rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5.5v13l11-6.5z'/%3E%3C/svg%3E") 56% 50% / 30px no-repeat;
     border: 2px solid rgba(255,255,255,.85); box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .25s, background-color .25s; pointer-events: none }
   .mitos .tem-video::after { width: 46px; height: 46px; margin: -30px 0 0 -23px; background-size: 24px }
+  /* celular e tablet: a foto deitada fica com uns 90 px de altura; o botão menor e no alto não cobre a legenda */
+  @media (max-width: 960px) { .wide .shots .tem-video::after { width: 28px; height: 28px; top: 4px; margin: 0 0 0 -16px; background-size: 16px } }
   .tem-video:hover::after, .tem-video:focus-visible::after { transform: scale(1.12); background-color: rgba(0,0,0,.7) }
   .tem-video:focus-visible { outline: 3px solid var(--gold, #ffd23f); outline-offset: 3px }
   .gv { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1100px); max-height: 92vh; overflow: visible; color: #fff }
