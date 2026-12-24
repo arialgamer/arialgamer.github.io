@@ -659,7 +659,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><i>🎙️</i><span><b>Commentaires en 14 langues</b> et une version adulte</span></li>
         </ul>
         <div class="soon">
-          <p><b>Du 14/11 au 13/12 :</b> événement Penalties de la Coupe, saison des finales 🏆</p>
+          <p data-ate="2027-01-06"><b>Du 14/12 au 06/01 :</b> événement Tirs au but de Noël, avec neige, sapins de Noël et bonnet de Père Noël 🎅</p>
           <p><b>Nouveau :</b> tout inclus dans le téléchargement (coups francs, gardien, équipes et tournoi), sans achats intégrés</p>
           <p><b>Nouveau :</b> commentaires avec un long « Buuuut ! » comme en vrai match, gardien qui plonge jambes tendues et célébration à genoux bras ouverts 🎙️</p>
         </div>
@@ -972,6 +972,9 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 });
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
+// aviso de evento com data final (data-ate): some sozinho no dia seguinte
+document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });
+
 document.getElementById('share').addEventListener('click', async () => {
   const data = { title: document.title, text: "Regarde ce jeu : Gol de Placa 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }

@@ -659,7 +659,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><i>🎙️</i><span><b>14 种语言解说</b> 以及成人版</span></li>
         </ul>
         <div class="soon">
-          <p><b>11/14 至 12/13：</b> 杯赛点球活动，决赛季 🏆</p>
+          <p data-ate="2027-01-06"><b>12/14 至 1/6：</b> 圣诞节点球大战活动，有雪、圣诞树和圣诞帽 🎅</p>
           <p><b>新内容：</b> 下载即包含全部内容（任意球、守门员、球队和锦标赛），无应用内购买</p>
           <p><b>新内容：</b> 像真实比赛一样的“球——进了！”解说，守门员双腿伸直鱼跃，跪地滑行庆祝双臂张开 🎙️</p>
         </div>
@@ -972,6 +972,9 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 });
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
+// aviso de evento com data final (data-ate): some sozinho no dia seguinte
+document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });
+
 document.getElementById('share').addEventListener('click', async () => {
   const data = { title: document.title, text: "来看看这款游戏：Gol de Placa 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }

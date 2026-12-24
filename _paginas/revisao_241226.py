@@ -12,6 +12,8 @@
 #  8. página inicial: o resumo que aparece no Google e no WhatsApp (og:title, og:description, description) não tinha o Golaço
 #     Total nem a Turma Arial; o "Compartilhar" citava só 5 jogos e apps e agora é uma frase que não envelhece
 #  9. Turma Arial: de 961 a 1180 px os celulares cobriam o fim da frase; nomes dos espaços um pouco menores onde o bloco é estreito
+# 10. Gol de Placa: ainda anunciava o evento que acabou em 13/12; agora, o de Natal, com o nome que o jogo usa em cada idioma.
+#     A linha tem a data final (data-ate) e some sozinha depois dela. O próximo no jogo: Pênaltis da Copa, de 10/01 a 07/02/2027
 # Um jogo novo no menu: medir de novo de 1261 a 1540 px, com a barra de rolagem aparecendo (ela tira uns 17 px).
 import glob, json, re
 MARCA = '/* revisão 24/12/2026: '
@@ -33,6 +35,20 @@ IMPRENSA = ['@media (min-width: 1261px) and (max-width: 1540px) { .nav ul a { pa
             '@media (max-width: 345px) { .pk-head img { width: 56px; height: 56px } .pk-head .eyebrow { letter-spacing: .04em } }']
 SILABAS = {'Briefmarkensammlung': 'Briefmarken&shy;sammlung', 'Schallplattensammlung': 'Schallplatten&shy;sammlung', 'Banknotensammlung': 'Banknoten&shy;sammlung', 'Uhrensammlung': 'Uhren&shy;sammlung'}
 ABAS = {'Erwachsenen-Version': 'Erwach&shy;senen-Version', 'Tempestade': 'Tempes&shy;tade', 'Meteoros': 'Meteo&shy;ros'}
+# evento do Gol de Placa: (linha que venceu, linha nova)
+EVENTO = {
+    'pt': ('<b>De 14/11 a 13/12:</b> evento Pênaltis da Copa, temporada das finais 🏆', '<b>De 14/12 a 06/01:</b> evento Pênaltis de Natal, com neve, árvores de Natal e gorro do Papai Noel 🎅'),
+    'en': ('<b>Nov 14 to Dec 13:</b> Cup Penalties event, finals season 🏆', '<b>Dec 14 to Jan 6:</b> Christmas Penalties event, with snow, Christmas trees and Santa hats 🎅'),
+    'es': ('<b>Del 14/11 al 13/12:</b> evento Penales de la Copa, temporada de finales 🏆', '<b>Del 14/12 al 06/01:</b> evento Penales de Navidad, con nieve, árboles de Navidad y gorro de Papá Noel 🎅'),
+    'de': ('<b>14.11. bis 13.12.:</b> Event Pokal-Elfmeter, Finalsaison 🏆', '<b>14.12. bis 06.01.:</b> Event Weihnachts-Elfmeter, mit Schnee, Weihnachtsbäumen und Weihnachtsmütze 🎅'),
+    'fr': ('<b>Du 14/11 au 13/12 :</b> événement Penalties de la Coupe, saison des finales 🏆', '<b>Du 14/12 au 06/01 :</b> événement Tirs au but de Noël, avec neige, sapins de Noël et bonnet de Père Noël 🎅'),
+    'it': ('<b>Dal 14/11 al 13/12:</b> evento Rigori della Coppa, stagione delle finali 🏆', '<b>Dal 14/12 al 06/01:</b> evento Rigori di Natale, con neve, alberi di Natale e cappello di Babbo Natale 🎅'),
+    'ja': ('<b>11/14〜12/13：</b> カップPK戦イベント、決勝シーズン 🏆', '<b>12/14〜1/6：</b> クリスマスPK戦イベント、雪とクリスマスツリーとサンタ帽 🎅'),
+    'zh': ('<b>11/14 至 12/13：</b> 杯赛点球活动，决赛季 🏆', '<b>12/14 至 1/6：</b> 圣诞节点球大战活动，有雪、圣诞树和圣诞帽 🎅'),
+}
+EVENTO_ATE = '2027-01-06'
+EVENTO_JS = ("// aviso de evento com data final (data-ate): some sozinho no dia seguinte\n"
+             "document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });\n\n")
 # página feita como cópia de outra: (nome certo, nome que sobrou no "Compartilhar")
 COPIA = {'turma': ('Turma Arial', 'Vôlei Total'), 'golaco': ('Golaço Total', 'Vôlei Total'), 'estilo-moda-arial': ('Estilo e Moda Arial', 'Xodó')}
 VIDEO_XODO = re.compile(r',\s*\{\s*"@type": "VideoObject",\s*"thumbnailUrl": "https://arialgamer\.com\.br/media/xodo-[^{}]*(?:\{[^{}]*\}[^{}]*)*\}')
@@ -120,6 +136,13 @@ for arq in sorted(set(glob.glob('*.html') + glob.glob('**/*.html', recursive=Tru
     s = re.sub(r'(<button class="clip"[^\r\n]*>)(' + '|'.join(ABAS) + ')(?=</button>)', lambda m: m.group(1) + ABAS[m.group(2)], s)
     m = re.fullmatch(r'(?:(\w\w)/)?index\.html', arq)
     if m: s = inicial(s, m.group(1) or 'pt')
+    m = re.fullmatch(r'(?:(\w\w)/)?gol-de-placa/index\.html', arq)
+    if m:
+        velho, novo = EVENTO[m.group(1) or 'pt']
+        s = s.replace('<p>' + velho + '</p>', '<p data-ate="' + EVENTO_ATE + '">' + novo + '</p>')
+        nl = '\r\n' if '\r\n' in s else '\n'
+        ancora = "document.getElementById('share').addEventListener("
+        if 'data-ate="' in s and "'[data-ate]'" not in s: s = s.replace(ancora, EVENTO_JS.replace('\n', nl) + ancora, 1)
     slug = re.sub(r'^(?:\w\w/)?|/index\.html$', '', arq)
     if slug in COPIA and re.fullmatch(r'(?:\w\w/)?' + slug + r'/index\.html', arq):
         certo, sobrou = COPIA[slug]

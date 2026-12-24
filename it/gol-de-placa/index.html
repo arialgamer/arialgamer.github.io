@@ -659,7 +659,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><i>🎙️</i><span><b>Telecronaca in 14 lingue</b> e una versione adulta</span></li>
         </ul>
         <div class="soon">
-          <p><b>Dal 14/11 al 13/12:</b> evento Rigori della Coppa, stagione delle finali 🏆</p>
+          <p data-ate="2027-01-06"><b>Dal 14/12 al 06/01:</b> evento Rigori di Natale, con neve, alberi di Natale e cappello di Babbo Natale 🎅</p>
           <p><b>Novità:</b> tutto incluso nel download (punizioni, portiere, squadre e torneo), senza acquisti in-app</p>
           <p><b>Novità:</b> telecronaca con il "Goooool!" da partita vera, portiere che vola a gambe tese ed esultanza in ginocchio a braccia aperte 🎙️</p>
         </div>
@@ -972,6 +972,9 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 });
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
+// aviso de evento com data final (data-ate): some sozinho no dia seguinte
+document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });
+
 document.getElementById('share').addEventListener('click', async () => {
   const data = { title: document.title, text: "Guarda questo gioco: Gol de Placa 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }

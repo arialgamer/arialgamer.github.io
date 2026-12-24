@@ -659,7 +659,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><i>🎙️</i><span><b>Narrador en 14 idiomas</b> y versión adulta</span></li>
         </ul>
         <div class="soon">
-          <p><b>Del 14/11 al 13/12:</b> evento Penales de la Copa, temporada de finales 🏆</p>
+          <p data-ate="2027-01-06"><b>Del 14/12 al 06/01:</b> evento Penales de Navidad, con nieve, árboles de Navidad y gorro de Papá Noel 🎅</p>
           <p><b>Nuevo:</b> todo incluido en la descarga (tiros libres, portero, selecciones, clubes y torneo), sin compras dentro de la app</p>
           <p><b>Nuevo:</b> narración con el "¡Goooool!" de partido de verdad, portero volando con las piernas estiradas y festejo de rodillas con los brazos abiertos 🎙️</p>
         </div>
@@ -972,6 +972,9 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 });
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
+// aviso de evento com data final (data-ate): some sozinho no dia seguinte
+document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });
+
 document.getElementById('share').addEventListener('click', async () => {
   const data = { title: document.title, text: "Mira este juego: Gol de Placa 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }

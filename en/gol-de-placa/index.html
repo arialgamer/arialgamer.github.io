@@ -659,7 +659,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <li><i>🎙️</i><span><b>Commentary in 14 languages</b> and a grown-up version</span></li>
         </ul>
         <div class="soon">
-          <p><b>Nov 14 to Dec 13:</b> Cup Penalties event, finals season 🏆</p>
+          <p data-ate="2027-01-06"><b>Dec 14 to Jan 6:</b> Christmas Penalties event, with snow, Christmas trees and Santa hats 🎅</p>
           <p><b>New:</b> everything unlocked with the download (free kicks, goalkeeper, teams and tournament), no in-app purchases</p>
           <p><b>New:</b> commentary with a real-match "Goooool!", the goalkeeper diving with straight legs and a knee-slide celebration with arms wide open 🎙️</p>
         </div>
@@ -972,6 +972,9 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 });
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
+// aviso de evento com data final (data-ate): some sozinho no dia seguinte
+document.querySelectorAll('[data-ate]').forEach((e) => { if (new Date() > new Date(e.dataset.ate + 'T23:59:59')) e.remove(); });
+
 document.getElementById('share').addEventListener('click', async () => {
   const data = { title: document.title, text: "Check out this game: Gol de Placa 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }
