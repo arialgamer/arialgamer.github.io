@@ -464,6 +464,8 @@ footer .fidiomas a[aria-current] { color: var(--ink); font-weight: 700 }
 @media (max-width: 820px) { footer .wrap { grid-template-columns: 1fr 1fr } footer .fmarca, footer .fredes { grid-column: 1 / -1 } }
 footer nav a { color: var(--muted); text-decoration: none }
 footer nav a:hover { color: var(--ink); text-decoration: underline }
+/* jogo e privacidade sempre na mesma linha: as duas listas dividem as linhas da grade, mesmo quando um nome quebra em duas (celular) */
+@supports (grid-template-rows: subgrid) { footer .wrap { row-gap: 0 } footer .fmarca, footer .fredes, footer .fjogos, footer .fpriv { grid-row: span 40 } footer .fjogos, footer .fpriv, footer .fjogos nav, footer .fpriv nav { display: grid; grid-template-rows: subgrid; row-gap: 0 } footer .fjogos nav, footer .fpriv nav { grid-row: span 39 } footer .fjogos nav a, footer .fpriv nav a { padding: 4.5px 0 } footer .fjogos .ftit, footer .fpriv .ftit { margin-bottom: 9px } footer .fidiomas { margin-top: 32px } @media (max-width: 820px) { footer .fmarca, footer .fredes { grid-row: auto; margin-bottom: 36px } } }
 
 /* Entrada suave ao rolar */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1) }
