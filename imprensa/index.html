@@ -269,6 +269,11 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 .pk-contact a { color: var(--gold) }
 .pk-langs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; font-size: 14px } .pk-langs a { color: var(--muted); text-decoration: none } .pk-langs a:hover { color: var(--ink) } .pk-langs a[aria-current] { color: var(--ink); font-weight: 700 }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+@media (min-width: 1261px) and (max-width: 1540px) { .nav ul a { padding-inline: 5px } .nav .pill { font-size: 0; gap: 0; padding: 0 14px; flex-shrink: 0 } .nav .pill::before { content: "↓ Kit"; font-size: 15px } }
+@media (min-width: 1261px) and (max-width: 1365px) { .nav ul { gap: 1px } .nav ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
+@media (max-width: 345px) { .pk-head img { width: 56px; height: 56px } .pk-head .eyebrow { letter-spacing: .04em } }
 </style>
 </head>
 <body>

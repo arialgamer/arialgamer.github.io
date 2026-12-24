@@ -96,3 +96,7 @@
 /* Tabela de preços: o preço do Deicida ("Grátis para começar · jogo completo R$ 49,99") é longo; só essa célula (class "pr longo") quebra a linha */
 .sobre .precos-box > .precos td.pr.longo { white-space: normal; min-width: 10em }
 @media (max-width: 640px) { .sobre .precos-box > .precos td.pr.longo { min-width: 0; text-align: right } }
+/* alemão em tela de 320 px: palavra comprida ("Kommentarsprachen") quebra em vez de sair do cartão */
+@media (max-width: 345px) { :lang(de) .card-tag, :lang(de) .card-num { hyphens: auto; overflow-wrap: break-word } }
+/* tabela de preços em tela de 320 px: preço comprido ("A pagamento, una tantum") quebra em vez de sair do cartão */
+@media (max-width: 345px) { .sobre .precos-box > .precos td.pr { white-space: normal; text-align: right } }

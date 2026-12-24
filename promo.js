@@ -50,7 +50,8 @@
     '.card-preco .promo-loja{display:block;font-size:.72em;font-weight:700;opacity:.9}' +
     '.promo-faixa{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 22px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(200,16,46,.34),rgba(142,11,32,.2));border:1px solid rgba(255,120,130,.4);line-height:1.45}' +
     '.promo-faixa a{color:inherit;font-weight:700}' +
-    'td.pr small,td.v small{display:block;font-weight:600;font-size:12px;opacity:.85;white-space:normal}';
+    'td.pr small,td.v small{display:block;font-weight:600;font-size:12px;opacity:.85;white-space:normal}' +
+    '@media (max-width:820px){.precos-deicida td.v:has(s){white-space:normal}.precos-deicida td.v s{display:block;margin:0}}'; // no celular o preço antigo fica em cima do novo, para a tabela caber na tela
   document.head.appendChild(css);
 
   const chip = html => { const s = document.createElement('span'); s.className = 'price promo'; s.innerHTML = html; return s; };

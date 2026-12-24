@@ -269,6 +269,11 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 .pk-contact a { color: var(--gold) }
 .pk-langs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; font-size: 14px } .pk-langs a { color: var(--muted); text-decoration: none } .pk-langs a:hover { color: var(--ink) } .pk-langs a[aria-current] { color: var(--ink); font-weight: 700 }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+@media (min-width: 1261px) and (max-width: 1540px) { .nav ul a { padding-inline: 5px } .nav .pill { font-size: 0; gap: 0; padding: 0 14px; flex-shrink: 0 } .nav .pill::before { content: "↓ Kit"; font-size: 15px } }
+@media (min-width: 1261px) and (max-width: 1365px) { .nav ul { gap: 1px } .nav ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
+@media (max-width: 345px) { .pk-head img { width: 56px; height: 56px } .pk-head .eyebrow { letter-spacing: .04em } }
 </style>
 </head>
 <body>
@@ -350,7 +355,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/gol-de-placa-icon.png" alt="Gol de Placa 图标" width="72" height="72"><div><p class="eyebrow">点球和任意球</p><h3>Gol de Placa</h3></div></div>
       <p>3D 点球和任意球：从球滑向球门死角射门，或者站在门前扑救。可选择彩色积木球员的儿童版，或真实球员和球迷的成人版。国家队和俱乐部，雨天、雪天和夜间比赛，杯赛模式、贴纸、每日挑战、14 种语言的解说，还能和朋友在线对战。</p>
       <dl class="pk-facts"><div><dt>平台</dt><dd>iPhone、Android</dd></div><div><dt>类型</dt><dd>体育、足球、家庭</dd></div><div><dt>玩家人数</dt><dd>1–2 人，本地或在线</dd></div><div><dt>广告</dt><dd>无</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/zh/gol-de-placa/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6823608331" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gol-adulta.mp4" download>游戏视频（MP4）</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/zh/gol-de-placa/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/app/id6823608331" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gol-adulta.mp4" download>游戏视频（MP4）</a></div>
     </article>
     <article class="pk-game">
       <div class="pk-head"><img src="/press/img/xodo-icon.png" alt="Xodó 图标" width="72" height="72"><div><p class="eyebrow">电子宠物 · 已在 iPhone 和 Android 上线</p><h3>Xodó</h3></div></div>
@@ -362,13 +367,13 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/esconde-esconde-icon.png" alt="Esconde-Esconde 图标" width="72" height="72"><div><p class="eyebrow">捉迷藏</p><h3>Esconde-Esconde</h3></div></div>
       <p>一款专为手机打造的捉迷藏游戏：藏好后把手机交给对方，看他能不能找到你，或者挑战会学习你套路的电脑。白天和夜晚共 24 个地点，手电筒、冷热雷达、诱饵、雨和闪电、旁白，还有适合小朋友的模式。可用房间码在线对战。</p>
       <dl class="pk-facts"><div><dt>平台</dt><dd>iPhone、Android</dd></div><div><dt>类型</dt><dd>家庭、休闲</dd></div><div><dt>玩家人数</dt><dd>1–4 人，本地或在线</dd></div><div><dt>广告</dt><dd>无</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/zh/esconde-esconde/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6819893974" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/esconde-lua.mp4" download>游戏视频（MP4）</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/zh/esconde-esconde/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/app/id6819893974" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/esconde-lua.mp4" download>游戏视频（MP4）</a></div>
     </article>
     <article class="pk-game">
       <div class="pk-head"><img src="/press/img/gelada-icon.png" alt="Gelada 图标" width="72" height="72"><div><p class="eyebrow">虚拟饮品</p><h3>Gelada</h3></div></div>
       <p>还记得那个把手机变成一杯啤酒的应用吗？Gelada 让它回归了：100 种饮品；混合模式中配料的顺序会改变结果（牛奶加橙汁会结块！）；会说话的调酒师、每日饮品，以及恶作剧视频模式。100% 虚拟，0% 酒精。</p>
       <dl class="pk-facts"><div><dt>平台</dt><dd>iPhone、Android</dd></div><div><dt>类型</dt><dd>模拟、休闲、幽默</dd></div><div><dt>语言</dt><dd>8</dd></div><div><dt>广告</dt><dd>无</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/zh/gelada/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6819882963" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gelada-talhou.mp4" download>游戏视频（MP4）</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/zh/gelada/">游戏页面</a> <a class="btn ghost" href="https://apps.apple.com/app/id6819882963" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gelada-talhou.mp4" download>游戏视频（MP4）</a></div>
     </article>
 
     <h2 id="acervo">应用</h2>
@@ -377,7 +382,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/acervo-icon.png" alt="Acervo 图标" width="72" height="72"><div><p class="eyebrow">收藏目录</p><h3>Acervo：你的收藏</h3></div></div>
       <p>Acervo 是你的收藏目录，能显示每件藏品的价值。拍下手表、硬币、邮票、集换式卡牌、黑胶唱片或合金车模，应用会用 AI 根据照片识别它们，并以你的货币显示二手市场的低价、常见价和高价。收藏者可以通过链接分享单件藏品并选择显示的内容，还能找到拥有相同型号的群组、论坛和其他 Acervo 收藏者；只有双方都同意时才会交换联系方式。支持离线使用、云端同步，没有广告。可免费开始使用，Premium 订阅为可选。</p>
       <dl class="pk-facts"><div><dt>平台</dt><dd>iPhone、Android</dd></div><div><dt>类别</dt><dd>生活方式、收藏</dd></div><div><dt>语言</dt><dd>8</dd></div><div><dt>广告</dt><dd>无</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/zh/acervo/">应用页面</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6832553837" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/zh/acervo/">应用页面</a> <a class="btn ghost" href="https://apps.apple.com/app/id6832553837" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=zh-CN" target="_blank" rel="noopener">Google Play</a></div>
     </article>
 
     <article class="pk-game" id="financas">

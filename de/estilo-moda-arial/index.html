@@ -139,51 +139,12 @@
      }
     }
    ]
-  },
-  {
-   "@type": "VideoObject",
-   "thumbnailUrl": "https://arialgamer.com.br/media/xodo-jogo-retro-2.jpg",
-   "contentUrl": "https://arialgamer.com.br/media/xodo-jogo-retro-2.mp4",
-   "uploadDate": "2026-11-20T12:00:00-03:00",
-   "duration": "PT0M12S",
-   "name": "Xodó: Retro",
-   "description": "Xodó: Retro. Im Spiel aufgenommen.",
-   "inLanguage": "de",
-   "about": {
-    "@id": "https://arialgamer.com.br/de/estilo-moda-arial/#app"
-   }
-  },
-  {
-   "@type": "VideoObject",
-   "thumbnailUrl": "https://arialgamer.com.br/media/xodo-jogo-minijogo-2.jpg",
-   "contentUrl": "https://arialgamer.com.br/media/xodo-jogo-minijogo-2.mp4",
-   "uploadDate": "2026-11-20T12:00:00-03:00",
-   "duration": "PT0M9S",
-   "name": "Xodó: Minispiel",
-   "description": "Xodó: Minispiel. Im Spiel aufgenommen.",
-   "inLanguage": "de",
-   "about": {
-    "@id": "https://arialgamer.com.br/de/estilo-moda-arial/#app"
-   }
-  },
-  {
-   "@type": "VideoObject",
-   "thumbnailUrl": "https://arialgamer.com.br/media/xodo-jogo-moderno-2.jpg",
-   "contentUrl": "https://arialgamer.com.br/media/xodo-jogo-moderno-2.mp4",
-   "uploadDate": "2026-11-20T12:00:00-03:00",
-   "duration": "PT0M12S",
-   "name": "Xodó: Modern",
-   "description": "Xodó: Modern. Im Spiel aufgenommen.",
-   "inLanguage": "de",
-   "about": {
-    "@id": "https://arialgamer.com.br/de/estilo-moda-arial/#app"
-   }
   }
  ]
 }
 </script>
 <link rel="icon" href="/favicon.png">
-<link rel="apple-touch-icon" href="/xodo.png">
+<link rel="apple-touch-icon" href="/estilo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
@@ -547,8 +508,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (max-width: 560px) { .grid6 a { flex-basis: calc((100% - 12px) / 2) } }
 .nav ul li.app + li.app { margin-left: 0; padding-left: 0 }
 .nav.aberto ul li.app + li.app { margin-top: 0; padding-top: 0; border-top: 0 }
-/* menu dos jogos aberto entre 1261 e 1365 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
-@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* menu dos jogos aberto entre 1261 e 1439 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
+@media (min-width: 1261px) and (max-width: 1439px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (min-width: 1440px) and (max-width: 1540px) { .nav:has(li.app) ul a { padding-inline: 5px } }
+.game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
+@media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
+@media (min-width: 861px) and (max-width: 1100px) { .grid6 a { flex-basis: calc((100% - 36px) / 4) } }
 </style>
 </head>
 <body class="no-js">
@@ -832,14 +800,14 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fidiomas">
       <p class="ftit">Idioma / Language</p>
       <nav aria-label="Idioma / Language">
-        <a href="/xodo/" hreflang="pt-BR" lang="pt-BR">Português</a>
-        <a href="/en/xodo/" hreflang="en" lang="en">English</a>
-        <a href="/es/xodo/" hreflang="es" lang="es">Español</a>
-        <a href="/de/xodo/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
-        <a href="/fr/xodo/" hreflang="fr" lang="fr">Français</a>
-        <a href="/it/xodo/" hreflang="it" lang="it">Italiano</a>
-        <a href="/ja/xodo/" hreflang="ja" lang="ja">日本語</a>
-        <a href="/zh/xodo/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+        <a href="/estilo-moda-arial/" hreflang="pt-BR" lang="pt-BR">Português</a>
+        <a href="/en/estilo-moda-arial/" hreflang="en" lang="en">English</a>
+        <a href="/es/estilo-moda-arial/" hreflang="es" lang="es">Español</a>
+        <a href="/de/estilo-moda-arial/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+        <a href="/fr/estilo-moda-arial/" hreflang="fr" lang="fr">Français</a>
+        <a href="/it/estilo-moda-arial/" hreflang="it" lang="it">Italiano</a>
+        <a href="/ja/estilo-moda-arial/" hreflang="ja" lang="ja">日本語</a>
+        <a href="/zh/estilo-moda-arial/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       </nav>
     </div>
   </div>
@@ -919,7 +887,7 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
 document.getElementById('share').addEventListener('click', async () => {
-  const data = { title: document.title, text: "Schau dir dieses Spiel an: Xodó 🎮", url: location.href };
+  const data = { title: document.title, text: "Schau dir dieses Spiel an: Estilo e Moda Arial 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }
   open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url), '_blank', 'noopener');
 });

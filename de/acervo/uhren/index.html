@@ -490,6 +490,10 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 @media (max-width: 520px) { .tipos { grid-template-columns: 1fr } }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
 .nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } @media (max-width: 340px) { .nav .yt-round { display: none } } .nav.aberto .visitas { visibility: hidden }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+.game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
+@media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
 </style>
 </head>
 <body class="no-js">
@@ -529,7 +533,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="info">
         <div class="head">
           <img src="/acervo.png" alt="" width="84" height="84">
-          <div><p class="eyebrow">Acervo</p><h1>Deine Uhrensammlung geordnet, mit dem Wert jeder Uhr</h1></div>
+          <div><p class="eyebrow">Acervo</p><h1>Deine Uhren&shy;sammlung geordnet, mit dem Wert jeder Uhr</h1></div>
         </div>
         
         <p class="lead">Fotografiere jede Uhr, notiere Referenz, Werk und Zustand und verfolge, was deine Sammlung auf dem Gebrauchtmarkt wert ist.</p>

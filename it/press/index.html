@@ -269,6 +269,11 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
 .pk-contact a { color: var(--gold) }
 .pk-langs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 18px; font-size: 14px } .pk-langs a { color: var(--muted); text-decoration: none } .pk-langs a:hover { color: var(--ink) } .pk-langs a[aria-current] { color: var(--ink); font-weight: 700 }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+@media (min-width: 1261px) and (max-width: 1540px) { .nav ul a { padding-inline: 5px } .nav .pill { font-size: 0; gap: 0; padding: 0 14px; flex-shrink: 0 } .nav .pill::before { content: "↓ Kit"; font-size: 15px } }
+@media (min-width: 1261px) and (max-width: 1365px) { .nav ul { gap: 1px } .nav ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
+@media (max-width: 345px) { .pk-head img { width: 56px; height: 56px } .pk-head .eyebrow { letter-spacing: .04em } }
 </style>
 </head>
 <body>
@@ -350,7 +355,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/gol-de-placa-icon.png" alt="Icona di Gol de Placa" width="72" height="72"><div><p class="eyebrow">Rigori e punizioni</p><h3>Gol de Placa</h3></div></div>
       <p>Rigori e punizioni in 3D: trascina dal pallone all’incrocio e tira, oppure mettiti in porta e tuffati. Scegli la versione per bambini, con giocatori colorati a blocchi, o quella per adulti, con giocatori e tifosi realistici. Nazionali e club, partite con pioggia, neve e di notte, una modalità Coppa, figurine, sfide giornaliere, telecronaca in 14 lingue e partite online con un amico.</p>
       <dl class="pk-facts"><div><dt>Piattaforme</dt><dd>iPhone, Android</dd></div><div><dt>Genere</dt><dd>Sport, calcio, famiglia</dd></div><div><dt>Giocatori</dt><dd>1–2, in locale o online</dd></div><div><dt>Pubblicità</dt><dd>Nessuna</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/it/gol-de-placa/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6823608331" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gol-adulta.mp4" download>Video di gioco (MP4)</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/it/gol-de-placa/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/app/id6823608331" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.goldeplaca&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gol-adulta.mp4" download>Video di gioco (MP4)</a></div>
     </article>
     <article class="pk-game">
       <div class="pk-head"><img src="/press/img/xodo-icon.png" alt="Icona di Xodó" width="72" height="72"><div><p class="eyebrow">Animaletto virtuale · Già su iPhone e Android</p><h3>Xodó</h3></div></div>
@@ -362,13 +367,13 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/esconde-esconde-icon.png" alt="Icona di Esconde-Esconde" width="72" height="72"><div><p class="eyebrow">Nascondino</p><h3>Esconde-Esconde</h3></div></div>
       <p>Un nascondino pensato per il telefono: nasconditi, passa il telefono e vedi se l’altro giocatore ti trova, oppure sfida il computer, che impara i tuoi trucchi. 24 luoghi di giorno e di notte, una torcia, un radar caldo o freddo, esche, pioggia e fulmini, un narratore e una modalità per i più piccoli. Partite online con codice stanza.</p>
       <dl class="pk-facts"><div><dt>Piattaforme</dt><dd>iPhone, Android</dd></div><div><dt>Genere</dt><dd>Famiglia, casual</dd></div><div><dt>Giocatori</dt><dd>1–4, in locale o online</dd></div><div><dt>Pubblicità</dt><dd>Nessuna</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/it/esconde-esconde/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6819893974" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/esconde-lua.mp4" download>Video di gioco (MP4)</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/it/esconde-esconde/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/app/id6819893974" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.escondeesconde&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/esconde-lua.mp4" download>Video di gioco (MP4)</a></div>
     </article>
     <article class="pk-game">
       <div class="pk-head"><img src="/press/img/gelada-icon.png" alt="Icona di Gelada" width="72" height="72"><div><p class="eyebrow">Bevande virtuali</p><h3>Gelada</h3></div></div>
       <p>Ti ricordi l’app che trasformava il telefono in un bicchiere di birra? Gelada la riporta in vita con 100 bevande, una modalità mix in cui l’ordine degli ingredienti cambia il risultato (il latte con il succo d’arancia caglia!), un barista che parla, la bevanda del giorno e una modalità video per gli scherzi. 100% virtuale, 0% alcol.</p>
       <dl class="pk-facts"><div><dt>Piattaforme</dt><dd>iPhone, Android</dd></div><div><dt>Genere</dt><dd>Simulazione, casual, umorismo</dd></div><div><dt>Lingue</dt><dd>8</dd></div><div><dt>Pubblicità</dt><dd>Nessuna</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/it/gelada/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6819882963" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gelada-talhou.mp4" download>Video di gioco (MP4)</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/it/gelada/">Pagina del gioco</a> <a class="btn ghost" href="https://apps.apple.com/app/id6819882963" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.gelada&amp;hl=it" target="_blank" rel="noopener">Google Play</a> <a class="btn ghost" href="/media/gelada-talhou.mp4" download>Video di gioco (MP4)</a></div>
     </article>
 
     <h2 id="acervo">App</h2>
@@ -377,7 +382,7 @@ footer nav a:hover { color: var(--ink); text-decoration: underline }
       <div class="pk-head"><img src="/press/img/acervo-icon.png" alt="Icona di Acervo" width="72" height="72"><div><p class="eyebrow">Catalogo di collezioni</p><h3>Acervo: La Tua Collezione</h3></div></div>
       <p>Acervo è il catalogo della tua collezione, con il valore di ogni pezzo. Fotografa orologi, monete, francobolli, carte collezionabili, vinili o modellini di auto: l’app li riconosce dalle foto con l’IA e mostra il prezzo basso, tipico e alto sul mercato dell’usato, nella tua valuta. I collezionisti possono condividere un pezzo tramite link, scegliendo cosa mostra, e trovare gruppi, forum e altri collezionisti Acervo che hanno lo stesso modello; i contatti vengono scambiati solo se entrambi accettano. Funziona offline, si sincronizza nel cloud e non ha pubblicità. Gratis per iniziare, con abbonamento Premium facoltativo.</p>
       <dl class="pk-facts"><div><dt>Piattaforme</dt><dd>iPhone, Android</dd></div><div><dt>Categoria</dt><dd>Stile di vita, collezionismo</dd></div><div><dt>Lingue</dt><dd>8</dd></div><div><dt>Pubblicità</dt><dd>Nessuna</dd></div></dl>
-      <div class="pk-acts"><a class="btn primary" href="/it/acervo/">Pagina dell’app</a> <a class="btn ghost" href="https://apps.apple.com/br/app/id6832553837" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=it" target="_blank" rel="noopener">Google Play</a></div>
+      <div class="pk-acts"><a class="btn primary" href="/it/acervo/">Pagina dell’app</a> <a class="btn ghost" href="https://apps.apple.com/app/id6832553837" target="_blank" rel="noopener">App Store</a> <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.arial.acervo&amp;hl=it" target="_blank" rel="noopener">Google Play</a></div>
     </article>
 
     <article class="pk-game" id="financas">

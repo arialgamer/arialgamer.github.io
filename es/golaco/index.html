@@ -569,8 +569,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (max-width: 560px) { .grid6 a { flex-basis: calc((100% - 12px) / 2) } }
 .nav ul li.app + li.app { margin-left: 0; padding-left: 0 }
 .nav.aberto ul li.app + li.app { margin-top: 0; padding-top: 0; border-top: 0 }
-/* menu dos jogos aberto entre 1261 e 1365 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
-@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* menu dos jogos aberto entre 1261 e 1439 px: o "Seguir" fica só com o ícone (como no celular) e os itens mais juntos, para tudo caber */
+@media (min-width: 1261px) and (max-width: 1439px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (min-width: 1440px) and (max-width: 1540px) { .nav:has(li.app) ul a { padding-inline: 5px } }
+.game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
+@media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
+@media (min-width: 861px) and (max-width: 1100px) { .grid6 a { flex-basis: calc((100% - 36px) / 4) } }
 </style>
 </head>
 <body class="no-js">
@@ -937,7 +944,7 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
 document.getElementById('share').addEventListener('click', async () => {
-  const data = { title: document.title, text: "Mira este juego: Vôlei Total 🎮", url: location.href };
+  const data = { title: document.title, text: "Mira este juego: Golaço Total 🎮", url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }
   open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url), '_blank', 'noopener');
 });

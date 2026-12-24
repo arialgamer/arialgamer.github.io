@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arial Gamer · Jeux mobiles faits au Brésil</title>
-<meta name="description" content="Arial Gamer crée des jeux mobiles au Brésil pour iPhone et Android, sans publicité : Deicida (action contre les dieux de 11 mythologies), Rota Estelar (un vaisseau à travers 31 planètes), Gol de Placa (penalties et coups francs en 3D), Esconde-Esconde (cache-cache, 24 lieux) et Gelada (penche pour boire). Et aussi Vôlei Total (volley arcade) et Xodó (animal virtuel avec les animaux du Brésil). Et Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections, et Finanças : Dépenses à la voix, pour tenir votre budget en parlant.">
+<meta name="description" content="Arial Gamer crée des jeux mobiles au Brésil pour iPhone et Android, sans publicité : Deicida (action contre les dieux de 11 mythologies), Golaço Total (futsal à 5 contre 5 en salle et sur le sable), Rota Estelar (un vaisseau à travers 31 planètes), Gol de Placa (penalties et coups francs en 3D), Esconde-Esconde (cache-cache, 24 lieux) et Gelada (penche pour boire). Et aussi Vôlei Total (volley arcade) et Xodó (animal virtuel avec les animaux du Brésil). Et Turma Arial, l'app gratuite à partager entre amis, Acervo : Votre Collection, une app gratuite pour cataloguer et estimer vos collections, et Finanças : Dépenses à la voix, pour tenir votre budget en parlant.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <meta property="og:site_name" content="Arial Gamer">
 <meta property="og:locale" content="fr_FR">
@@ -22,8 +22,8 @@
 <meta name="theme-color" content="#0d0a20">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arialgamer.com.br/fr/">
-<meta property="og:title" content="Arial Gamer · Jeux et apps mobiles faits au Brésil : Deicida, Rota Estelar, Vôlei Total, Gol de Placa, Xodó, Esconde-Esconde, Gelada, Acervo et Finanças">
-<meta property="og:description" content="Deicida ⚔️, Rota Estelar 🚀, Gol de Placa ⚽, Esconde-Esconde 🙈, Gelada 🍺, Vôlei Total 🏐 et Xodó 🥚 : des jeux sans publicité. Et Acervo 📦 pour votre collection, et Finanças 💸 pour vos dépenses.">
+<meta property="og:title" content="Arial Gamer · Jeux et apps mobiles faits au Brésil : Deicida, Golaço Total, Rota Estelar, Vôlei Total, Gol de Placa, Xodó, Esconde-Esconde, Gelada, Turma Arial, Acervo et Finanças">
+<meta property="og:description" content="Deicida ⚔️, Golaço Total 🔥, Rota Estelar 🚀, Gol de Placa ⚽, Esconde-Esconde 🙈, Gelada 🍺, Vôlei Total 🏐 et Xodó 🥚 : des jeux sans publicité. Et Turma Arial ⭐, gratuite, à partager entre amis, Acervo 📦 pour votre collection, et Finanças 💸 pour vos dépenses.">
 <meta property="og:image" content="https://arialgamer.com.br/logo-1080.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -813,6 +813,13 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 .juntos span { display: block; color: var(--muted); font-size: 15px; line-height: 1.35 }
 .juntos a { display: inline-block; margin-top: 6px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
 .juntos a:hover { color: var(--green) }
+/* revisão 24/12/2026: nada passa da tela nem fica cortado */
+.game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
+@media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
+@media (min-width: 861px) and (max-width: 1100px) { .grid6 a { flex-basis: calc((100% - 36px) / 4) } }
+@media (max-width: 345px), (min-width: 561px) and (max-width: 680px), (min-width: 961px) and (max-width: 1180px) { .tv-tiles a, .tv-tiles span.t { padding-inline: 10px } .tv-tiles b { font-size: 16px } }
+@media (min-width: 961px) and (max-width: 1180px) { .tv-fan .phone { width: 180px } }
 </style>
 </head>
 <!-- Página gerada por _paginas/idiomas.py a partir do index.html. Não edite à mão. -->
@@ -1328,7 +1335,7 @@ document.querySelectorAll('[data-player]').forEach((p) => {
 
 // Compartilhar: menu nativo do celular, ou WhatsApp no computador
 document.getElementById('share').addEventListener('click', async () => {
-  const data = { title: 'Arial Gamer', text: 'Regarde ces jeux et apps : Gelada, Esconde-Esconde, Gol de Placa, Acervo, pour ta collection, et Finanças, pour tes dépenses 🎮📦💸', url: 'https://arialgamer.com.br/fr/' };
+  const data = { title: 'Arial Gamer', text: 'Regarde les jeux et apps d’Arial Gamer 🎮📦💸', url: 'https://arialgamer.com.br/fr/' };
   if (navigator.share) { try { await navigator.share(data); } catch {} return; }
   open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url), '_blank', 'noopener');
 });
