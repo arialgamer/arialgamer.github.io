@@ -1,4 +1,5 @@
 # Estilo e Moda Arial entra no site (21/12/2026, autorizado pelo dono), nos 8 idiomas, ainda "em breve" nas lojas:
+# 25/12/2026: o Estilo saiu no Google Play. Depois deste, rode _paginas/estilo_google_play_251226.py.
 # cartão nos Jogos, azulejo da grade, linha da tabela de preços, menus e rodapés de todas as páginas, "outros jogos",
 # página própria /estilo-moda-arial/, sitemap e llms.txt. A política de privacidade fica em /estilo-privacidade/ (à parte).
 # Preço R$ 2,90 (dono, 21/12). Pode rodar de novo (não duplica).    python _paginas/estilo_moda_site.py

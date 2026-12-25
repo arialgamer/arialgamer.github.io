@@ -1,4 +1,5 @@
 # 24/12/2026: página de imprensa nos 8 idiomas em dia com o estúdio.
+# 25/12/2026: o Estilo saiu no Google Play. Depois deste, rode _paginas/estilo_google_play_251226.py.
 # - entram Golaço Total, Turma Arial (nos jogos, como na home) e Estilo e Moda Arial ("em breve");
 # - Deicida e Golaço Total aparecem como já lançados no iPhone e no Android;
 # - legendas das fotos novas do Deicida (1.3.0) e telas dos três nomes novos na galeria;
