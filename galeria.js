@@ -16,9 +16,12 @@
     'xodo-retro': 'xodo-jogo-retro-2', 'xodo-minijogos': 'xodo-jogo-minijogo-2', 'xodo-album': 'fotos/xodo-album', 'xodo-inicio': 'xodo-jogo-moderno-2',
     'acervo-shot-detalhe': 'fotos/acervo-detalhe', 'acervo-shot-identificar': 'fotos/acervo-identificar', 'acervo-shot-relatorio': 'fotos/acervo-relatorio', 'acervo-shot-colecao': 'fotos/acervo-colecao',
     'financas-shot-assistente': 'fotos/financas-assistente', 'financas-shot-lancamentos': 'fotos/financas-lancamento',
+    'labirinto-foto-dragao': 'labirinto-video-dragao', 'labirinto-foto-mundos': 'labirinto-video-mundos', 'labirinto-foto-gelo': 'labirinto-video-gelo', 'labirinto-foto-criar': 'labirinto-video-criar',
   };
   // o Finanças e o Acervo têm os vídeos gravados em cada idioma do site (fotos/financas-assistente-de.mp4, fotos/acervo-colecao-de.mp4): fora do português, abre o do idioma da página
   const POR_IDIOMA = /^fotos\/(financas|acervo)-/;
+  // o Labirinto tem os vídeos em português e em inglês (labirinto-video-gelo-en.mp4): fora do português, abre o inglês
+  const SO_INGLES = /^labirinto-video-/;
   // a luta contra o deus final de cada uma das 11 mitologias do Deicida
   for (let i = 1; i <= 11; i++) { const n = String(i).padStart(2, '0'); VIDEO['deicida-mito-' + n] = 'mitos/deicida-mito-' + n; }
   const TXT = {
@@ -92,7 +95,7 @@
     abrirVideo(img, chave(img), legendaDe(fig));
   }
 
-  const arquivoDe = (nome) => VIDEO[nome] + (IDIOMA !== 'pt' && TXT[IDIOMA] && POR_IDIOMA.test(VIDEO[nome]) ? '-' + IDIOMA : '');
+  const arquivoDe = (nome) => VIDEO[nome] + (IDIOMA === 'pt' || !TXT[IDIOMA] ? '' : POR_IDIOMA.test(VIDEO[nome]) ? '-' + IDIOMA : SO_INGLES.test(VIDEO[nome]) ? '-en' : '');
 
   // prévia ao passar o mouse (só computador com mouse e sem "reduzir movimento")
   const COM_MOUSE = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;

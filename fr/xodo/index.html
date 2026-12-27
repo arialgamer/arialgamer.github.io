@@ -558,6 +558,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 /* revisão 24/12/2026: nada passa da tela nem fica cortado */
 @media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
 @media (min-width: 1440px) and (max-width: 1540px) { .nav:has(li.app) ul a { padding-inline: 5px } }
+/* menu com o Labirinto (27/12/2026) */
+@media (min-width: 1261px) and (max-width: 1619px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+@media (min-width: 1261px) and (max-width: 1479px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 3px; font-size: 12px } }
 .game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
 @media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
 @media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
@@ -596,6 +600,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li><a href="/fr/gol-de-placa/">Gol de Placa</a></li>
       <li><a href="/fr/xodo/" aria-current="page">Xodó</a></li>
       <li><a href="/fr/estilo-moda-arial/">Estilo e Moda Arial</a></li>
+      <li><a href="/fr/labirinto/">Labirinto</a></li>
       <li><a href="/fr/esconde-esconde/">Esconde-Esconde</a></li>
       <li><a href="/fr/gelada/">Gelada</a></li>
       <li class="app"><a href="/fr/acervo/">Acervo</a></li>
@@ -697,6 +702,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/fr/rota-estelar/"><img src="/rota.png" alt="" width="72" height="72"><span><b>Rota Estelar</b>Disponible sur iPhone et Android · Pilote ton vaisseau de la Terre jusqu&#x27;à la planète la plus lointaine jamais découverte 🚀👾</span></a>
         <a href="/fr/volei-total/"><img src="/volei.png" alt="" width="72" height="72"><span><b>Vôlei Total</b>Disponible sur iPhone et Android · Volley arcade : 6 contre 6 en salle et 2 contre 2 sur la plage 🏐🔥</span></a>
         <a href="/fr/gol-de-placa/"><img src="/gol.png" alt="" width="72" height="72"><span><b>Gol de Placa</b>Penalties et coups francs : sois le tireur ou le gardien ⚽🧤</span></a>
+        <a href="/fr/labirinto/"><img src="/labirinto.png" alt="" width="72" height="72"><span><b>Labirinto</b>Bientôt sur iPhone et Android · Entre dans le dessin, affronte le dragon et trouve la sortie ✏️🐉</span></a>
         <a href="/fr/esconde-esconde/"><img src="/esconde.png" alt="" width="72" height="72"><span><b>Esconde-Esconde</b>Cache-cache contre l&#x27;ordinateur ou un ami 🙈</span></a>
         <a href="/fr/acervo/"><img src="/acervo.png" alt="" width="72" height="72"><span><b>Acervo</b>Le catalogue de votre collection, avec la valeur de chaque objet ⌚🪙</span></a>
         <a href="/fr/financas/"><img src="/financas.png" alt="" width="72" height="72"><span><b>Finanças</b>Déjà sur Android · Dites ce que vous avez dépensé et l’assistant l’enregistre 🎙️💸</span></a>
@@ -728,6 +734,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/fr/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/fr/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/fr/estilo-moda-arial/"><img src="/media/estilo-3-fr.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
+          <a href="/fr/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/fr/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/fr/acervo/"><img src="/media/acervo-shot-colecao-fr.jpg" alt="" loading="lazy"><span>Acervo</span></a>
           <a href="/fr/financas/"><img src="/media/financas-shot-assistente-fr.jpg" alt="" loading="lazy"><span>Finanças</span></a>
@@ -823,6 +830,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/fr/gol-de-placa/">Gol de Placa</a>
         <a href="/fr/xodo/">Xodó</a>
         <a href="/fr/estilo-moda-arial/">Estilo e Moda Arial</a>
+        <a href="/fr/labirinto/">Labirinto</a>
         <a href="/fr/esconde-esconde/">Esconde-Esconde</a>
         <a href="/fr/gelada/">Gelada</a>
         <a href="/fr/acervo/">Acervo</a>
@@ -840,6 +848,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/gol-privacidade/#fr">Confidentialité Gol de Placa</a>
         <a href="/xodo-privacidade/#fr">Confidentialité Xodó</a>
         <a href="/estilo-privacidade/#en">Confidentialité Estilo e Moda Arial</a>
+        <a href="/labirinto-privacidade/#fr">Confidentialité Labirinto</a>
         <a href="/esconde-privacidade/#fr">Confidentialité Esconde-Esconde</a>
         <a href="/gelada-privacidade/#fr">Confidentialité Gelada</a>
         <a href="/acervo/privacidade/#fr">Confidentialité Acervo</a>

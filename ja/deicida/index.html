@@ -597,7 +597,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 .nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } @media (max-width: 340px) { .nav .yt-round { display: none } } .nav.aberto .visitas { visibility: hidden }
 /* Finanças no site: 11 fotos no "Siga" (6 por linha, a última linha no meio e a letra um pouco menor para os nomes caberem) e dois apps seguidos no menu */
 .grid6 { display: flex; flex-wrap: wrap; justify-content: center }
-.grid6 a { flex: 0 0 calc((100% - 60px) / 6) }
+.grid6 a { flex: 0 0 calc((100% - 48px) / 5) }
 @media (min-width: 561px) { .grid6 span { font-size: 12px; padding: 24px 6px 8px } }
 @media (max-width: 560px) { .grid6 a { flex-basis: calc((100% - 12px) / 2) } }
 .nav ul li.app + li.app { margin-left: 0; padding-left: 0 }
@@ -607,6 +607,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 /* revisão 24/12/2026: nada passa da tela nem fica cortado */
 @media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
 @media (min-width: 1440px) and (max-width: 1540px) { .nav:has(li.app) ul a { padding-inline: 5px } }
+/* menu com o Labirinto (27/12/2026) */
+@media (min-width: 1261px) and (max-width: 1619px) { .nav:has(li.app) ul a { padding-inline: 5px } .nav:has(li.app) .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav:has(li.app) .pill svg { margin: 0 } }
+@media (min-width: 1261px) and (max-width: 1479px) { .nav:has(li.app) ul { gap: 1px } .nav:has(li.app) ul a { padding-inline: 4px; font-size: 12.5px } }
+@media (min-width: 1261px) and (max-width: 1365px) { .nav:has(li.app) ul a { padding-inline: 3px; font-size: 12px } }
 .game .wrap:not(.shots) > *, .info .head > div, .feats li, .feats li > span { min-width: 0 } .feats li { overflow-wrap: break-word } .clip { grid-template-columns: minmax(0, 1fr) }
 @media (min-width: 521px) { .feats { grid-template-columns: repeat(auto-fit, minmax(max(225px, calc(50% - 6px)), 1fr)) } }
 @media (max-width: 345px) { .info .head { gap: 12px } .info .head img { width: 64px; height: 64px } .price { padding-inline: 10px; font-size: 14px } .clip { font-size: 10px; overflow-wrap: anywhere } .shots figcaption { padding: 26px 8px 8px; font-size: 12.5px } }
@@ -645,6 +649,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li><a href="/ja/gol-de-placa/">Gol de Placa</a></li>
       <li><a href="/ja/xodo/">Xodó</a></li>
       <li><a href="/ja/estilo-moda-arial/">Estilo e Moda Arial</a></li>
+      <li><a href="/ja/labirinto/">Labirinto</a></li>
       <li><a href="/ja/esconde-esconde/">Esconde-Esconde</a></li>
       <li><a href="/ja/gelada/">Gelada</a></li>
       <li class="app"><a href="/ja/acervo/">Acervo</a></li>
@@ -792,6 +797,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/ja/gol-de-placa/"><img src="/gol.png" alt="" width="72" height="72"><span><b>Gol de Placa</b>PKとフリーキック：キッカーにもキーパーにもなれる ⚽🧤</span></a>
         <a href="/ja/xodo/"><img src="/xodo.png" alt="" width="72" height="72"><span><b>Xodó</b>iPhone・Android で配信中 · 90年代のキーホルダー型育成ゲームが、ブラジルのどうぶつで復活 🥚🦫</span></a>
         <a href="/ja/estilo-moda-arial/"><img src="/estilo.png" alt="" width="72" height="72"><span><b>Estilo e Moda Arial</b>Android で配信中 · 子ども向けのファッション・メイク・ショー。審査員が点数を声で伝えます 👗💄</span></a>
+        <a href="/ja/labirinto/"><img src="/labirinto.png" alt="" width="72" height="72"><span><b>Labirinto</b>iPhone・Android で近日公開 · 絵の中に入って、竜に立ち向かい、出口を探そう ✏️🐉</span></a>
         <a href="/ja/esconde-esconde/"><img src="/esconde.png" alt="" width="72" height="72"><span><b>Esconde-Esconde</b>コンピューターや友だちとかくれんぼ 🙈</span></a>
         <a href="/ja/gelada/"><img src="/gelada.png" alt="" width="72" height="72"><span><b>Gelada</b>ビール、カクテル、コーヒーまでスマホで。グラスを満たして傾けて飲もう 🍺</span></a>
         <a href="/ja/acervo/"><img src="/acervo.png" alt="" width="72" height="72"><span><b>Acervo</b>あなたのコレクションの目録。アイテムごとの価値もわかります ⌚🪙</span></a>
@@ -824,6 +830,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/ja/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/ja/xodo/"><img src="/media/xodo-moderno-ja.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/ja/estilo-moda-arial/"><img src="/media/estilo-3-ja.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
+          <a href="/ja/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/ja/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/ja/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/ja/acervo/"><img src="/media/acervo-shot-colecao-ja.jpg" alt="" loading="lazy"><span>Acervo</span></a>
@@ -920,6 +927,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/ja/gol-de-placa/">Gol de Placa</a>
         <a href="/ja/xodo/">Xodó</a>
         <a href="/ja/estilo-moda-arial/">Estilo e Moda Arial</a>
+        <a href="/ja/labirinto/">Labirinto</a>
         <a href="/ja/esconde-esconde/">Esconde-Esconde</a>
         <a href="/ja/gelada/">Gelada</a>
         <a href="/ja/acervo/">Acervo</a>
@@ -937,6 +945,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <a href="/gol-privacidade/#ja">Gol de Placaのプライバシー</a>
         <a href="/xodo-privacidade/#ja">Xodóのプライバシー</a>
         <a href="/estilo-privacidade/#en">Estilo e Moda Arialのプライバシー</a>
+        <a href="/labirinto-privacidade/#ja">Labirintoのプライバシー</a>
         <a href="/esconde-privacidade/#ja">Esconde-Escondeのプライバシー</a>
         <a href="/gelada-privacidade/#ja">Geladaのプライバシー</a>
         <a href="/acervo/privacidade/#ja">Acervoのプライバシー</a>

@@ -8,10 +8,10 @@
     gelada: ['cerveja', 'limao', 'nota10'], esconde: ['iglu', 'foguete', 'bau'], gol: ['gol', 'penalti'], acervo: ['relogio', 'moeda'],
     rota: ['planeta', 'nave', 'terra', 'laser'], deicida: ['eclipse', 'guerreiro', 'barca', 'deuses'],
     volei: ['bola', 'cortada'], xodo: ['ovo', 'capivara'], golaco: ['golaco', 'goleiro'], turma: ['turma', 'duelo'],
-    financas: ['grafico', 'assistente'],
+    financas: ['grafico', 'assistente'], labirinto: ['dragao', 'cavaleiro', 'labirinto'],
   };
   const TODAS = ['cerveja', 'gol', 'nave', 'iglu', 'golaco', 'eclipse', 'limao', 'turma', 'penalti', 'planeta', 'grafico', 'foguete', 'guerreiro', 'nota10', 'goleiro',
-    'relogio', 'terra', 'duelo', 'bau', 'barca', 'moeda', 'assistente', 'laser', 'deuses', 'bola', 'ovo', 'cortada', 'capivara'];
+    'relogio', 'terra', 'duelo', 'bau', 'barca', 'moeda', 'assistente', 'laser', 'deuses', 'bola', 'ovo', 'cortada', 'capivara', 'dragao', 'cavaleiro', 'labirinto'];
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.createElement('style');
   css.textContent = `
