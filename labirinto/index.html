@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Labirinto: entre no desenho e ache a saída · Arial Gamer</title>
-<meta name="description" content="Labirinto: o labirinto do caderno virou masmorra. São 60 fases em 5 mundos, com dragões, passagens secretas e uma bola gigante atrás de você. Desenhe o seu e desafie um amigo. Sem anúncios e sem internet. Em breve na App Store e no Google Play, para iPhone, iPad e Android.">
+<meta name="description" content="Labirinto: o labirinto do caderno virou masmorra. São 72 fases em 6 mundos, com dragões, passagens secretas e uma bola gigante atrás de você. Desenhe o seu e desafie um amigo. Sem anúncios e sem internet. Em breve na App Store e no Google Play, para iPhone, iPad e Android.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://arialgamer.com.br/labirinto/">
 <link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/labirinto/">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://arialgamer.com.br/labirinto/">
 <meta property="og:title" content="Labirinto: entre no desenho e ache a saída · Arial Gamer">
-<meta property="og:description" content="60 labirintos em 5 mundos, com dragões e passagens secretas. Depois, desenhe o seu e desafie um amigo. Em breve na App Store e no Google Play, para iPhone, iPad e Android.">
+<meta property="og:description" content="72 labirintos em 6 mundos, com dragões e passagens secretas. Depois, desenhe o seu e desafie um amigo. Em breve na App Store e no Google Play, para iPhone, iPad e Android.">
 <meta property="og:image" content="https://arialgamer.com.br/media/labirinto-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -57,7 +57,7 @@
    "@id": "https://arialgamer.com.br/labirinto/#app",
    "name": "Labirinto",
    "alternateName": "Labirinto: Entre no Desenho",
-   "description": "Labirinto: o labirinto do caderno virou masmorra. São 60 fases em 5 mundos, com dragões, passagens secretas e uma bola gigante atrás de você. Desenhe o seu e desafie um amigo. Sem anúncios e sem internet. Em breve na App Store e no Google Play, para iPhone, iPad e Android.",
+   "description": "Labirinto: o labirinto do caderno virou masmorra. São 72 fases em 6 mundos, com dragões, passagens secretas e uma bola gigante atrás de você. Desenhe o seu e desafie um amigo. Sem anúncios e sem internet. Em breve na App Store e no Google Play, para iPhone, iPad e Android.",
    "url": "https://arialgamer.com.br/labirinto/",
    "image": "https://arialgamer.com.br/labirinto.png",
    "screenshot": "https://arialgamer.com.br/media/labirinto-foto-dragao.jpg",
@@ -102,10 +102,18 @@
     },
     {
      "@type": "Question",
+     "name": "Quanto custa o Labirinto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "R$ 4,90 para baixar, quando chegar às lojas. É o jogo completo: sem anúncios, sem assinatura e sem compras dentro do app."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Precisa de internet?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho."
+      "text": "Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho. Até o labirinto do dia já vem no jogo."
      }
     },
     {
@@ -121,7 +129,7 @@
      "name": "Como desafio um amigo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Desenhe um labirinto, vença o seu próprio desafio e mande o código pela mensagem que você preferir. O amigo cola o código no jogo dele e tenta bater o seu tempo."
+      "text": "Desenhe um labirinto, vença o seu próprio desafio e mande o link pela mensagem que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo."
      }
     },
     {
@@ -141,7 +149,7 @@
    "thumbnailUrl": "https://arialgamer.com.br/media/labirinto-video-entre.jpg",
    "contentUrl": "https://arialgamer.com.br/media/labirinto-video-entre.mp4",
    "uploadDate": "2026-12-27T12:00:00-03:00",
-   "duration": "PT0M6S",
+   "duration": "PT0M5S",
    "inLanguage": "pt-BR",
    "about": {
     "@id": "https://arialgamer.com.br/labirinto/#app"
@@ -333,6 +341,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
 .info .head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px }
@@ -644,16 +653,17 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <div><p class="eyebrow">Aventura no caderno</p><h1>Labirinto</h1></div>
         </div>
         <p class="tag">O labirinto do caderno virou masmorra&nbsp;✏️&#8288;🐉</p>
-        <span class="price">🐉 Em breve</span><span class="price free">🚫 Sem anúncios</span>
+        <span class="price">🐉 R$ 4,90</span><span class="price free">🚫 Sem anúncios</span>
         <ul class="feats">
-          <li><i>🏰</i><span><b>60 labirintos em 5 mundos</b>: Castelo, Assombrado, Pirâmide, Gelo e Vulcão</span></li>
+          <li><i>🏰</i><span><b>72 labirintos em 6 mundos</b>: Castelo, Assombrado, Pirâmide, Gelo, Vulcão e Floresta</span></li>
           <li><i>🛡️</i><span><b>Cada perigo pede um item</b>: corda para o buraco, escudo para o fogo do dragão, arco para o guardião e tocha para o escuro</span></li>
-          <li><i>🏅</i><span><b>O caminho perfeito</b>: cada uma das 60 fases tem uma rota secreta que não enfrenta ninguém</span></li>
-          <li><i>✏️</i><span><b>Desenhe o seu</b>: risque com o dedo, espalhe armadilhas e mande para um amigo por mensagem</span></li>
-          <li><i>📴</i><span><b>Sem internet e sem cadastro</b>: em pé ou deitado, em 8 idiomas</span></li>
+          <li><i>🏅</i><span><b>O caminho perfeito</b>: cada uma das 72 fases tem uma rota secreta que não enfrenta ninguém</span></li>
+          <li><i>📅</i><span><b>Labirinto do dia</b>: o mesmo para todo mundo, fácil na segunda e extremo no domingo</span></li>
+          <li><i>✏️</i><span><b>Desenhe o seu</b>: risque com o dedo, espalhe armadilhas e desafie um amigo com um link</span></li>
+          <li><i>📴</i><span><b>Sem internet e sem cadastro</b>: continue de onde parou, em pé ou deitado, em 8 idiomas</span></li>
         </ul>
         <div class="soon">
-          <p><b>Em breve na App Store e no Google Play</b>, para iPhone, iPad e Android: sem anúncios, sem cadastro e sem compras dentro do app.</p>
+          <p><b>Em breve na App Store e no Google Play</b>, para iPhone, iPad e Android, por R$ 4,90: sem anúncios, sem cadastro e sem compras dentro do app.</p>
         </div>
         <div class="stores">
           <span class="store outline wait"><svg><use href="#i-apple"/></svg><span><small>Em breve na</small><strong>App Store</strong></span></span>
@@ -677,9 +687,13 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       </div>
     </div>
     <div class="wrap shots">
-      <figure><img src="/media/labirinto-foto-dragao.jpg" alt="Herói diante do dragão vermelho no castelo" loading="lazy"><figcaption>Enfrente o dragão</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-mundos.jpg" alt="Lista de labirintos com as estrelas e os melhores tempos de cada mundo" loading="lazy"><figcaption>60 labirintos em 5 mundos</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-escudo.jpg" alt="Herói diante do dragão vermelho no castelo" loading="lazy"><figcaption>Enfrente o dragão</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mapa.jpg" alt="Labirinto desenhado na folha do caderno, com a saída e o herói no começo" loading="lazy"><figcaption>Entre no desenho</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mundos.jpg" alt="Lista de labirintos com as estrelas e os melhores tempos de cada mundo" loading="lazy"><figcaption>72 labirintos em 6 mundos</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-floresta.jpg" alt="Herói num labirinto de cercas vivas à noite, com portas de madeira, uma bruxa e um baú" loading="lazy"><figcaption>Perca-se na floresta</figcaption></figure>
       <figure><img src="/media/labirinto-foto-gelo.jpg" alt="Herói num labirinto de paredes de gelo, com baús, uma bruxa e a chave na bolsa" loading="lazy"><figcaption>Explore o gelo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="Herói num labirinto de pedras em brasa, com uma placa, um baú e tochas" loading="lazy"><figcaption>Escape do vulcão</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola.jpg" alt="Bola de pedra gigante rolando atrás do herói no castelo" loading="lazy"><figcaption>Fuja da bola gigante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar.jpg" alt="Tela de criar: labirinto desenhado à mão, com baús, chaves, portas e armadilhas" loading="lazy"><figcaption>Desenhe e desafie amigos</figcaption></figure>
     </div>
   </section>
@@ -689,12 +703,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <h2>Como é o Labirinto</h2>
       <p class="sub">Lembra dos labirintos desenhados no caderno para desafiar os amigos? Aqui você entra no desenho.</p>
       <div class="cards">
-        <article class="reveal"><div class="em">📝</div><h3>Entre no desenho</h3><p>Primeiro você vê o labirinto no papel. Depois anda lá dentro, guiando o herói com o dedo, e o celular vibra quando há uma parede no caminho.</p></article>
-        <article class="reveal"><div class="em">🏰</div><h3>Cinco mundos</h3><p>Castelo, Assombrado, Pirâmide, Gelo e Vulcão, com 12 fases cada. Começa com uma folha só e chega aos gigantes de quatro folhas coladas, com andares, pontes e passagens secretas.</p></article>
+        <article class="reveal"><div class="em">📝</div><h3>Entre no desenho</h3><p>Primeiro você vê o labirinto no papel. Depois anda lá dentro, guiando o herói com o dedo, e o celular vibra quando há uma parede no caminho. Na primeira vez, uma mão na tela mostra para onde ir.</p></article>
+        <article class="reveal"><div class="em">🏰</div><h3>Seis mundos</h3><p>Castelo, Assombrado, Pirâmide, Gelo, Vulcão e Floresta, com 12 fases cada. Começa com uma folha só e chega aos gigantes de quatro folhas coladas, com andares, pontes e passagens secretas.</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>Cada perigo pede um item</h3><p>Corda para o buraco, escudo para o fogo do dragão, arco para o guardião, tocha para o escuro. Não tem? Volte e procure. E corra quando a bola gigante começar a rolar.</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>Três estrelas e uma medalha</h3><p>Ache a saída, não perca nenhuma tentativa e bata o tempo. E, em cada uma das 60 fases, existe um caminho perfeito, que não enfrenta ninguém: ele vale a medalha.</p></article>
-        <article class="reveal"><div class="em">✏️</div><h3>Desenhe e desafie</h3><p>Risque com o dedo e espalhe armadilhas, baús e placas que mentem. Você precisa vencer primeiro: o seu tempo vira a meta de quem recebe o labirinto por mensagem.</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>Três estrelas e uma medalha</h3><p>Ache a saída, não perca nenhuma tentativa e bata o tempo. E, em cada uma das 72 fases, existe um caminho perfeito, que não enfrenta ninguém: ele vale a medalha.</p></article>
+        <article class="reveal"><div class="em">✏️</div><h3>Desenhe o seu</h3><p>Risque com o dedo e espalhe armadilhas, baús e placas que mentem. Você precisa vencer primeiro: o seu tempo vira a meta de quem recebe o desafio.</p></article>
+        <article class="reveal"><div class="em">🔗</div><h3>Desafie com um link</h3><p>Mande um link com o seu labirinto ou com o tempo que você fez. Quem recebe toca nele, abre o mesmo labirinto no jogo e tenta bater você.</p></article>
         <article class="reveal"><div class="em">🎲</div><h3>Labirinto surpresa</h3><p>Um labirinto diferente a cada vez, em quatro dificuldades. As moedas que você acha jogando liberam mais dois heróis.</p></article>
+        <article class="reveal"><div class="em">📅</div><h3>Labirinto do dia</h3><p>Um labirinto por dia, igual para todo mundo: fácil na segunda, extremo no domingo. Quantos dias seguidos você aguenta?</p></article>
+        <article class="reveal"><div class="em">🔖</div><h3>Continue de onde parou</h3><p>Precisou sair no meio? O jogo guarda a partida com os itens, as portas abertas, o mapa e o tempo. Na volta, toque em “Continuar”.</p></article>
       </div>
     </div>
   </section>
@@ -705,9 +722,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <p class="sub">O que mais perguntam sobre o Labirinto.</p>
       <div class="faq">
         <details><summary>Quando o Labirinto vai sair?</summary><p>Em breve na App Store e no Google Play, para iPhone, iPad e Android. Siga @arial.gamer no Instagram ou no TikTok para saber as novidades.</p></details>
-        <details><summary>Precisa de internet?</summary><p>Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho.</p></details>
+        <details><summary>Quanto custa o Labirinto?</summary><p>R$ 4,90 para baixar, quando chegar às lojas. É o jogo completo: sem anúncios, sem assinatura e sem compras dentro do app.</p></details>
+        <details><summary>Precisa de internet?</summary><p>Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho. Até o labirinto do dia já vem no jogo.</p></details>
         <details><summary>Tem anúncios ou compras dentro do app?</summary><p>Não. Os heróis extras são liberados com as moedas que você acha jogando, nunca com dinheiro.</p></details>
-        <details><summary>Como desafio um amigo?</summary><p>Desenhe um labirinto, vença o seu próprio desafio e mande o código pela mensagem que você preferir. O amigo cola o código no jogo dele e tenta bater o seu tempo.</p></details>
+        <details><summary>Como desafio um amigo?</summary><p>Desenhe um labirinto, vença o seu próprio desafio e mande o link pela mensagem que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo.</p></details>
         <details><summary>Para quem é o jogo?</summary><p>Para o público em geral. Os perigos são de desenho, sem sangue. A classificação indicativa aparece na página de cada loja, no lançamento.</p></details>
       </div>
     </div>

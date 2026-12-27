@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Labirinto: entra en el dibujo y encuentra la salida · Arial Gamer</title>
-<meta name="description" content="Labirinto: el laberinto del cuaderno ahora es una mazmorra. 60 niveles en 5 mundos, con dragones, pasadizos secretos y una bola gigante detrás de ti. Dibuja el tuyo y reta a un amigo. Sin anuncios y sin internet. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.">
+<meta name="description" content="Labirinto: el laberinto del cuaderno ahora es una mazmorra. 72 niveles en 6 mundos, con dragones, pasadizos secretos y una bola gigante detrás de ti. Dibuja el tuyo y reta a un amigo. Sin anuncios y sin internet. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://arialgamer.com.br/es/labirinto/">
 <link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/labirinto/">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://arialgamer.com.br/es/labirinto/">
 <meta property="og:title" content="Labirinto: entra en el dibujo y encuentra la salida · Arial Gamer">
-<meta property="og:description" content="60 laberintos en 5 mundos, con dragones y pasadizos secretos. Después, dibuja el tuyo y reta a un amigo. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.">
+<meta property="og:description" content="72 laberintos en 6 mundos, con dragones y pasadizos secretos. Después, dibuja el tuyo y reta a un amigo. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.">
 <meta property="og:image" content="https://arialgamer.com.br/media/labirinto-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -57,7 +57,7 @@
    "@id": "https://arialgamer.com.br/es/labirinto/#app",
    "name": "Labirinto",
    "alternateName": "Labirinto: Entra en el Dibujo",
-   "description": "Labirinto: el laberinto del cuaderno ahora es una mazmorra. 60 niveles en 5 mundos, con dragones, pasadizos secretos y una bola gigante detrás de ti. Dibuja el tuyo y reta a un amigo. Sin anuncios y sin internet. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.",
+   "description": "Labirinto: el laberinto del cuaderno ahora es una mazmorra. 72 niveles en 6 mundos, con dragones, pasadizos secretos y una bola gigante detrás de ti. Dibuja el tuyo y reta a un amigo. Sin anuncios y sin internet. Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android.",
    "url": "https://arialgamer.com.br/es/labirinto/",
    "image": "https://arialgamer.com.br/labirinto.png",
    "screenshot": "https://arialgamer.com.br/media/labirinto-foto-dragao.jpg",
@@ -105,7 +105,7 @@
      "name": "¿Necesita internet?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo."
+      "text": "No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo. Hasta el laberinto del día ya viene en el juego."
      }
     },
     {
@@ -113,7 +113,7 @@
      "name": "¿Tiene anuncios o compras dentro de la app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero."
+      "text": "No. Es un juego de pago, con un solo pago, y viene completo. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero."
      }
     },
     {
@@ -121,7 +121,7 @@
      "name": "¿Cómo reto a un amigo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Dibuja un laberinto, supéralo tú primero y envía el código por la app de mensajes que prefieras. Tu amigo pega el código en su juego e intenta superar tu tiempo."
+      "text": "Dibuja un laberinto, supéralo tú primero y envía el enlace por la app de mensajes que prefieras. Quien lo recibe toca el enlace, abre el laberinto en el juego e intenta superar tu tiempo. Si el enlace no se abre, copia el mensaje y pégalo en “Recibí un desafío”, en el juego."
      }
     },
     {
@@ -141,7 +141,7 @@
    "thumbnailUrl": "https://arialgamer.com.br/media/labirinto-video-entre-en.jpg",
    "contentUrl": "https://arialgamer.com.br/media/labirinto-video-entre-en.mp4",
    "uploadDate": "2026-12-27T12:00:00-03:00",
-   "duration": "PT0M6S",
+   "duration": "PT0M5S",
    "inLanguage": "es",
    "about": {
     "@id": "https://arialgamer.com.br/es/labirinto/#app"
@@ -333,6 +333,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
 .info .head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px }
@@ -644,13 +645,14 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <div><p class="eyebrow">Aventura en el cuaderno</p><h1>Labirinto</h1></div>
         </div>
         <p class="tag">El laberinto del cuaderno ahora es una mazmorra&nbsp;✏️&#8288;🐉</p>
-        <span class="price">🐉 Muy pronto</span><span class="price free">🚫 Sin anuncios</span>
+        <span class="price free">🚫 Sin anuncios</span>
         <ul class="feats">
-          <li><i>🏰</i><span><b>60 laberintos en 5 mundos</b>: Castillo, Embrujado, Pirámide, Hielo y Volcán</span></li>
+          <li><i>🏰</i><span><b>72 laberintos en 6 mundos</b>: Castillo, Embrujado, Pirámide, Hielo, Volcán y Bosque</span></li>
           <li><i>🛡️</i><span><b>Cada peligro pide un objeto</b>: cuerda para el foso, escudo para el fuego del dragón, arco para el guardián y antorcha para la oscuridad</span></li>
-          <li><i>🏅</i><span><b>El camino perfecto</b>: cada uno de los 60 niveles esconde una ruta secreta que no se enfrenta a nadie</span></li>
-          <li><i>✏️</i><span><b>Dibuja el tuyo</b>: traza con el dedo, pon trampas y envíaselo a un amigo por mensaje</span></li>
-          <li><i>📴</i><span><b>Sin internet y sin registro</b>: en vertical u horizontal, en 8 idiomas</span></li>
+          <li><i>🏅</i><span><b>El camino perfecto</b>: cada uno de los 72 niveles esconde una ruta secreta que no se enfrenta a nadie</span></li>
+          <li><i>📅</i><span><b>Laberinto del día</b>: el mismo para todos, fácil el lunes y extremo el domingo</span></li>
+          <li><i>✏️</i><span><b>Dibuja el tuyo</b>: traza con el dedo, pon trampas y reta a un amigo con un enlace</span></li>
+          <li><i>📴</i><span><b>Sin internet y sin registro</b>: sigue donde lo dejaste, en vertical u horizontal, en 8 idiomas</span></li>
         </ul>
         <div class="soon">
           <p><b>Muy pronto en la App Store y en Google Play</b>, para iPhone, iPad y Android: sin anuncios, sin registro y sin compras dentro de la app.</p>
@@ -677,9 +679,13 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       </div>
     </div>
     <div class="wrap shots">
-      <figure><img src="/media/labirinto-foto-dragao.jpg" alt="El héroe frente al dragón rojo en el castillo" loading="lazy"><figcaption>Enfréntate al dragón</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-mundos-es.jpg" alt="Lista de laberintos con las estrellas y los mejores tiempos de cada mundo" loading="lazy"><figcaption>60 laberintos en 5 mundos</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo-es.jpg" alt="El héroe en un laberinto con paredes de hielo, cofres, una bruja y la llave en la bolsa" loading="lazy"><figcaption>Explora el hielo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-escudo-es.jpg" alt="El héroe frente al dragón rojo en el castillo" loading="lazy"><figcaption>Enfréntate al dragón</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mapa-es.jpg" alt="Laberinto dibujado en la hoja del cuaderno, con la salida y el héroe al principio" loading="lazy"><figcaption>Entra en el dibujo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mundos-es.jpg" alt="Lista de laberintos con las estrellas y los mejores tiempos de cada mundo" loading="lazy"><figcaption>72 laberintos en 6 mundos</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-floresta.jpg" alt="El héroe de noche en un laberinto de setos, con puertas de madera, una bruja y un cofre" loading="lazy"><figcaption>Piérdete en el bosque</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="El héroe en un laberinto con paredes de hielo, cofres, una bruja y la llave en la bolsa" loading="lazy"><figcaption>Explora el hielo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="El héroe en un laberinto de roca ardiente, con un cartel, un cofre y antorchas" loading="lazy"><figcaption>Escapa del volcán</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola-es.jpg" alt="Una bola de piedra gigante rueda detrás del héroe en el castillo" loading="lazy"><figcaption>Huye de la bola gigante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-es.jpg" alt="Pantalla de creación: un laberinto dibujado a mano, con cofres, llaves, puertas y trampas" loading="lazy"><figcaption>Dibuja y reta a tus amigos</figcaption></figure>
     </div>
   </section>
@@ -689,12 +695,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <h2>Cómo es Labirinto</h2>
       <p class="sub">¿Recuerdas los laberintos que dibujabas en el cuaderno para retar a tus amigos? Aquí entras en el dibujo.</p>
       <div class="cards">
-        <article class="reveal"><div class="em">📝</div><h3>Entra en el dibujo</h3><p>Primero ves el laberinto en el papel. Después caminas por dentro, guiando al héroe con el dedo, y el móvil vibra cuando hay una pared delante.</p></article>
-        <article class="reveal"><div class="em">🏰</div><h3>Cinco mundos</h3><p>Castillo, Embrujado, Pirámide, Hielo y Volcán, con 12 niveles cada uno. Empieza con una sola hoja y llega a los gigantes de cuatro hojas unidas, con pisos, puentes y pasadizos secretos.</p></article>
+        <article class="reveal"><div class="em">📝</div><h3>Entra en el dibujo</h3><p>Primero ves el laberinto en el papel. Después caminas por dentro, guiando al héroe con el dedo, y el móvil vibra cuando hay una pared delante. La primera vez, una mano en la pantalla te muestra por dónde ir.</p></article>
+        <article class="reveal"><div class="em">🏰</div><h3>Seis mundos</h3><p>Castillo, Embrujado, Pirámide, Hielo, Volcán y Bosque, con 12 niveles cada uno. Empieza con una sola hoja y llega a los gigantes de cuatro hojas unidas, con pisos, puentes y pasadizos secretos.</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>Cada peligro pide un objeto</h3><p>Cuerda para el foso, escudo para el fuego del dragón, arco para el guardián, antorcha para la oscuridad. ¿No lo tienes? Vuelve y búscalo. Y corre cuando la bola gigante empiece a rodar.</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>Tres estrellas y una medalla</h3><p>Encuentra la salida, llega sin perder ni un intento y supera el tiempo. Y en cada uno de los 60 niveles hay un camino perfecto, que no se enfrenta a nadie: ese da la medalla.</p></article>
-        <article class="reveal"><div class="em">✏️</div><h3>Dibuja y reta</h3><p>Traza con el dedo y añade trampas, cofres y carteles que mienten. Primero tienes que superarlo tú: tu tiempo será la meta de quien reciba el laberinto por mensaje.</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>Tres estrellas y una medalla</h3><p>Encuentra la salida, llega sin perder ni un intento y supera el tiempo. Y en cada uno de los 72 niveles hay un camino perfecto, que no se enfrenta a nadie: ese da la medalla.</p></article>
+        <article class="reveal"><div class="em">✏️</div><h3>Dibuja el tuyo</h3><p>Traza con el dedo y añade trampas, cofres y carteles que mienten. Primero tienes que superarlo tú: tu tiempo será la meta de quien reciba el desafío.</p></article>
+        <article class="reveal"><div class="em">🔗</div><h3>Reta con un enlace</h3><p>Envía un enlace con tu laberinto o con el tiempo que hiciste. Quien lo recibe lo toca, abre el mismo laberinto en el juego e intenta ganarte.</p></article>
         <article class="reveal"><div class="em">🎲</div><h3>Laberinto sorpresa</h3><p>Un laberinto distinto cada vez, en cuatro dificultades. Con las monedas que encuentras jugando consigues dos héroes más.</p></article>
+        <article class="reveal"><div class="em">📅</div><h3>Laberinto del día</h3><p>Un laberinto al día, igual para todos: fácil el lunes, extremo el domingo. ¿Cuántos días seguidos aguantas?</p></article>
+        <article class="reveal"><div class="em">🔖</div><h3>Sigue donde lo dejaste</h3><p>¿Tuviste que parar a medias? El juego guarda la partida con los objetos, las puertas abiertas, el mapa y el tiempo. Al volver, toca “Continuar”.</p></article>
       </div>
     </div>
   </section>
@@ -705,9 +714,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <p class="sub">Lo que más preguntan sobre Labirinto.</p>
       <div class="faq">
         <details><summary>¿Cuándo sale Labirinto?</summary><p>Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android. Sigue a @arial.gamer en Instagram o TikTok para enterarte de las novedades.</p></details>
-        <details><summary>¿Necesita internet?</summary><p>No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo.</p></details>
-        <details><summary>¿Tiene anuncios o compras dentro de la app?</summary><p>No. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.</p></details>
-        <details><summary>¿Cómo reto a un amigo?</summary><p>Dibuja un laberinto, supéralo tú primero y envía el código por la app de mensajes que prefieras. Tu amigo pega el código en su juego e intenta superar tu tiempo.</p></details>
+        <details><summary>¿Necesita internet?</summary><p>No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo. Hasta el laberinto del día ya viene en el juego.</p></details>
+        <details><summary>¿Tiene anuncios o compras dentro de la app?</summary><p>No. Es un juego de pago, con un solo pago, y viene completo. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.</p></details>
+        <details><summary>¿Cómo reto a un amigo?</summary><p>Dibuja un laberinto, supéralo tú primero y envía el enlace por la app de mensajes que prefieras. Quien lo recibe toca el enlace, abre el laberinto en el juego e intenta superar tu tiempo. Si el enlace no se abre, copia el mensaje y pégalo en “Recibí un desafío”, en el juego.</p></details>
         <details><summary>¿Para quién es el juego?</summary><p>Para el público en general. Los peligros son de dibujos animados, sin sangre. La clasificación por edad aparecerá en la página de cada tienda, en el lanzamiento.</p></details>
       </div>
     </div>

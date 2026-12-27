@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Labirinto : entre dans le dessin et trouve la sortie · Arial Gamer</title>
-<meta name="description" content="Labirinto : le labyrinthe du cahier devient un donjon. 60 niveaux dans 5 mondes, avec des dragons, des passages secrets et une boule géante à tes trousses. Dessine le tien et défie un ami. Sans pub et sans internet. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.">
+<meta name="description" content="Labirinto : le labyrinthe du cahier devient un donjon. 72 niveaux dans 6 mondes, avec des dragons, des passages secrets et une boule géante à tes trousses. Dessine le tien et défie un ami. Sans pub et sans internet. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://arialgamer.com.br/fr/labirinto/">
 <link rel="alternate" hreflang="pt-BR" href="https://arialgamer.com.br/labirinto/">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://arialgamer.com.br/fr/labirinto/">
 <meta property="og:title" content="Labirinto : entre dans le dessin et trouve la sortie · Arial Gamer">
-<meta property="og:description" content="60 labyrinthes dans 5 mondes, avec des dragons et des passages secrets. Ensuite, dessine le tien et défie un ami. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.">
+<meta property="og:description" content="72 labyrinthes dans 6 mondes, avec des dragons et des passages secrets. Ensuite, dessine le tien et défie un ami. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.">
 <meta property="og:image" content="https://arialgamer.com.br/media/labirinto-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -57,7 +57,7 @@
    "@id": "https://arialgamer.com.br/fr/labirinto/#app",
    "name": "Labirinto",
    "alternateName": "Labirinto: Dans le dessin",
-   "description": "Labirinto : le labyrinthe du cahier devient un donjon. 60 niveaux dans 5 mondes, avec des dragons, des passages secrets et une boule géante à tes trousses. Dessine le tien et défie un ami. Sans pub et sans internet. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.",
+   "description": "Labirinto : le labyrinthe du cahier devient un donjon. 72 niveaux dans 6 mondes, avec des dragons, des passages secrets et une boule géante à tes trousses. Dessine le tien et défie un ami. Sans pub et sans internet. Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android.",
    "url": "https://arialgamer.com.br/fr/labirinto/",
    "image": "https://arialgamer.com.br/labirinto.png",
    "screenshot": "https://arialgamer.com.br/media/labirinto-foto-dragao.jpg",
@@ -105,7 +105,7 @@
      "name": "Faut-il internet ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil."
+      "text": "Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil. Même le labyrinthe du jour est déjà dans le jeu."
      }
     },
     {
@@ -113,7 +113,7 @@
      "name": "Y a-t-il des pubs ou des achats intégrés ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
+      "text": "Non. C’est un jeu payant, en achat unique, et il est complet. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
      }
     },
     {
@@ -121,7 +121,7 @@
      "name": "Comment défier un ami ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Dessine un labyrinthe, réussis-le d’abord et envoie le code avec l’app de messages de ton choix. Ton ami colle le code dans son jeu et essaie de battre ton temps."
+      "text": "Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu."
      }
     },
     {
@@ -141,7 +141,7 @@
    "thumbnailUrl": "https://arialgamer.com.br/media/labirinto-video-entre-en.jpg",
    "contentUrl": "https://arialgamer.com.br/media/labirinto-video-entre-en.mp4",
    "uploadDate": "2026-12-27T12:00:00-03:00",
-   "duration": "PT0M6S",
+   "duration": "PT0M5S",
    "inLanguage": "fr",
    "about": {
     "@id": "https://arialgamer.com.br/fr/labirinto/#app"
@@ -333,6 +333,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
 .info .head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px }
@@ -644,13 +645,14 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <div><p class="eyebrow">Aventure dans le cahier</p><h1>Labirinto</h1></div>
         </div>
         <p class="tag">Le labyrinthe du cahier devient un donjon&nbsp;✏️&#8288;🐉</p>
-        <span class="price">🐉 Bientôt</span><span class="price free">🚫 Sans publicité</span>
+        <span class="price free">🚫 Sans publicité</span>
         <ul class="feats">
-          <li><i>🏰</i><span><b>60 labyrinthes dans 5 mondes</b> : Château, Hanté, Pyramide, Glace et Volcan</span></li>
+          <li><i>🏰</i><span><b>72 labyrinthes dans 6 mondes</b> : Château, Hanté, Pyramide, Glace, Volcan et Forêt</span></li>
           <li><i>🛡️</i><span><b>À chaque danger son objet</b> : une corde pour le trou, un bouclier contre le feu du dragon, un arc pour le gardien et une torche pour le noir</span></li>
-          <li><i>🏅</i><span><b>Le chemin parfait</b> : chacun des 60 niveaux cache une route secrète qui n’affronte personne</span></li>
-          <li><i>✏️</i><span><b>Dessine le tien</b> : trace avec le doigt, ajoute des pièges et envoie-le à un ami par message</span></li>
-          <li><i>📴</i><span><b>Sans internet et sans inscription</b> : en mode portrait ou paysage, en 8 langues</span></li>
+          <li><i>🏅</i><span><b>Le chemin parfait</b> : chacun des 72 niveaux cache une route secrète qui n’affronte personne</span></li>
+          <li><i>📅</i><span><b>Labyrinthe du jour</b> : le même pour tous, facile le lundi et extrême le dimanche</span></li>
+          <li><i>✏️</i><span><b>Dessine le tien</b> : trace avec le doigt, ajoute des pièges et défie un ami avec un lien</span></li>
+          <li><i>📴</i><span><b>Sans internet et sans inscription</b> : reprends là où tu t’es arrêté, en mode portrait ou paysage, en 8 langues</span></li>
         </ul>
         <div class="soon">
           <p><b>Bientôt sur l’App Store et Google Play</b>, pour iPhone, iPad et Android : sans pub, sans inscription et sans achats intégrés.</p>
@@ -677,9 +679,13 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       </div>
     </div>
     <div class="wrap shots">
-      <figure><img src="/media/labirinto-foto-dragao.jpg" alt="Le héros face au dragon rouge dans le château" loading="lazy"><figcaption>Affronte le dragon</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-mundos-fr.jpg" alt="Liste des labyrinthes avec les étoiles et les meilleurs temps de chaque monde" loading="lazy"><figcaption>60 labyrinthes, 5 mondes</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo-fr.jpg" alt="Le héros dans un labyrinthe aux murs de glace, avec des coffres, une sorcière et la clé dans le sac" loading="lazy"><figcaption>Explore la glace</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-escudo-fr.jpg" alt="Le héros face au dragon rouge dans le château" loading="lazy"><figcaption>Affronte le dragon</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mapa-fr.jpg" alt="Labyrinthe dessiné sur une feuille de cahier, avec la sortie et le héros au départ" loading="lazy"><figcaption>Entre dans le dessin</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-mundos-fr.jpg" alt="Liste des labyrinthes avec les étoiles et les meilleurs temps de chaque monde" loading="lazy"><figcaption>72 labyrinthes, 6 mondes</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-floresta.jpg" alt="Le héros la nuit dans un labyrinthe de haies, avec des portes en bois, une sorcière et un coffre" loading="lazy"><figcaption>Perds-toi dans la forêt</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="Le héros dans un labyrinthe aux murs de glace, avec des coffres, une sorcière et la clé dans le sac" loading="lazy"><figcaption>Explore la glace</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="Le héros dans un labyrinthe de roche ardente, avec un panneau, un coffre et des torches" loading="lazy"><figcaption>Échappe au volcan</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola-fr.jpg" alt="Une boule de pierre géante roule derrière le héros dans le château" loading="lazy"><figcaption>Fuis la boule géante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-fr.jpg" alt="Écran de création : un labyrinthe dessiné à la main, avec coffres, clés, portes et pièges" loading="lazy"><figcaption>Dessine et défie tes amis</figcaption></figure>
     </div>
   </section>
@@ -689,12 +695,15 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <h2>À quoi ressemble Labirinto</h2>
       <p class="sub">Tu te souviens des labyrinthes dessinés dans ton cahier pour défier tes amis ? Ici, tu entres dans le dessin.</p>
       <div class="cards">
-        <article class="reveal"><div class="em">📝</div><h3>Entre dans le dessin</h3><p>D’abord, tu vois le labyrinthe sur le papier. Ensuite, tu marches à l’intérieur en guidant le héros avec le doigt, et le téléphone vibre quand un mur te barre la route.</p></article>
-        <article class="reveal"><div class="em">🏰</div><h3>Cinq mondes</h3><p>Château, Hanté, Pyramide, Glace et Volcan, avec 12 niveaux chacun. Tout commence sur une seule feuille et mène aux géants de quatre feuilles collées, avec étages, ponts et passages secrets.</p></article>
+        <article class="reveal"><div class="em">📝</div><h3>Entre dans le dessin</h3><p>D’abord, tu vois le labyrinthe sur le papier. Ensuite, tu marches à l’intérieur en guidant le héros avec le doigt, et le téléphone vibre quand un mur te barre la route. La première fois, une main à l’écran te montre où aller.</p></article>
+        <article class="reveal"><div class="em">🏰</div><h3>Six mondes</h3><p>Château, Hanté, Pyramide, Glace, Volcan et Forêt, avec 12 niveaux chacun. Tout commence sur une seule feuille et mène aux géants de quatre feuilles collées, avec étages, ponts et passages secrets.</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>À chaque danger son objet</h3><p>Une corde pour le trou, un bouclier contre le feu du dragon, un arc pour le gardien, une torche pour le noir. Il te manque ? Reviens sur tes pas et cherche. Et cours quand la boule géante se met à rouler.</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>Trois étoiles et une médaille</h3><p>Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chacun des 60 niveaux, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.</p></article>
-        <article class="reveal"><div class="em">✏️</div><h3>Dessine et défie</h3><p>Trace avec le doigt, ajoute des pièges, des coffres et des panneaux menteurs. Tu dois d’abord le réussir : ton temps devient l’objectif de celui qui reçoit le labyrinthe par message.</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>Trois étoiles et une médaille</h3><p>Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chacun des 72 niveaux, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.</p></article>
+        <article class="reveal"><div class="em">✏️</div><h3>Dessine le tien</h3><p>Trace avec le doigt, ajoute des pièges, des coffres et des panneaux menteurs. Tu dois d’abord le réussir : ton temps devient l’objectif de celui qui reçoit le défi.</p></article>
+        <article class="reveal"><div class="em">🔗</div><h3>Défie avec un lien</h3><p>Envoie un lien avec ton labyrinthe ou ton temps. La personne qui le reçoit le touche, ouvre le même labyrinthe dans le jeu et essaie de te battre.</p></article>
         <article class="reveal"><div class="em">🎲</div><h3>Labyrinthe surprise</h3><p>Un labyrinthe différent à chaque fois, en quatre difficultés. Les pièces trouvées en jouant débloquent deux autres héros.</p></article>
+        <article class="reveal"><div class="em">📅</div><h3>Labyrinthe du jour</h3><p>Un labyrinthe par jour, le même pour tous : facile le lundi, extrême le dimanche. Combien de jours d’affilée tiendras-tu ?</p></article>
+        <article class="reveal"><div class="em">🔖</div><h3>Reprends où tu en étais</h3><p>Tu as dû t’arrêter en chemin ? Le jeu garde ta partie avec les objets, les portes ouvertes, la carte et le temps. Au retour, touche « Continuer ».</p></article>
       </div>
     </div>
   </section>
@@ -705,9 +714,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <p class="sub">Ce qu’on demande le plus sur Labirinto.</p>
       <div class="faq">
         <details><summary>Quand sort Labirinto ?</summary><p>Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android. Suis @arial.gamer sur Instagram ou TikTok pour les nouvelles.</p></details>
-        <details><summary>Faut-il internet ?</summary><p>Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil.</p></details>
-        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
-        <details><summary>Comment défier un ami ?</summary><p>Dessine un labyrinthe, réussis-le d’abord et envoie le code avec l’app de messages de ton choix. Ton ami colle le code dans son jeu et essaie de battre ton temps.</p></details>
+        <details><summary>Faut-il internet ?</summary><p>Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil. Même le labyrinthe du jour est déjà dans le jeu.</p></details>
+        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. C’est un jeu payant, en achat unique, et il est complet. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
+        <details><summary>Comment défier un ami ?</summary><p>Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu.</p></details>
         <details><summary>À qui s’adresse le jeu ?</summary><p>À tout public. Les dangers sont ceux d’un dessin animé, sans sang. La classification par âge sera indiquée sur la page de chaque boutique, au lancement.</p></details>
       </div>
     </div>
