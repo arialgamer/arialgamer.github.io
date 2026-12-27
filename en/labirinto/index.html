@@ -113,7 +113,7 @@
      "name": "Are there ads or in-app purchases?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It is a paid download, bought once, and you get the full game. The extra heroes are unlocked with the coins you find while playing, never with money."
+      "text": "No. It is a paid download, bought once, and you get the full game. The extra outfits are unlocked with the coins you find while playing, never with money."
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-fechar="Close menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,7 +683,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-en.jpg" alt="Maze drawn on a notebook sheet, with the exit and the hero at the start" loading="lazy"><figcaption>Step into the drawing</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-en.jpg" alt="List of mazes with the stars and best times of each world" loading="lazy"><figcaption>72 mazes in 6 worlds</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="The hero in a hedge maze at night, with wooden doors, a witch and a chest" loading="lazy"><figcaption>Get lost in the forest</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="The hero in a maze with ice walls, chests, a witch and a key in the bag" loading="lazy"><figcaption>Explore the ice</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-en.jpg" alt="My character screen: body, skin tone and hair, with a heroine in braids" loading="lazy"><figcaption>Create your character</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="The hero in a maze of glowing rock, with a sign, a chest and torches" loading="lazy"><figcaption>Escape the volcano</figcaption></figure>
       <figure><img src="/media/labirinto-foto-bola-en.jpg" alt="A giant stone ball rolling after the hero in the castle" loading="lazy"><figcaption>Outrun the giant ball</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-en.jpg" alt="Creation screen: a hand-drawn maze with chests, keys, doors and traps" loading="lazy"><figcaption>Draw and challenge friends</figcaption></figure>
@@ -701,8 +701,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Three stars and a medal</h3><p>Find the exit, make it without losing a single try and beat the time. And each of the 72 levels has a perfect path that faces no enemy: that one earns the medal.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Draw your own</h3><p>Sketch with your finger and add traps, chests and signs that lie. You must beat it first: your time becomes the target for whoever gets the challenge.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Challenge with a link</h3><p>Send a link with your maze or with the time you made. Whoever gets it taps the link, opens the same maze in the game and tries to beat you.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Surprise maze</h3><p>A different maze every time, in four difficulty levels. The coins you find while playing unlock two more heroes.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Daily maze</h3><p>One maze a day, the same for everyone: easy on Monday, extreme on Sunday. How many days in a row can you keep going?</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>Play as you</h3><p>Man or woman, eight skin tones and eight hairstyles, from afro to braids: build your character, all unlocked from the start. The coins you find while playing unlock two more outfits.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Surprise maze and daily maze</h3><p>A new maze whenever you want, in four difficulty levels. And one a day, the same for everyone: easy on Monday, extreme on Sunday. How many days in a row can you keep going?</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>Pick up where you left off</h3><p>Had to stop halfway? The game keeps your run, with the items, the open doors, the map and the time. When you come back, tap “Continue”.</p></article>
       </div>
     </div>
@@ -715,7 +715,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>When is Labirinto coming out?</summary><p>Coming soon to the App Store and Google Play, for iPhone, iPad and Android. Follow @arial.gamer on Instagram or TikTok for news.</p></details>
         <details><summary>Do I need the internet?</summary><p>No. The game works offline, needs no sign-up and collects no data. Your progress and your drawings stay only on your device. Even the daily maze is already inside the game.</p></details>
-        <details><summary>Are there ads or in-app purchases?</summary><p>No. It is a paid download, bought once, and you get the full game. The extra heroes are unlocked with the coins you find while playing, never with money.</p></details>
+        <details><summary>Are there ads or in-app purchases?</summary><p>No. It is a paid download, bought once, and you get the full game. The extra outfits are unlocked with the coins you find while playing, never with money.</p></details>
         <details><summary>How do I challenge a friend?</summary><p>Draw a maze, beat it yourself and send the link in any messaging app you like. Whoever gets it taps the link, opens the maze in the game and tries to beat your time. If the link does not open, copy the message and paste it under “I got a challenge” in the game.</p></details>
         <details><summary>Who is the game for?</summary><p>A general audience. The dangers are cartoon ones, with no blood. The age rating will be shown on each store page at launch.</p></details>
       </div>

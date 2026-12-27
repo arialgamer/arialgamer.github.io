@@ -113,7 +113,7 @@
      "name": "Ci sono pubblicità o acquisti in-app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. È un gioco a pagamento, una tantum, ed è completo. Gli eroi extra si sbloccano con le monete trovate giocando, mai con i soldi."
+      "text": "No. È un gioco a pagamento, una tantum, ed è completo. I costumi extra si sbloccano con le monete trovate giocando, mai con i soldi."
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Apri il menu" data-fechar="Chiudi il menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,7 +683,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-it.jpg" alt="Labirinto disegnato su un foglio di quaderno, con l’uscita e l’eroe alla partenza" loading="lazy"><figcaption>Entra nel disegno</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-it.jpg" alt="Elenco dei labirinti con le stelle e i tempi migliori di ogni mondo" loading="lazy"><figcaption>72 labirinti in 6 mondi</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="L’eroe di notte in un labirinto di siepi, con porte di legno, una strega e un forziere" loading="lazy"><figcaption>Perditi nella foresta</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="L’eroe in un labirinto con pareti di ghiaccio, forzieri, una strega e la chiave nella borsa" loading="lazy"><figcaption>Esplora il ghiaccio</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-it.jpg" alt="Schermata Il mio personaggio: corpo, tono della pelle e capelli, con un’eroina con le trecce" loading="lazy"><figcaption>Crea il tuo personaggio</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="L’eroe in un labirinto di roccia ardente, con un cartello, un forziere e torce" loading="lazy"><figcaption>Fuggi dal vulcano</figcaption></figure>
       <figure><img src="/media/labirinto-foto-bola-it.jpg" alt="Una palla di pietra gigante rotola dietro l’eroe nel castello" loading="lazy"><figcaption>Scappa dalla palla gigante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-it.jpg" alt="Schermata di creazione: un labirinto disegnato a mano, con forzieri, chiavi, porte e trappole" loading="lazy"><figcaption>Disegna e sfida gli amici</figcaption></figure>
@@ -701,8 +701,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Tre stelle e una medaglia</h3><p>Trova l’uscita, arriva senza perdere nemmeno un tentativo e batti il tempo. E in ognuno dei 72 livelli c’è un percorso perfetto che non affronta nessuno: è quello che vale la medaglia.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Disegna il tuo</h3><p>Traccia con il dito e aggiungi trappole, forzieri e cartelli bugiardi. Prima devi superarlo tu: il tuo tempo diventa l’obiettivo di chi riceve la sfida.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Sfida con un link</h3><p>Manda un link con il tuo labirinto o con il tuo tempo. Chi lo riceve lo tocca, apre lo stesso labirinto nel gioco e prova a batterti.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Labirinto a sorpresa</h3><p>Un labirinto diverso ogni volta, in quattro difficoltà. Con le monete trovate giocando sblocchi altri due eroi.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Labirinto del giorno</h3><p>Un labirinto al giorno, uguale per tutti: facile il lunedì, estremo la domenica. Quanti giorni di fila resisti?</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>A modo tuo</h3><p>Uomo o donna, otto tonalità di pelle e otto acconciature, dall’afro alle trecce: crea il tuo personaggio, tutto disponibile da subito. Le monete trovate giocando sbloccano altri due costumi.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Labirinto a sorpresa e del giorno</h3><p>Un labirinto nuovo quando vuoi, in quattro difficoltà. E uno al giorno, uguale per tutti: facile il lunedì, estremo la domenica. Quanti giorni di fila resisti?</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>Riprendi da dove eri</h3><p>Hai dovuto smettere a metà? Il gioco conserva la partita con gli oggetti, le porte aperte, la mappa e il tempo. Quando torni, tocca “Continua”.</p></article>
       </div>
     </div>
@@ -715,7 +715,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Quando esce Labirinto?</summary><p>Presto sull’App Store e su Google Play, per iPhone, iPad e Android. Segui @arial.gamer su Instagram o TikTok per le novità.</p></details>
         <details><summary>Serve internet?</summary><p>No. Il gioco funziona senza internet, non chiede registrazione e non raccoglie dati. I tuoi progressi e i tuoi disegni restano solo sul dispositivo. Anche il labirinto del giorno è già nel gioco.</p></details>
-        <details><summary>Ci sono pubblicità o acquisti in-app?</summary><p>No. È un gioco a pagamento, una tantum, ed è completo. Gli eroi extra si sbloccano con le monete trovate giocando, mai con i soldi.</p></details>
+        <details><summary>Ci sono pubblicità o acquisti in-app?</summary><p>No. È un gioco a pagamento, una tantum, ed è completo. I costumi extra si sbloccano con le monete trovate giocando, mai con i soldi.</p></details>
         <details><summary>Come sfido un amico?</summary><p>Disegna un labirinto, superalo prima tu e manda il link con l’app di messaggi che preferisci. Chi lo riceve tocca il link, apre il labirinto nel gioco e prova a battere il tuo tempo. Se il link non si apre, copia il messaggio e incollalo in “Ho ricevuto una sfida”, nel gioco.</p></details>
         <details><summary>A chi è adatto il gioco?</summary><p>Al pubblico generale. I pericoli sono da cartone animato, senza sangue. La classificazione per età comparirà sulla pagina di ogni store, al lancio.</p></details>
       </div>

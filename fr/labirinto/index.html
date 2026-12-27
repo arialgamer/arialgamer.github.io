@@ -113,7 +113,7 @@
      "name": "Y a-t-il des pubs ou des achats intégrés ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non. C’est un jeu payant, en achat unique, et il est complet. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
+      "text": "Non. C’est un jeu payant, en achat unique, et il est complet. Les tenues supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
      }
     },
     {
@@ -121,7 +121,7 @@
      "name": "Comment défier un ami ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu."
+      "text": "Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu."
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu" data-fechar="Fermer le menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,9 +683,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-fr.jpg" alt="Labyrinthe dessiné sur une feuille de cahier, avec la sortie et le héros au départ" loading="lazy"><figcaption>Entre dans le dessin</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-fr.jpg" alt="Liste des labyrinthes avec les étoiles et les meilleurs temps de chaque monde" loading="lazy"><figcaption>72 labyrinthes, 6 mondes</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="Le héros la nuit dans un labyrinthe de haies, avec des portes en bois, une sorcière et un coffre" loading="lazy"><figcaption>Perds-toi dans la forêt</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="Le héros dans un labyrinthe aux murs de glace, avec des coffres, une sorcière et la clé dans le sac" loading="lazy"><figcaption>Explore la glace</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-fr.jpg" alt="Écran Mon personnage : corps, couleur de peau et cheveux, avec une héroïne à tresses" loading="lazy"><figcaption>Crée ton personnage</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="Le héros dans un labyrinthe de roche ardente, avec un panneau, un coffre et des torches" loading="lazy"><figcaption>Échappe au volcan</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-bola-fr.jpg" alt="Une boule de pierre géante roule derrière le héros dans le château" loading="lazy"><figcaption>Fuis la boule géante</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola-it.jpg" alt="Une boule de pierre géante roule derrière le héros dans le château" loading="lazy"><figcaption>Fuis la boule géante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-fr.jpg" alt="Écran de création : un labyrinthe dessiné à la main, avec coffres, clés, portes et pièges" loading="lazy"><figcaption>Dessine et défie tes amis</figcaption></figure>
     </div>
   </section>
@@ -701,9 +701,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Trois étoiles et une médaille</h3><p>Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chacun des 72 niveaux, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Dessine le tien</h3><p>Trace avec le doigt, ajoute des pièges, des coffres et des panneaux menteurs. Tu dois d’abord le réussir : ton temps devient l’objectif de celui qui reçoit le défi.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Défie avec un lien</h3><p>Envoie un lien avec ton labyrinthe ou ton temps. La personne qui le reçoit le touche, ouvre le même labyrinthe dans le jeu et essaie de te battre.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Labyrinthe surprise</h3><p>Un labyrinthe différent à chaque fois, en quatre difficultés. Les pièces trouvées en jouant débloquent deux autres héros.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Labyrinthe du jour</h3><p>Un labyrinthe par jour, le même pour tous : facile le lundi, extrême le dimanche. Combien de jours d’affilée tiendras-tu ?</p></article>
-        <article class="reveal"><div class="em">🔖</div><h3>Reprends où tu en étais</h3><p>Tu as dû t’arrêter en chemin ? Le jeu garde ta partie avec les objets, les portes ouvertes, la carte et le temps. Au retour, touche « Continuer ».</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>À ton image</h3><p>Homme ou femme, huit couleurs de peau et huit coiffures, de l’afro aux tresses : crée ton personnage, tout est disponible dès le début. Les pièces trouvées en jouant débloquent deux autres tenues.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Labyrinthe surprise et du jour</h3><p>Un nouveau labyrinthe quand tu veux, en quatre difficultés. Et un par jour, le même pour tous : facile le lundi, extrême le dimanche. Combien de jours d’affilée tiendras-tu ?</p></article>
+        <article class="reveal"><div class="em">🔖</div><h3>Reprends où tu en étais</h3><p>Tu as dû t’arrêter en chemin ? Le jeu garde ta partie avec les objets, les portes ouvertes, la carte et le temps. Au retour, touche « Continuer ».</p></article>
       </div>
     </div>
   </section>
@@ -715,8 +715,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Quand sort Labirinto ?</summary><p>Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android. Suis @arial.gamer sur Instagram ou TikTok pour les nouvelles.</p></details>
         <details><summary>Faut-il internet ?</summary><p>Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil. Même le labyrinthe du jour est déjà dans le jeu.</p></details>
-        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. C’est un jeu payant, en achat unique, et il est complet. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
-        <details><summary>Comment défier un ami ?</summary><p>Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu.</p></details>
+        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. C’est un jeu payant, en achat unique, et il est complet. Les tenues supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
+        <details><summary>Comment défier un ami ?</summary><p>Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu.</p></details>
         <details><summary>À qui s’adresse le jeu ?</summary><p>À tout public. Les dangers sont ceux d’un dessin animé, sans sang. La classification par âge sera indiquée sur la page de chaque boutique, au lancement.</p></details>
       </div>
     </div>

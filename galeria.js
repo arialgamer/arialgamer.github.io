@@ -16,7 +16,7 @@
     'xodo-retro': 'xodo-jogo-retro-2', 'xodo-minijogos': 'xodo-jogo-minijogo-2', 'xodo-album': 'fotos/xodo-album', 'xodo-inicio': 'xodo-jogo-moderno-2',
     'acervo-shot-detalhe': 'fotos/acervo-detalhe', 'acervo-shot-identificar': 'fotos/acervo-identificar', 'acervo-shot-relatorio': 'fotos/acervo-relatorio', 'acervo-shot-colecao': 'fotos/acervo-colecao',
     'financas-shot-assistente': 'fotos/financas-assistente', 'financas-shot-lancamentos': 'fotos/financas-lancamento',
-    'labirinto-foto-escudo': 'labirinto-video-dragao', 'labirinto-foto-mapa': 'labirinto-video-entre', 'labirinto-foto-gelo': 'labirinto-video-gelo', 'labirinto-foto-vulcao': 'labirinto-video-vulcao', 'labirinto-foto-bola': 'labirinto-video-bola', 'labirinto-foto-criar': 'labirinto-video-criar',
+    'labirinto-foto-escudo': 'labirinto-video-dragao', 'labirinto-foto-mapa': 'labirinto-video-entre', 'labirinto-foto-vulcao': 'labirinto-video-vulcao', 'labirinto-foto-bola': 'labirinto-video-bola', 'labirinto-foto-criar': 'labirinto-video-criar',
   };
   // o Finanças e o Acervo têm os vídeos gravados em cada idioma do site (fotos/financas-assistente-de.mp4, fotos/acervo-colecao-de.mp4): fora do português, abre o do idioma da página
   const POR_IDIOMA = /^fotos\/(financas|acervo)-/;

@@ -113,7 +113,7 @@
      "name": "Gibt es Werbung oder In-App-Käufe?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Helden schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld."
+      "text": "Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Outfits schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld."
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen" data-fechar="Menü schließen"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,9 +683,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-de.jpg" alt="Auf ein Heftblatt gezeichnetes Labyrinth mit dem Ausgang und dem Helden am Start" loading="lazy"><figcaption>Tritt in die Zeichnung ein</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-de.jpg" alt="Liste der Labyrinthe mit Sternen und Bestzeiten jeder Welt" loading="lazy"><figcaption>72 Labyrinthe in 6 Welten</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="Der Held nachts in einem Heckenlabyrinth mit Holztüren, einer Hexe und einer Truhe" loading="lazy"><figcaption>Verlauf dich im Wald</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="Der Held in einem Labyrinth mit Eiswänden, Truhen, einer Hexe und dem Schlüssel im Beutel" loading="lazy"><figcaption>Erkunde das Eis</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-de.jpg" alt="Bildschirm „Meine Figur“: Körper, Hautton und Haare, mit einer Heldin mit Zöpfen" loading="lazy"><figcaption>Gestalte deine Figur</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="Der Held in einem Labyrinth aus glühendem Gestein, mit Wegweiser, Truhe und Fackeln" loading="lazy"><figcaption>Entkomme dem Vulkan</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-bola-de.jpg" alt="Eine riesige Steinkugel rollt im Schloss hinter dem Helden her" loading="lazy"><figcaption>Flieh vor der Riesenkugel</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola-it.jpg" alt="Eine riesige Steinkugel rollt im Schloss hinter dem Helden her" loading="lazy"><figcaption>Flieh vor der Riesenkugel</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-de.jpg" alt="Zeichenbildschirm: ein von Hand gezeichnetes Labyrinth mit Truhen, Schlüsseln, Türen und Fallen" loading="lazy"><figcaption>Zeichne deine eigenen</figcaption></figure>
     </div>
   </section>
@@ -701,8 +701,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Drei Sterne und eine Medaille</h3><p>Finde den Ausgang, verliere keinen einzigen Versuch und unterbiete die Zeit. Und in jedem der 72 Level gibt es einen perfekten Weg ganz ohne Kampf: Er bringt die Medaille.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Zeichne dein eigenes</h3><p>Zeichne mit dem Finger und verteile Fallen, Truhen und lügende Schilder. Du musst es zuerst selbst schaffen: Deine Zeit wird zum Ziel für alle, die deine Herausforderung bekommen.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Herausfordern per Link</h3><p>Schick einen Link mit deinem Labyrinth oder deiner Zeit. Wer ihn bekommt, tippt darauf, öffnet dasselbe Labyrinth im Spiel und versucht, dich zu schlagen.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Überraschungslabyrinth</h3><p>Jedes Mal ein anderes Labyrinth, in vier Schwierigkeitsgraden. Mit den Münzen, die du beim Spielen findest, schaltest du zwei weitere Helden frei.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Tageslabyrinth</h3><p>Jeden Tag ein Labyrinth, für alle dasselbe: montags leicht, sonntags extrem. Wie viele Tage in Folge schaffst du?</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>Ganz du</h3><p>Mann oder Frau, acht Hauttöne und acht Frisuren, vom Afro bis zu Zöpfen: Gestalte deine Figur, alles von Anfang an verfügbar. Mit den Münzen, die du beim Spielen findest, schaltest du zwei weitere Outfits frei.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Überraschung und Tageslabyrinth</h3><p>Ein neues Labyrinth, wann immer du willst, in vier Schwierigkeitsgraden. Und eins pro Tag, für alle gleich: montags leicht, sonntags extrem. Wie viele Tage in Folge schaffst du?</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>Weiter, wo du warst</h3><p>Musstest du mittendrin aufhören? Das Spiel merkt sich deine Partie mit Gegenständen, offenen Türen, Karte und Zeit. Tippe beim nächsten Mal auf „Weiter“.</p></article>
       </div>
     </div>
@@ -715,7 +715,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Wann erscheint Labirinto?</summary><p>Bald im App Store und bei Google Play, für iPhone, iPad und Android. Folge @arial.gamer auf Instagram oder TikTok, um nichts zu verpassen.</p></details>
         <details><summary>Brauche ich Internet?</summary><p>Nein. Das Spiel läuft offline, braucht keine Anmeldung und sammelt keine Daten. Dein Fortschritt und deine Zeichnungen bleiben nur auf deinem Gerät. Sogar das Tageslabyrinth steckt schon im Spiel.</p></details>
-        <details><summary>Gibt es Werbung oder In-App-Käufe?</summary><p>Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Helden schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld.</p></details>
+        <details><summary>Gibt es Werbung oder In-App-Käufe?</summary><p>Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Outfits schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld.</p></details>
         <details><summary>Wie fordere ich einen Freund heraus?</summary><p>Zeichne ein Labyrinth, schaffe es zuerst selbst und schick den Link mit der Nachrichten-App deiner Wahl. Wer ihn bekommt, tippt darauf, öffnet das Labyrinth im Spiel und versucht, deine Zeit zu unterbieten. Öffnet sich der Link nicht, kopiere die Nachricht und füge sie im Spiel unter „Herausforderung“ ein.</p></details>
         <details><summary>Für wen ist das Spiel?</summary><p>Für alle Spieler. Die Gefahren sind wie im Zeichentrick, ohne Blut. Die Altersfreigabe steht zum Start auf der Seite des jeweiligen Stores.</p></details>
       </div>

@@ -121,7 +121,7 @@
      "name": "Tem anúncios ou compras dentro do app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Não. Os heróis extras são liberados com as moedas que você acha jogando, nunca com dinheiro."
+      "text": "Não. As roupas extras são liberadas com as moedas que você acha jogando, nunca com dinheiro."
      }
     },
     {
@@ -129,7 +129,7 @@
      "name": "Como desafio um amigo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Desenhe um labirinto, vença o seu próprio desafio e mande o link pela mensagem que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo."
+      "text": "Desenhe um labirinto, vença o seu próprio desafio e mande o link pelo aplicativo de mensagens que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo."
      }
     },
     {
@@ -340,7 +340,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -638,7 +639,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir o menu" data-fechar="Fechar o menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -691,7 +691,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa.jpg" alt="Labirinto desenhado na folha do caderno, com a saída e o herói no começo" loading="lazy"><figcaption>Entre no desenho</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos.jpg" alt="Lista de labirintos com as estrelas e os melhores tempos de cada mundo" loading="lazy"><figcaption>72 labirintos em 6 mundos</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="Herói num labirinto de cercas vivas à noite, com portas de madeira, uma bruxa e um baú" loading="lazy"><figcaption>Perca-se na floresta</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="Herói num labirinto de paredes de gelo, com baús, uma bruxa e a chave na bolsa" loading="lazy"><figcaption>Explore o gelo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem.jpg" alt="Tela Meu personagem: corpo, tom de pele e cabelo, com uma heroína de tranças" loading="lazy"><figcaption>Crie o seu personagem</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="Herói num labirinto de pedras em brasa, com uma placa, um baú e tochas" loading="lazy"><figcaption>Escape do vulcão</figcaption></figure>
       <figure><img src="/media/labirinto-foto-bola.jpg" alt="Bola de pedra gigante rolando atrás do herói no castelo" loading="lazy"><figcaption>Fuja da bola gigante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar.jpg" alt="Tela de criar: labirinto desenhado à mão, com baús, chaves, portas e armadilhas" loading="lazy"><figcaption>Desenhe e desafie amigos</figcaption></figure>
@@ -709,8 +709,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Três estrelas e uma medalha</h3><p>Ache a saída, não perca nenhuma tentativa e bata o tempo. E, em cada uma das 72 fases, existe um caminho perfeito, que não enfrenta ninguém: ele vale a medalha.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Desenhe o seu</h3><p>Risque com o dedo e espalhe armadilhas, baús e placas que mentem. Você precisa vencer primeiro: o seu tempo vira a meta de quem recebe o desafio.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Desafie com um link</h3><p>Mande um link com o seu labirinto ou com o tempo que você fez. Quem recebe toca nele, abre o mesmo labirinto no jogo e tenta bater você.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Labirinto surpresa</h3><p>Um labirinto diferente a cada vez, em quatro dificuldades. As moedas que você acha jogando liberam mais dois heróis.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Labirinto do dia</h3><p>Um labirinto por dia, igual para todo mundo: fácil na segunda, extremo no domingo. Quantos dias seguidos você aguenta?</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>Do seu jeito</h3><p>Homem ou mulher, oito tons de pele e oito cabelos, do black power às tranças: monte o seu personagem, com tudo liberado desde o começo. As moedas que você acha jogando liberam mais duas roupas.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Labirinto surpresa e do dia</h3><p>Um labirinto novo quando você quiser, em quatro dificuldades. E um por dia, igual para todo mundo: fácil na segunda, extremo no domingo. Quantos dias seguidos você aguenta?</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>Continue de onde parou</h3><p>Precisou sair no meio? O jogo guarda a partida com os itens, as portas abertas, o mapa e o tempo. Na volta, toque em “Continuar”.</p></article>
       </div>
     </div>
@@ -724,8 +724,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <details><summary>Quando o Labirinto vai sair?</summary><p>Em breve na App Store e no Google Play, para iPhone, iPad e Android. Siga @arial.gamer no Instagram ou no TikTok para saber as novidades.</p></details>
         <details><summary>Quanto custa o Labirinto?</summary><p>R$ 4,90 para baixar, quando chegar às lojas. É o jogo completo: sem anúncios, sem assinatura e sem compras dentro do app.</p></details>
         <details><summary>Precisa de internet?</summary><p>Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho. Até o labirinto do dia já vem no jogo.</p></details>
-        <details><summary>Tem anúncios ou compras dentro do app?</summary><p>Não. Os heróis extras são liberados com as moedas que você acha jogando, nunca com dinheiro.</p></details>
-        <details><summary>Como desafio um amigo?</summary><p>Desenhe um labirinto, vença o seu próprio desafio e mande o link pela mensagem que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo.</p></details>
+        <details><summary>Tem anúncios ou compras dentro do app?</summary><p>Não. As roupas extras são liberadas com as moedas que você acha jogando, nunca com dinheiro.</p></details>
+        <details><summary>Como desafio um amigo?</summary><p>Desenhe um labirinto, vença o seu próprio desafio e mande o link pelo aplicativo de mensagens que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo.</p></details>
         <details><summary>Para quem é o jogo?</summary><p>Para o público em geral. Os perigos são de desenho, sem sangue. A classificação indicativa aparece na página de cada loja, no lançamento.</p></details>
       </div>
     </div>

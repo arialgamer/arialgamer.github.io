@@ -113,7 +113,7 @@
      "name": "¿Tiene anuncios o compras dentro de la app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Es un juego de pago, con un solo pago, y viene completo. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero."
+      "text": "No. Es un juego de pago, con un solo pago, y viene completo. Los trajes extra se consiguen con las monedas que encuentras jugando, nunca con dinero."
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir el menú" data-fechar="Cerrar el menú"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,7 +683,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-es.jpg" alt="Laberinto dibujado en la hoja del cuaderno, con la salida y el héroe al principio" loading="lazy"><figcaption>Entra en el dibujo</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-es.jpg" alt="Lista de laberintos con las estrellas y los mejores tiempos de cada mundo" loading="lazy"><figcaption>72 laberintos en 6 mundos</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="El héroe de noche en un laberinto de setos, con puertas de madera, una bruja y un cofre" loading="lazy"><figcaption>Piérdete en el bosque</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="El héroe en un laberinto con paredes de hielo, cofres, una bruja y la llave en la bolsa" loading="lazy"><figcaption>Explora el hielo</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-es.jpg" alt="Pantalla Mi personaje: cuerpo, tono de piel y pelo, con una heroína con trenzas" loading="lazy"><figcaption>Crea tu personaje</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="El héroe en un laberinto de roca ardiente, con un cartel, un cofre y antorchas" loading="lazy"><figcaption>Escapa del volcán</figcaption></figure>
       <figure><img src="/media/labirinto-foto-bola-es.jpg" alt="Una bola de piedra gigante rueda detrás del héroe en el castillo" loading="lazy"><figcaption>Huye de la bola gigante</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-es.jpg" alt="Pantalla de creación: un laberinto dibujado a mano, con cofres, llaves, puertas y trampas" loading="lazy"><figcaption>Dibuja y reta a tus amigos</figcaption></figure>
@@ -701,8 +701,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>Tres estrellas y una medalla</h3><p>Encuentra la salida, llega sin perder ni un intento y supera el tiempo. Y en cada uno de los 72 niveles hay un camino perfecto, que no se enfrenta a nadie: ese da la medalla.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Dibuja el tuyo</h3><p>Traza con el dedo y añade trampas, cofres y carteles que mienten. Primero tienes que superarlo tú: tu tiempo será la meta de quien reciba el desafío.</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>Reta con un enlace</h3><p>Envía un enlace con tu laberinto o con el tiempo que hiciste. Quien lo recibe lo toca, abre el mismo laberinto en el juego e intenta ganarte.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Laberinto sorpresa</h3><p>Un laberinto distinto cada vez, en cuatro dificultades. Con las monedas que encuentras jugando consigues dos héroes más.</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>Laberinto del día</h3><p>Un laberinto al día, igual para todos: fácil el lunes, extremo el domingo. ¿Cuántos días seguidos aguantas?</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>A tu manera</h3><p>Hombre o mujer, ocho tonos de piel y ocho peinados, del afro a las trenzas: crea tu personaje, todo disponible desde el principio. Con las monedas que encuentras jugando consigues dos trajes más.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Laberinto sorpresa y del día</h3><p>Un laberinto nuevo cuando quieras, en cuatro dificultades. Y uno al día, igual para todos: fácil el lunes, extremo el domingo. ¿Cuántos días seguidos aguantas?</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>Sigue donde lo dejaste</h3><p>¿Tuviste que parar a medias? El juego guarda la partida con los objetos, las puertas abiertas, el mapa y el tiempo. Al volver, toca “Continuar”.</p></article>
       </div>
     </div>
@@ -715,7 +715,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>¿Cuándo sale Labirinto?</summary><p>Muy pronto en la App Store y en Google Play, para iPhone, iPad y Android. Sigue a @arial.gamer en Instagram o TikTok para enterarte de las novedades.</p></details>
         <details><summary>¿Necesita internet?</summary><p>No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo. Hasta el laberinto del día ya viene en el juego.</p></details>
-        <details><summary>¿Tiene anuncios o compras dentro de la app?</summary><p>No. Es un juego de pago, con un solo pago, y viene completo. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.</p></details>
+        <details><summary>¿Tiene anuncios o compras dentro de la app?</summary><p>No. Es un juego de pago, con un solo pago, y viene completo. Los trajes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.</p></details>
         <details><summary>¿Cómo reto a un amigo?</summary><p>Dibuja un laberinto, supéralo tú primero y envía el enlace por la app de mensajes que prefieras. Quien lo recibe toca el enlace, abre el laberinto en el juego e intenta superar tu tiempo. Si el enlace no se abre, copia el mensaje y pégalo en “Recibí un desafío”, en el juego.</p></details>
         <details><summary>¿Para quién es el juego?</summary><p>Para el público en general. Los peligros son de dibujos animados, sin sangre. La clasificación por edad aparecerá en la página de cada tienda, en el lanzamiento.</p></details>
       </div>

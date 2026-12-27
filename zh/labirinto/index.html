@@ -113,7 +113,7 @@
      "name": "有广告或应用内购买吗？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "没有。一次买断，就是完整游戏。额外的英雄用游戏中找到的金币解锁，从不需要花钱。"
+      "text": "没有。一次买断，就是完整游戏。额外的服装用游戏中找到的金币解锁，从不需要花钱。"
      }
     },
     {
@@ -332,7 +332,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
 .labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
-.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
+.labirinto .sound { right: 4px; bottom: 4px }
+.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }
 .labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -630,7 +631,6 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单" data-fechar="关闭菜单"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
-  <script src="/promo.js" defer></script>
 <script>(() => { const nav = document.getElementById('nav'), b = nav && nav.querySelector('.menu-btn'); if (!b) return; const abrir = b.getAttribute('aria-label'), fechar = b.dataset.fechar; const poe = (a) => { nav.classList.toggle('aberto', a); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? fechar : abrir); }; b.addEventListener('click', (e) => { e.stopPropagation(); poe(!nav.classList.contains('aberto')); }); nav.querySelectorAll('ul a').forEach((a) => a.addEventListener('click', () => poe(false))); document.addEventListener('click', (e) => { if (!nav.contains(e.target)) poe(false); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { poe(false); b.focus(); } }); })();</script>
 </header>
 
@@ -683,9 +683,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <figure><img src="/media/labirinto-foto-mapa-zh.jpg" alt="画在本子上的迷宫，标有出口和站在起点的英雄" loading="lazy"><figcaption>走进图画</figcaption></figure>
       <figure><img src="/media/labirinto-foto-mundos-zh.jpg" alt="迷宫列表，显示每个世界的星星和最佳用时" loading="lazy"><figcaption>6 个世界，72 座迷宫</figcaption></figure>
       <figure><img src="/media/labirinto-foto-floresta.jpg" alt="英雄身处夜晚的树篱迷宫，有木门、女巫和宝箱" loading="lazy"><figcaption>深入神秘森林</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-gelo.jpg" alt="英雄在冰墙迷宫中，有宝箱、女巫和已拿到的钥匙" loading="lazy"><figcaption>探索冰雪迷宫</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-personagem-zh.jpg" alt="“我的角色”界面：体型、肤色和发型，画面中是一位扎辫子的女英雄" loading="lazy"><figcaption>打造你的角色</figcaption></figure>
       <figure><img src="/media/labirinto-foto-vulcao.jpg" alt="英雄身处炽热岩石的迷宫，有路牌、宝箱和火把" loading="lazy"><figcaption>逃离火山</figcaption></figure>
-      <figure><img src="/media/labirinto-foto-bola-zh.jpg" alt="巨石在城堡里追着英雄滚来" loading="lazy"><figcaption>躲开巨石</figcaption></figure>
+      <figure><img src="/media/labirinto-foto-bola-it.jpg" alt="巨石在城堡里追着英雄滚来" loading="lazy"><figcaption>躲开巨石</figcaption></figure>
       <figure><img src="/media/labirinto-foto-criar-zh.jpg" alt="创作界面：手绘迷宫，放有宝箱、钥匙、门和陷阱" loading="lazy"><figcaption>画迷宫，挑战朋友</figcaption></figure>
     </div>
   </section>
@@ -701,8 +701,8 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">⭐</div><h3>三颗星和一枚奖牌</h3><p>找到出口，一次都不失误，并打破时间目标。72 关中的每一关还有一条不用战斗的完美路线，走通就能赢得奖牌。</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>画出自己的迷宫</h3><p>用手指画路，放上陷阱、宝箱和会说谎的路牌。你得先通关：你的用时，就是收到挑战的人的目标。</p></article>
         <article class="reveal"><div class="em">🔗</div><h3>用链接发起挑战</h3><p>把你的迷宫或通关用时做成链接发出去。收到的人点开链接，在游戏中打开同一座迷宫，挑战你的成绩。</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>随机迷宫</h3><p>每次都不一样，共四种难度。用游戏中找到的金币，还能再解锁两位英雄。</p></article>
-        <article class="reveal"><div class="em">📅</div><h3>每日迷宫</h3><p>每天一座，人人相同：周一简单，周日极难。你能连续坚持多少天？</p></article>
+        <article class="reveal"><div class="em">🧑🏾</div><h3>做你自己</h3><p>男性或女性，八种肤色，八种发型，从爆炸头到辫子：打造你的角色，开局全部可用。用游戏中找到的金币，还能解锁两套服装。</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>随机迷宫和每日迷宫</h3><p>随时都有新迷宫，共四种难度。每天还有一座人人相同的迷宫：周一简单，周日极难。你能连续坚持多少天？</p></article>
         <article class="reveal"><div class="em">🔖</div><h3>接着上次继续玩</h3><p>玩到一半要离开？游戏会保存这一局的道具、打开的门、地图和用时。回来后点“继续”即可。</p></article>
       </div>
     </div>
@@ -715,7 +715,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Labirinto 什么时候推出？</summary><p>即将登陆 App Store 和 Google Play，支持 iPhone、iPad 和 Android。在 Instagram 或 TikTok 关注 @arial.gamer，了解最新消息。</p></details>
         <details><summary>需要联网吗？</summary><p>不需要。游戏可以离线玩，无需注册，也不收集任何数据。你的进度和画出的迷宫只保存在设备上。连每日迷宫也早已装在游戏里。</p></details>
-        <details><summary>有广告或应用内购买吗？</summary><p>没有。一次买断，就是完整游戏。额外的英雄用游戏中找到的金币解锁，从不需要花钱。</p></details>
+        <details><summary>有广告或应用内购买吗？</summary><p>没有。一次买断，就是完整游戏。额外的服装用游戏中找到的金币解锁，从不需要花钱。</p></details>
         <details><summary>怎么挑战朋友？</summary><p>画一座迷宫，自己先通关，再用你喜欢的聊天应用把链接发出去。收到的人点开链接，在游戏中打开迷宫，挑战你的用时。如果链接打不开，把消息复制下来，粘贴到游戏里的“收到挑战”即可。</p></details>
         <details><summary>适合哪些人玩？</summary><p>面向大众玩家。危险场面是卡通风格，没有血腥。年龄分级会在上线时显示在各商店页面。</p></details>
       </div>

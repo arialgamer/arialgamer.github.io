@@ -10,7 +10,8 @@
 #
 # Fora daqui, de propósito: página do Mascote, promo.js (só jogos com desconto) e a Turma Arial (os espaços dela são outros).
 # As imagens e os vídeos (media/labirinto-*, media/topo/labirinto*, media/voo, press/img/labirinto-*) já estão no site. As fotos são
-# das capturas das 72 fases (labirinto/store/capturas do jogo); os vídeos são da rodada 2026-12-27-1.0.0-nuvem, de antes da Floresta,
+# das capturas das 72 fases (labirinto/store/capturas do jogo) e, a do personagem, de labirinto/divulgacao/site/personagem (605c27b8);
+# os vídeos são da rodada 2026-12-27-1.0.0-nuvem, de antes da Floresta e do personagem,
 # só com trechos que não mudaram: ficaram de fora a capa antiga e a lista que dizia "60 labirintos em 5 mundos".
 # A política (labirinto-privacidade) e a página do desafio (labirinto-desafio, igual byte a byte à do jogo) não passam por este script.
 import html, json, os, re, sys, zipfile
@@ -80,6 +81,26 @@ BREVE = {
     'zh': ('即将推出', '即将登陆', '即将登陆', '即将登陆 App Store', '即将登陆 Google Play'),
 }
 
+# duas perguntas da página que mudam quando sai a primeira loja: (antes, depois) da primeira pergunta e da frase da classificação indicativa
+PERG = {
+    'pt': (('Quando o Labirinto vai sair?', 'Onde baixo o Labirinto?'),
+           ('A classificação indicativa aparece na página de cada loja, no lançamento.', 'A classificação indicativa aparece na página de cada loja.')),
+    'en': (('When is Labirinto coming out?', 'Where can I get Labirinto?'),
+           ('The age rating will be shown on each store page at launch.', 'The age rating is shown on each store page.')),
+    'es': (('¿Cuándo sale Labirinto?', '¿Dónde descargo Labirinto?'),
+           ('La clasificación por edad aparecerá en la página de cada tienda, en el lanzamiento.', 'La clasificación por edad aparece en la página de cada tienda.')),
+    'de': (('Wann erscheint Labirinto?', 'Wo kann ich Labirinto herunterladen?'),
+           ('Die Altersfreigabe steht zum Start auf der Seite des jeweiligen Stores.', 'Die Altersfreigabe steht auf der Seite des jeweiligen Stores.')),
+    'fr': (('Quand sort Labirinto ?', 'Où télécharger Labirinto ?'),
+           ('La classification par âge sera indiquée sur la page de chaque boutique, au lancement.', 'La classification par âge est indiquée sur la page de chaque boutique.')),
+    'it': (('Quando esce Labirinto?', 'Dove scarico Labirinto?'),
+           ('La classificazione per età comparirà sulla pagina di ogni store, al lancio.', 'La classificazione per età è indicata sulla pagina di ogni store.')),
+    'ja': (('Labirinto はいつ出ますか？', 'Labirinto はどこでダウンロードできますか？'),
+           ('対象年齢は、配信開始時に各ストアのページに表示されます。', '対象年齢は、各ストアのページに表示されています。')),
+    'zh': (('Labirinto 什么时候推出？', '在哪里下载 Labirinto？'),
+           ('年龄分级会在上线时显示在各商店页面。', '年龄分级显示在各商店页面。')),
+}
+
 # ---------------------------------------------------------------- textos (só o que o jogo tem de verdade)
 T = {
  'pt': {
@@ -102,7 +123,7 @@ T = {
             ('Entre no desenho', 'Labirinto desenhado na folha do caderno, com a saída e o herói no começo'),
             ('72 labirintos em 6 mundos', 'Lista de labirintos com as estrelas e os melhores tempos de cada mundo'),
             ('Perca-se na floresta', 'Herói num labirinto de cercas vivas à noite, com portas de madeira, uma bruxa e um baú'),
-            ('Explore o gelo', 'Herói num labirinto de paredes de gelo, com baús, uma bruxa e a chave na bolsa'),
+            ('Crie o seu personagem', 'Tela Meu personagem: corpo, tom de pele e cabelo, com uma heroína de tranças'),
             ('Escape do vulcão', 'Herói num labirinto de pedras em brasa, com uma placa, um baú e tochas'),
             ('Fuja da bola gigante', 'Bola de pedra gigante rolando atrás do herói no castelo'),
             ('Desenhe e desafie amigos', 'Tela de criar: labirinto desenhado à mão, com baús, chaves, portas e armadilhas')],
@@ -113,16 +134,16 @@ T = {
             ('⭐', 'Três estrelas e uma medalha', 'Ache a saída, não perca nenhuma tentativa e bata o tempo. E, em cada uma das 72 fases, existe um caminho perfeito, que não enfrenta ninguém: ele vale a medalha.'),
             ('✏️', 'Desenhe o seu', 'Risque com o dedo e espalhe armadilhas, baús e placas que mentem. Você precisa vencer primeiro: o seu tempo vira a meta de quem recebe o desafio.'),
             ('🔗', 'Desafie com um link', 'Mande um link com o seu labirinto ou com o tempo que você fez. Quem recebe toca nele, abre o mesmo labirinto no jogo e tenta bater você.'),
-            ('🎲', 'Labirinto surpresa', 'Um labirinto diferente a cada vez, em quatro dificuldades. As moedas que você acha jogando liberam mais dois heróis.'),
-            ('📅', 'Labirinto do dia', 'Um labirinto por dia, igual para todo mundo: fácil na segunda, extremo no domingo. Quantos dias seguidos você aguenta?'),
+            ('🧑🏾', 'Do seu jeito', 'Homem ou mulher, oito tons de pele e oito cabelos, do black power às tranças: monte o seu personagem, com tudo liberado desde o começo. As moedas que você acha jogando liberam mais duas roupas.'),
+            ('🎲', 'Labirinto surpresa e do dia', 'Um labirinto novo quando você quiser, em quatro dificuldades. E um por dia, igual para todo mundo: fácil na segunda, extremo no domingo. Quantos dias seguidos você aguenta?'),
             ('🔖', 'Continue de onde parou', 'Precisou sair no meio? O jogo guarda a partida com os itens, as portas abertas, o mapa e o tempo. Na volta, toque em “Continuar”.')],
   'faq_h': 'Perguntas frequentes', 'faq_sub': 'O que mais perguntam sobre o Labirinto.',
-  'faq': [('Quando o Labirinto vai sair?', '{frase} Siga @arial.gamer no Instagram ou no TikTok para saber as novidades.'),
+  'faq': [('{quando}', '{frase} Siga @arial.gamer no Instagram ou no TikTok para saber as novidades.'),
           ('Quanto custa o Labirinto?', '{preco}'),
           ('Precisa de internet?', 'Não. O jogo funciona sem internet, não pede cadastro e não coleta nenhum dado. O seu progresso e os seus desenhos ficam só no aparelho. Até o labirinto do dia já vem no jogo.'),
-          ('Tem anúncios ou compras dentro do app?', 'Não. Os heróis extras são liberados com as moedas que você acha jogando, nunca com dinheiro.'),
-          ('Como desafio um amigo?', 'Desenhe um labirinto, vença o seu próprio desafio e mande o link pela mensagem que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo.'),
-          ('Para quem é o jogo?', 'Para o público em geral. Os perigos são de desenho, sem sangue. A classificação indicativa aparece na página de cada loja, no lançamento.')],
+          ('Tem anúncios ou compras dentro do app?', 'Não. As roupas extras são liberadas com as moedas que você acha jogando, nunca com dinheiro.'),
+          ('Como desafio um amigo?', 'Desenhe um labirinto, vença o seu próprio desafio e mande o link pelo aplicativo de mensagens que você preferir. Quem recebe toca no link, abre o labirinto no jogo e tenta bater o seu tempo. Se o link não abrir, é só copiar a mensagem e colar em “Recebi um desafio”, no jogo.'),
+          ('Para quem é o jogo?', 'Para o público em geral. Os perigos são de desenho, sem sangue. {idade}')],
   'lead': ' Vista o modelo e desfile para os jurados. Entre no desenho de um labirinto e ache a saída.', 'lead_ap': 'Cuide de um bichinho com bichos do Brasil.',
   'oito': ('Oito jogos para', 'Dez jogos para', 'Dez jogos (o Labirinto chega em breve) para'), 'fan': 'Vídeos de dez jogos',
   'meta': ('Vôlei Total (vôlei de arcade) e Xodó (bichinho virtual com bichos do Brasil).', 'Vôlei Total (vôlei de arcade), Xodó (bichinho virtual com bichos do Brasil), Estilo e Moda Arial (moda e desfile para crianças) e{b} Labirinto (72 labirintos em 6 mundos).', ', em breve,'),
@@ -150,7 +171,7 @@ T = {
             ('Step into the drawing', 'Maze drawn on a notebook sheet, with the exit and the hero at the start'),
             ('72 mazes in 6 worlds', 'List of mazes with the stars and best times of each world'),
             ('Get lost in the forest', 'The hero in a hedge maze at night, with wooden doors, a witch and a chest'),
-            ('Explore the ice', 'The hero in a maze with ice walls, chests, a witch and a key in the bag'),
+            ('Create your character', 'My character screen: body, skin tone and hair, with a heroine in braids'),
             ('Escape the volcano', 'The hero in a maze of glowing rock, with a sign, a chest and torches'),
             ('Outrun the giant ball', 'A giant stone ball rolling after the hero in the castle'),
             ('Draw and challenge friends', 'Creation screen: a hand-drawn maze with chests, keys, doors and traps')],
@@ -161,15 +182,15 @@ T = {
             ('⭐', 'Three stars and a medal', 'Find the exit, make it without losing a single try and beat the time. And each of the 72 levels has a perfect path that faces no enemy: that one earns the medal.'),
             ('✏️', 'Draw your own', 'Sketch with your finger and add traps, chests and signs that lie. You must beat it first: your time becomes the target for whoever gets the challenge.'),
             ('🔗', 'Challenge with a link', 'Send a link with your maze or with the time you made. Whoever gets it taps the link, opens the same maze in the game and tries to beat you.'),
-            ('🎲', 'Surprise maze', 'A different maze every time, in four difficulty levels. The coins you find while playing unlock two more heroes.'),
-            ('📅', 'Daily maze', 'One maze a day, the same for everyone: easy on Monday, extreme on Sunday. How many days in a row can you keep going?'),
+            ('🧑🏾', 'Play as you', 'Man or woman, eight skin tones and eight hairstyles, from afro to braids: build your character, all unlocked from the start. The coins you find while playing unlock two more outfits.'),
+            ('🎲', 'Surprise maze and daily maze', 'A new maze whenever you want, in four difficulty levels. And one a day, the same for everyone: easy on Monday, extreme on Sunday. How many days in a row can you keep going?'),
             ('🔖', 'Pick up where you left off', 'Had to stop halfway? The game keeps your run, with the items, the open doors, the map and the time. When you come back, tap “Continue”.')],
   'faq_h': 'Frequently asked questions', 'faq_sub': 'Everything people ask about Labirinto.',
-  'faq': [('When is Labirinto coming out?', '{frase} Follow @arial.gamer on Instagram or TikTok for news.'),
+  'faq': [('{quando}', '{frase} Follow @arial.gamer on Instagram or TikTok for news.'),
           ('Do I need the internet?', 'No. The game works offline, needs no sign-up and collects no data. Your progress and your drawings stay only on your device. Even the daily maze is already inside the game.'),
-          ('Are there ads or in-app purchases?', 'No. It is a paid download, bought once, and you get the full game. The extra heroes are unlocked with the coins you find while playing, never with money.'),
+          ('Are there ads or in-app purchases?', 'No. It is a paid download, bought once, and you get the full game. The extra outfits are unlocked with the coins you find while playing, never with money.'),
           ('How do I challenge a friend?', 'Draw a maze, beat it yourself and send the link in any messaging app you like. Whoever gets it taps the link, opens the maze in the game and tries to beat your time. If the link does not open, copy the message and paste it under “I got a challenge” in the game.'),
-          ('Who is the game for?', 'A general audience. The dangers are cartoon ones, with no blood. The age rating will be shown on each store page at launch.')],
+          ('Who is the game for?', 'A general audience. The dangers are cartoon ones, with no blood. {idade}')],
   'lead': ' Dress the model and walk the runway for the judges. Step into a maze drawing and find the way out.', 'lead_ap': 'Raise a pet with Brazilian animals.',
   'oito': ('Eight games to', 'Ten games to', 'Ten games (Labirinto is coming soon) to'), 'fan': 'Videos of ten games',
   'meta': ('Vôlei Total (arcade volleyball) and Xodó (a virtual pet with Brazilian animals).', 'Vôlei Total (arcade volleyball), Xodó (a virtual pet with Brazilian animals), Estilo e Moda Arial (fashion and runway for kids) and{b} Labirinto (72 mazes in 6 worlds).', ', coming soon,'),
@@ -197,7 +218,7 @@ T = {
             ('Entra en el dibujo', 'Laberinto dibujado en la hoja del cuaderno, con la salida y el héroe al principio'),
             ('72 laberintos en 6 mundos', 'Lista de laberintos con las estrellas y los mejores tiempos de cada mundo'),
             ('Piérdete en el bosque', 'El héroe de noche en un laberinto de setos, con puertas de madera, una bruja y un cofre'),
-            ('Explora el hielo', 'El héroe en un laberinto con paredes de hielo, cofres, una bruja y la llave en la bolsa'),
+            ('Crea tu personaje', 'Pantalla Mi personaje: cuerpo, tono de piel y pelo, con una heroína con trenzas'),
             ('Escapa del volcán', 'El héroe en un laberinto de roca ardiente, con un cartel, un cofre y antorchas'),
             ('Huye de la bola gigante', 'Una bola de piedra gigante rueda detrás del héroe en el castillo'),
             ('Dibuja y reta a tus amigos', 'Pantalla de creación: un laberinto dibujado a mano, con cofres, llaves, puertas y trampas')],
@@ -208,15 +229,15 @@ T = {
             ('⭐', 'Tres estrellas y una medalla', 'Encuentra la salida, llega sin perder ni un intento y supera el tiempo. Y en cada uno de los 72 niveles hay un camino perfecto, que no se enfrenta a nadie: ese da la medalla.'),
             ('✏️', 'Dibuja el tuyo', 'Traza con el dedo y añade trampas, cofres y carteles que mienten. Primero tienes que superarlo tú: tu tiempo será la meta de quien reciba el desafío.'),
             ('🔗', 'Reta con un enlace', 'Envía un enlace con tu laberinto o con el tiempo que hiciste. Quien lo recibe lo toca, abre el mismo laberinto en el juego e intenta ganarte.'),
-            ('🎲', 'Laberinto sorpresa', 'Un laberinto distinto cada vez, en cuatro dificultades. Con las monedas que encuentras jugando consigues dos héroes más.'),
-            ('📅', 'Laberinto del día', 'Un laberinto al día, igual para todos: fácil el lunes, extremo el domingo. ¿Cuántos días seguidos aguantas?'),
+            ('🧑🏾', 'A tu manera', 'Hombre o mujer, ocho tonos de piel y ocho peinados, del afro a las trenzas: crea tu personaje, todo disponible desde el principio. Con las monedas que encuentras jugando consigues dos trajes más.'),
+            ('🎲', 'Laberinto sorpresa y del día', 'Un laberinto nuevo cuando quieras, en cuatro dificultades. Y uno al día, igual para todos: fácil el lunes, extremo el domingo. ¿Cuántos días seguidos aguantas?'),
             ('🔖', 'Sigue donde lo dejaste', '¿Tuviste que parar a medias? El juego guarda la partida con los objetos, las puertas abiertas, el mapa y el tiempo. Al volver, toca “Continuar”.')],
   'faq_h': 'Preguntas frecuentes', 'faq_sub': 'Lo que más preguntan sobre Labirinto.',
-  'faq': [('¿Cuándo sale Labirinto?', '{frase} Sigue a @arial.gamer en Instagram o TikTok para enterarte de las novedades.'),
+  'faq': [('{quando}', '{frase} Sigue a @arial.gamer en Instagram o TikTok para enterarte de las novedades.'),
           ('¿Necesita internet?', 'No. El juego funciona sin internet, no pide registro y no recopila ningún dato. Tu progreso y tus dibujos se quedan solo en el dispositivo. Hasta el laberinto del día ya viene en el juego.'),
-          ('¿Tiene anuncios o compras dentro de la app?', 'No. Es un juego de pago, con un solo pago, y viene completo. Los héroes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.'),
+          ('¿Tiene anuncios o compras dentro de la app?', 'No. Es un juego de pago, con un solo pago, y viene completo. Los trajes extra se consiguen con las monedas que encuentras jugando, nunca con dinero.'),
           ('¿Cómo reto a un amigo?', 'Dibuja un laberinto, supéralo tú primero y envía el enlace por la app de mensajes que prefieras. Quien lo recibe toca el enlace, abre el laberinto en el juego e intenta superar tu tiempo. Si el enlace no se abre, copia el mensaje y pégalo en “Recibí un desafío”, en el juego.'),
-          ('¿Para quién es el juego?', 'Para el público en general. Los peligros son de dibujos animados, sin sangre. La clasificación por edad aparecerá en la página de cada tienda, en el lanzamiento.')],
+          ('¿Para quién es el juego?', 'Para el público en general. Los peligros son de dibujos animados, sin sangre. {idade}')],
   'lead': ' Viste a tu modelo y desfila ante el jurado. Entra en el dibujo de un laberinto y encuentra la salida.', 'lead_ap': 'Cuida de una mascota con animales de Brasil.',
   'oito': ('Ocho juegos para', 'Diez juegos para', 'Diez juegos (Labirinto llega muy pronto) para'), 'fan': 'Videos de diez juegos',
   'meta': ('Vôlei Total (vóley arcade) y Xodó (mascota virtual con animales de Brasil).', 'Vôlei Total (vóley arcade), Xodó (mascota virtual con animales de Brasil), Estilo e Moda Arial (moda y desfile para niños) y{b} Labirinto (72 laberintos en 6 mundos).', ', muy pronto,'),
@@ -244,7 +265,7 @@ T = {
             ('Tritt in die Zeichnung ein', 'Auf ein Heftblatt gezeichnetes Labyrinth mit dem Ausgang und dem Helden am Start'),
             ('72 Labyrinthe in 6 Welten', 'Liste der Labyrinthe mit Sternen und Bestzeiten jeder Welt'),
             ('Verlauf dich im Wald', 'Der Held nachts in einem Heckenlabyrinth mit Holztüren, einer Hexe und einer Truhe'),
-            ('Erkunde das Eis', 'Der Held in einem Labyrinth mit Eiswänden, Truhen, einer Hexe und dem Schlüssel im Beutel'),
+            ('Gestalte deine Figur', 'Bildschirm „Meine Figur“: Körper, Hautton und Haare, mit einer Heldin mit Zöpfen'),
             ('Entkomme dem Vulkan', 'Der Held in einem Labyrinth aus glühendem Gestein, mit Wegweiser, Truhe und Fackeln'),
             ('Flieh vor der Riesenkugel', 'Eine riesige Steinkugel rollt im Schloss hinter dem Helden her'),
             ('Zeichne deine eigenen', 'Zeichenbildschirm: ein von Hand gezeichnetes Labyrinth mit Truhen, Schlüsseln, Türen und Fallen')],
@@ -255,15 +276,15 @@ T = {
             ('⭐', 'Drei Sterne und eine Medaille', 'Finde den Ausgang, verliere keinen einzigen Versuch und unterbiete die Zeit. Und in jedem der 72 Level gibt es einen perfekten Weg ganz ohne Kampf: Er bringt die Medaille.'),
             ('✏️', 'Zeichne dein eigenes', 'Zeichne mit dem Finger und verteile Fallen, Truhen und lügende Schilder. Du musst es zuerst selbst schaffen: Deine Zeit wird zum Ziel für alle, die deine Herausforderung bekommen.'),
             ('🔗', 'Herausfordern per Link', 'Schick einen Link mit deinem Labyrinth oder deiner Zeit. Wer ihn bekommt, tippt darauf, öffnet dasselbe Labyrinth im Spiel und versucht, dich zu schlagen.'),
-            ('🎲', 'Überraschungslabyrinth', 'Jedes Mal ein anderes Labyrinth, in vier Schwierigkeitsgraden. Mit den Münzen, die du beim Spielen findest, schaltest du zwei weitere Helden frei.'),
-            ('📅', 'Tageslabyrinth', 'Jeden Tag ein Labyrinth, für alle dasselbe: montags leicht, sonntags extrem. Wie viele Tage in Folge schaffst du?'),
+            ('🧑🏾', 'Ganz du', 'Mann oder Frau, acht Hauttöne und acht Frisuren, vom Afro bis zu Zöpfen: Gestalte deine Figur, alles von Anfang an verfügbar. Mit den Münzen, die du beim Spielen findest, schaltest du zwei weitere Outfits frei.'),
+            ('🎲', 'Überraschung und Tageslabyrinth', 'Ein neues Labyrinth, wann immer du willst, in vier Schwierigkeitsgraden. Und eins pro Tag, für alle gleich: montags leicht, sonntags extrem. Wie viele Tage in Folge schaffst du?'),
             ('🔖', 'Weiter, wo du warst', 'Musstest du mittendrin aufhören? Das Spiel merkt sich deine Partie mit Gegenständen, offenen Türen, Karte und Zeit. Tippe beim nächsten Mal auf „Weiter“.')],
   'faq_h': 'Häufige Fragen', 'faq_sub': 'Was am häufigsten zu Labirinto gefragt wird.',
-  'faq': [('Wann erscheint Labirinto?', '{frase} Folge @arial.gamer auf Instagram oder TikTok, um nichts zu verpassen.'),
+  'faq': [('{quando}', '{frase} Folge @arial.gamer auf Instagram oder TikTok, um nichts zu verpassen.'),
           ('Brauche ich Internet?', 'Nein. Das Spiel läuft offline, braucht keine Anmeldung und sammelt keine Daten. Dein Fortschritt und deine Zeichnungen bleiben nur auf deinem Gerät. Sogar das Tageslabyrinth steckt schon im Spiel.'),
-          ('Gibt es Werbung oder In-App-Käufe?', 'Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Helden schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld.'),
+          ('Gibt es Werbung oder In-App-Käufe?', 'Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Outfits schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld.'),
           ('Wie fordere ich einen Freund heraus?', 'Zeichne ein Labyrinth, schaffe es zuerst selbst und schick den Link mit der Nachrichten-App deiner Wahl. Wer ihn bekommt, tippt darauf, öffnet das Labyrinth im Spiel und versucht, deine Zeit zu unterbieten. Öffnet sich der Link nicht, kopiere die Nachricht und füge sie im Spiel unter „Herausforderung“ ein.'),
-          ('Für wen ist das Spiel?', 'Für alle Spieler. Die Gefahren sind wie im Zeichentrick, ohne Blut. Die Altersfreigabe steht zum Start auf der Seite des jeweiligen Stores.')],
+          ('Für wen ist das Spiel?', 'Für alle Spieler. Die Gefahren sind wie im Zeichentrick, ohne Blut. {idade}')],
   'lead': ' Style das Model und lauf vor der Jury über den Laufsteg. Tritt in ein gezeichnetes Labyrinth und finde den Ausgang.', 'lead_ap': 'Zieh ein Haustier mit Tieren aus Brasilien groß.',
   'oito': ('Acht Spiele für', 'Zehn Spiele für', 'Zehn Spiele (Labirinto kommt bald) für'), 'fan': 'Videos von zehn Spielen',
   'meta': ('Vôlei Total (Arcade-Volleyball) und Xodó (virtuelles Haustier mit Tieren aus Brasilien).', 'Vôlei Total (Arcade-Volleyball), Xodó (virtuelles Haustier mit Tieren aus Brasilien), Estilo e Moda Arial (Mode und Laufsteg für Kinder) und {b}Labirinto (72 Labyrinthe in 6 Welten).', 'bald '),
@@ -291,7 +312,7 @@ T = {
             ('Entre dans le dessin', 'Labyrinthe dessiné sur une feuille de cahier, avec la sortie et le héros au départ'),
             ('72 labyrinthes, 6 mondes', 'Liste des labyrinthes avec les étoiles et les meilleurs temps de chaque monde'),
             ('Perds-toi dans la forêt', 'Le héros la nuit dans un labyrinthe de haies, avec des portes en bois, une sorcière et un coffre'),
-            ('Explore la glace', 'Le héros dans un labyrinthe aux murs de glace, avec des coffres, une sorcière et la clé dans le sac'),
+            ('Crée ton personnage', 'Écran Mon personnage : corps, couleur de peau et cheveux, avec une héroïne à tresses'),
             ('Échappe au volcan', 'Le héros dans un labyrinthe de roche ardente, avec un panneau, un coffre et des torches'),
             ('Fuis la boule géante', 'Une boule de pierre géante roule derrière le héros dans le château'),
             ('Dessine et défie tes amis', 'Écran de création : un labyrinthe dessiné à la main, avec coffres, clés, portes et pièges')],
@@ -302,15 +323,15 @@ T = {
             ('⭐', 'Trois étoiles et une médaille', 'Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chacun des 72 niveaux, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.'),
             ('✏️', 'Dessine le tien', 'Trace avec le doigt, ajoute des pièges, des coffres et des panneaux menteurs. Tu dois d’abord le réussir : ton temps devient l’objectif de celui qui reçoit le défi.'),
             ('🔗', 'Défie avec un lien', 'Envoie un lien avec ton labyrinthe ou ton temps. La personne qui le reçoit le touche, ouvre le même labyrinthe dans le jeu et essaie de te battre.'),
-            ('🎲', 'Labyrinthe surprise', 'Un labyrinthe différent à chaque fois, en quatre difficultés. Les pièces trouvées en jouant débloquent deux autres héros.'),
-            ('📅', 'Labyrinthe du jour', 'Un labyrinthe par jour, le même pour tous : facile le lundi, extrême le dimanche. Combien de jours d’affilée tiendras-tu ?'),
-            ('🔖', 'Reprends où tu en étais', 'Tu as dû t’arrêter en chemin ? Le jeu garde ta partie avec les objets, les portes ouvertes, la carte et le temps. Au retour, touche « Continuer ».')],
+            ('🧑🏾', 'À ton image', 'Homme ou femme, huit couleurs de peau et huit coiffures, de l’afro aux tresses : crée ton personnage, tout est disponible dès le début. Les pièces trouvées en jouant débloquent deux autres tenues.'),
+            ('🎲', 'Labyrinthe surprise et du jour', 'Un nouveau labyrinthe quand tu veux, en quatre difficultés. Et un par jour, le même pour tous : facile le lundi, extrême le dimanche. Combien de jours d’affilée tiendras-tu ?'),
+            ('🔖', 'Reprends où tu en étais', 'Tu as dû t’arrêter en chemin ? Le jeu garde ta partie avec les objets, les portes ouvertes, la carte et le temps. Au retour, touche « Continuer ».')],
   'faq_h': 'Questions fréquentes', 'faq_sub': 'Ce qu’on demande le plus sur Labirinto.',
-  'faq': [('Quand sort Labirinto ?', '{frase} Suis @arial.gamer sur Instagram ou TikTok pour les nouvelles.'),
+  'faq': [('{quando}', '{frase} Suis @arial.gamer sur Instagram ou TikTok pour les nouvelles.'),
           ('Faut-il internet ?', 'Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil. Même le labyrinthe du jour est déjà dans le jeu.'),
-          ('Y a-t-il des pubs ou des achats intégrés ?', 'Non. C’est un jeu payant, en achat unique, et il est complet. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.'),
-          ('Comment défier un ami ?', 'Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu.'),
-          ('À qui s’adresse le jeu ?', 'À tout public. Les dangers sont ceux d’un dessin animé, sans sang. La classification par âge sera indiquée sur la page de chaque boutique, au lancement.')],
+          ('Y a-t-il des pubs ou des achats intégrés ?', 'Non. C’est un jeu payant, en achat unique, et il est complet. Les tenues supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.'),
+          ('Comment défier un ami ?', 'Dessine un labyrinthe, réussis-le d’abord et envoie le lien avec l’app de messages de ton choix. La personne qui le reçoit touche le lien, ouvre le labyrinthe dans le jeu et essaie de battre ton temps. Si le lien ne s’ouvre pas, copie le message et colle-le dans « J’ai reçu un défi », dans le jeu.'),
+          ('À qui s’adresse le jeu ?', 'À tout public. Les dangers sont ceux d’un dessin animé, sans sang. {idade}')],
   'lead': ' Habille le mannequin et défile devant le jury. Entre dans le dessin d’un labyrinthe et trouve la sortie.', 'lead_ap': 'Élève un animal du Brésil.',
   'oito': ('Huit jeux à', 'Dix jeux à', 'Dix jeux (Labirinto arrive bientôt) à'), 'fan': 'Vidéos de dix jeux',
   'meta': ('Vôlei Total (volley arcade) et Xodó (animal virtuel avec les animaux du Brésil).', 'Vôlei Total (volley arcade), Xodó (animal virtuel avec les animaux du Brésil), Estilo e Moda Arial (mode et défilé pour les enfants) et{b} Labirinto (72 labyrinthes dans 6 mondes).', ', bientôt,'),
@@ -338,7 +359,7 @@ T = {
             ('Entra nel disegno', 'Labirinto disegnato su un foglio di quaderno, con l’uscita e l’eroe alla partenza'),
             ('72 labirinti in 6 mondi', 'Elenco dei labirinti con le stelle e i tempi migliori di ogni mondo'),
             ('Perditi nella foresta', 'L’eroe di notte in un labirinto di siepi, con porte di legno, una strega e un forziere'),
-            ('Esplora il ghiaccio', 'L’eroe in un labirinto con pareti di ghiaccio, forzieri, una strega e la chiave nella borsa'),
+            ('Crea il tuo personaggio', 'Schermata Il mio personaggio: corpo, tono della pelle e capelli, con un’eroina con le trecce'),
             ('Fuggi dal vulcano', 'L’eroe in un labirinto di roccia ardente, con un cartello, un forziere e torce'),
             ('Scappa dalla palla gigante', 'Una palla di pietra gigante rotola dietro l’eroe nel castello'),
             ('Disegna e sfida gli amici', 'Schermata di creazione: un labirinto disegnato a mano, con forzieri, chiavi, porte e trappole')],
@@ -349,15 +370,15 @@ T = {
             ('⭐', 'Tre stelle e una medaglia', 'Trova l’uscita, arriva senza perdere nemmeno un tentativo e batti il tempo. E in ognuno dei 72 livelli c’è un percorso perfetto che non affronta nessuno: è quello che vale la medaglia.'),
             ('✏️', 'Disegna il tuo', 'Traccia con il dito e aggiungi trappole, forzieri e cartelli bugiardi. Prima devi superarlo tu: il tuo tempo diventa l’obiettivo di chi riceve la sfida.'),
             ('🔗', 'Sfida con un link', 'Manda un link con il tuo labirinto o con il tuo tempo. Chi lo riceve lo tocca, apre lo stesso labirinto nel gioco e prova a batterti.'),
-            ('🎲', 'Labirinto a sorpresa', 'Un labirinto diverso ogni volta, in quattro difficoltà. Con le monete trovate giocando sblocchi altri due eroi.'),
-            ('📅', 'Labirinto del giorno', 'Un labirinto al giorno, uguale per tutti: facile il lunedì, estremo la domenica. Quanti giorni di fila resisti?'),
+            ('🧑🏾', 'A modo tuo', 'Uomo o donna, otto tonalità di pelle e otto acconciature, dall’afro alle trecce: crea il tuo personaggio, tutto disponibile da subito. Le monete trovate giocando sbloccano altri due costumi.'),
+            ('🎲', 'Labirinto a sorpresa e del giorno', 'Un labirinto nuovo quando vuoi, in quattro difficoltà. E uno al giorno, uguale per tutti: facile il lunedì, estremo la domenica. Quanti giorni di fila resisti?'),
             ('🔖', 'Riprendi da dove eri', 'Hai dovuto smettere a metà? Il gioco conserva la partita con gli oggetti, le porte aperte, la mappa e il tempo. Quando torni, tocca “Continua”.')],
   'faq_h': 'Domande frequenti', 'faq_sub': 'Le domande più comuni su Labirinto.',
-  'faq': [('Quando esce Labirinto?', '{frase} Segui @arial.gamer su Instagram o TikTok per le novità.'),
+  'faq': [('{quando}', '{frase} Segui @arial.gamer su Instagram o TikTok per le novità.'),
           ('Serve internet?', 'No. Il gioco funziona senza internet, non chiede registrazione e non raccoglie dati. I tuoi progressi e i tuoi disegni restano solo sul dispositivo. Anche il labirinto del giorno è già nel gioco.'),
-          ('Ci sono pubblicità o acquisti in-app?', 'No. È un gioco a pagamento, una tantum, ed è completo. Gli eroi extra si sbloccano con le monete trovate giocando, mai con i soldi.'),
+          ('Ci sono pubblicità o acquisti in-app?', 'No. È un gioco a pagamento, una tantum, ed è completo. I costumi extra si sbloccano con le monete trovate giocando, mai con i soldi.'),
           ('Come sfido un amico?', 'Disegna un labirinto, superalo prima tu e manda il link con l’app di messaggi che preferisci. Chi lo riceve tocca il link, apre il labirinto nel gioco e prova a battere il tuo tempo. Se il link non si apre, copia il messaggio e incollalo in “Ho ricevuto una sfida”, nel gioco.'),
-          ('A chi è adatto il gioco?', 'Al pubblico generale. I pericoli sono da cartone animato, senza sangue. La classificazione per età comparirà sulla pagina di ogni store, al lancio.')],
+          ('A chi è adatto il gioco?', 'Al pubblico generale. I pericoli sono da cartone animato, senza sangue. {idade}')],
   'lead': ' Vesti la modella e sfila davanti alla giuria. Entra nel disegno di un labirinto e trova l’uscita.', 'lead_ap': 'Cresci un animaletto del Brasile.',
   'oito': ('Otto giochi da', 'Dieci giochi da', 'Dieci giochi (Labirinto arriva presto) da'), 'fan': 'Video di dieci giochi',
   'meta': ('Vôlei Total (pallavolo arcade) e Xodó (animaletto virtuale con animali del Brasile).', 'Vôlei Total (pallavolo arcade), Xodó (animaletto virtuale con animali del Brasile), Estilo e Moda Arial (moda e sfilata per bambini) e{b} Labirinto (72 labirinti in 6 mondi).', ', presto,'),
@@ -385,7 +406,7 @@ T = {
             ('絵の中へ入ろう', 'ノートの紙に描かれた迷路。出口と、スタート地点のヒーロー'),
             ('72の迷路、六つの世界', '世界ごとの星とベストタイムが並ぶ迷路の一覧'),
             ('森の奥へ迷い込もう', '夜の生け垣の迷路にいるヒーロー。木の扉、魔女、宝箱'),
-            ('氷の迷路を探検', '氷の壁の迷路にいるヒーロー。宝箱と魔女、手に入れたカギ'),
+            ('自分のキャラを作ろう', 'マイキャラの画面：体つき、肌の色、髪型の選択肢と、三つ編みのヒロイン'),
             ('火山から脱出', '灼熱の岩の迷路にいるヒーロー。看板、宝箱、たいまつ'),
             ('大きな岩から逃げろ', 'お城で、ヒーローの後ろから大きな岩が転がってくる'),
             ('描いて友だちに挑戦状', '作成画面：宝箱、カギ、扉、罠を置いた手描きの迷路')],
@@ -396,15 +417,15 @@ T = {
             ('⭐', '3つの星とメダル', '出口を見つけ、一度もやられずに、目標タイムを切ろう。72ステージのすべてに、だれとも戦わない完璧な道のりがあり、見つけるとメダルがもらえます。'),
             ('✏️', '自分で描く', '指で道を描いて、罠や宝箱、うそをつく看板を置こう。まず自分でクリア。そのタイムが、挑戦状を受け取った人の目標になります。'),
             ('🔗', 'リンクで挑戦状', '自分の迷路やクリアタイムをリンクで送ろう。受け取った人はリンクを押し、ゲームで同じ迷路を開いて、あなたの記録に挑みます。'),
-            ('🎲', 'おまかせ迷路', '毎回ちがう迷路を、四つの難しさで。ゲームで集めたコインで、さらに2人のヒーローが使えます。'),
-            ('📅', '今日の迷路', '毎日ひとつ、みんな同じ迷路。月曜はやさしく、日曜は超難関。何日続けられる？'),
+            ('🧑🏾', '自分らしく', '男性も女性も選べて、肌の色と髪型は8種類ずつ。アフロも三つ編みもあります。キャラ作りは最初から全部使えます。ゲームで集めたコインで、服装をあと2つ解放できます。'),
+            ('🎲', 'おまかせ迷路と今日の迷路', 'いつでも新しい迷路を、四つの難しさで。さらに毎日ひとつ、みんな同じ迷路に挑戦できます。月曜はやさしく、日曜は超難関。何日続けられる？'),
             ('🔖', '途中からつづける', '途中でやめても大丈夫。アイテム、開けた扉、地図、タイムはそのまま残ります。戻ったら「つづきから」をタッチ。')],
   'faq_h': 'よくある質問', 'faq_sub': 'Labirinto についてよく聞かれること。',
-  'faq': [('Labirinto はいつ出ますか？', '{frase}最新情報は Instagram や TikTok の @arial.gamer をフォローしてください。'),
+  'faq': [('{quando}', '{frase}最新情報は Instagram や TikTok の @arial.gamer をフォローしてください。'),
           ('インターネットは必要ですか？', 'いいえ。オフラインで動き、登録は不要で、データは一切収集しません。進み具合と描いた迷路は端末の中だけに保存されます。今日の迷路も、はじめからゲームの中に入っています。'),
-          ('広告やアプリ内課金はありますか？', 'ありません。買い切りの完全版です。追加のヒーローはゲームで集めたコインで使えるようになります。お金はかかりません。'),
+          ('広告やアプリ内課金はありますか？', 'ありません。買い切りの完全版です。追加の服装はゲームで集めたコインで使えるようになります。お金はかかりません。'),
           ('友だちに挑戦するには？', '迷路を描き、まず自分でクリアしてから、好きなメッセージアプリでリンクを送ります。受け取った人はリンクを押し、ゲームで迷路を開いて、あなたのタイムに挑戦します。開かないときは、メッセージをコピーして、ゲームの「挑戦状が届いた」に貼り付けてください。'),
-          ('だれ向けのゲームですか？', '幅広い方に向けたゲームです。危険はアニメのような表現で、流血はありません。対象年齢は、配信開始時に各ストアのページに表示されます。')],
+          ('だれ向けのゲームですか？', '幅広い方に向けたゲームです。危険はアニメのような表現で、流血はありません。{idade}')],
   'lead': 'モデルを着飾ってランウェイへ。迷路の絵の中に入って出口を探そう。', 'lead_ap': 'ブラジルのどうぶつを育てよう。',
   'oito': ('遊べる8つのゲーム。', '遊べる10のゲーム。', '遊べる10のゲーム（Labirinto は近日公開）。'), 'fan': '10のゲームの動画',
   'meta': ('Vôlei Total（アーケードバレー）とXodó（ブラジルのどうぶつの育成ゲーム）。', 'Vôlei Total（アーケードバレー）、Xodó（ブラジルのどうぶつの育成ゲーム）、Estilo e Moda Arial（子ども向けのファッションとショー）、Labirinto（6つの世界に72の迷路{b}）。', '、近日公開'),
@@ -432,7 +453,7 @@ T = {
             ('走进图画', '画在本子上的迷宫，标有出口和站在起点的英雄'),
             ('6 个世界，72 座迷宫', '迷宫列表，显示每个世界的星星和最佳用时'),
             ('深入神秘森林', '英雄身处夜晚的树篱迷宫，有木门、女巫和宝箱'),
-            ('探索冰雪迷宫', '英雄在冰墙迷宫中，有宝箱、女巫和已拿到的钥匙'),
+            ('打造你的角色', '“我的角色”界面：体型、肤色和发型，画面中是一位扎辫子的女英雄'),
             ('逃离火山', '英雄身处炽热岩石的迷宫，有路牌、宝箱和火把'),
             ('躲开巨石', '巨石在城堡里追着英雄滚来'),
             ('画迷宫，挑战朋友', '创作界面：手绘迷宫，放有宝箱、钥匙、门和陷阱')],
@@ -443,15 +464,15 @@ T = {
             ('⭐', '三颗星和一枚奖牌', '找到出口，一次都不失误，并打破时间目标。72 关中的每一关还有一条不用战斗的完美路线，走通就能赢得奖牌。'),
             ('✏️', '画出自己的迷宫', '用手指画路，放上陷阱、宝箱和会说谎的路牌。你得先通关：你的用时，就是收到挑战的人的目标。'),
             ('🔗', '用链接发起挑战', '把你的迷宫或通关用时做成链接发出去。收到的人点开链接，在游戏中打开同一座迷宫，挑战你的成绩。'),
-            ('🎲', '随机迷宫', '每次都不一样，共四种难度。用游戏中找到的金币，还能再解锁两位英雄。'),
-            ('📅', '每日迷宫', '每天一座，人人相同：周一简单，周日极难。你能连续坚持多少天？'),
+            ('🧑🏾', '做你自己', '男性或女性，八种肤色，八种发型，从爆炸头到辫子：打造你的角色，开局全部可用。用游戏中找到的金币，还能解锁两套服装。'),
+            ('🎲', '随机迷宫和每日迷宫', '随时都有新迷宫，共四种难度。每天还有一座人人相同的迷宫：周一简单，周日极难。你能连续坚持多少天？'),
             ('🔖', '接着上次继续玩', '玩到一半要离开？游戏会保存这一局的道具、打开的门、地图和用时。回来后点“继续”即可。')],
   'faq_h': '常见问题', 'faq_sub': '关于 Labirinto，大家最常问的问题。',
-  'faq': [('Labirinto 什么时候推出？', '{frase}在 Instagram 或 TikTok 关注 @arial.gamer，了解最新消息。'),
+  'faq': [('{quando}', '{frase}在 Instagram 或 TikTok 关注 @arial.gamer，了解最新消息。'),
           ('需要联网吗？', '不需要。游戏可以离线玩，无需注册，也不收集任何数据。你的进度和画出的迷宫只保存在设备上。连每日迷宫也早已装在游戏里。'),
-          ('有广告或应用内购买吗？', '没有。一次买断，就是完整游戏。额外的英雄用游戏中找到的金币解锁，从不需要花钱。'),
+          ('有广告或应用内购买吗？', '没有。一次买断，就是完整游戏。额外的服装用游戏中找到的金币解锁，从不需要花钱。'),
           ('怎么挑战朋友？', '画一座迷宫，自己先通关，再用你喜欢的聊天应用把链接发出去。收到的人点开链接，在游戏中打开迷宫，挑战你的用时。如果链接打不开，把消息复制下来，粘贴到游戏里的“收到挑战”即可。'),
-          ('适合哪些人玩？', '面向大众玩家。危险场面是卡通风格，没有血腥。年龄分级会在上线时显示在各商店页面。')],
+          ('适合哪些人玩？', '面向大众玩家。危险场面是卡通风格，没有血腥。{idade}')],
   'lead': '给模特搭配造型，走上 T 台接受评委打分。走进画中的迷宫，找到出口。', 'lead_ap': '养一只巴西动物宠物。',
   'oito': ('八款游戏，', '十款游戏，', '十款游戏（Labirinto 即将推出），'), 'fan': '十款游戏的视频',
   'meta': ('还有 Vôlei Total（街机排球）和 Xodó（巴西动物电子宠物）。', '还有 Vôlei Total（街机排球）、Xodó（巴西动物电子宠物）、Estilo e Moda Arial（儿童时装与走秀）和 Labirinto（6 个世界，72 座迷宫{b}）。', '，即将推出'),
@@ -472,8 +493,8 @@ P = {
   'novos': (('Novo jogo', 'Novos jogos'), {'breve': 'Estilo e Moda Arial (Android; iPhone em breve) e Labirinto (em breve)', 'play': 'Estilo e Moda Arial e Labirinto (Android; iPhone em breve)', 'duas': 'Estilo e Moda Arial (Android; iPhone em breve) e Labirinto (iPhone e Android)'}),
   'olho': 'Aventura e quebra-cabeça', 'icone': 'Ícone do Labirinto', 'genero': 'Aventura, quebra-cabeça',
   'plat': {'breve': 'iPhone, iPad e Android (em breve)', 'play': 'Android (iPhone em breve)', 'duas': 'iPhone, iPad e Android'},
-  'texto': 'O labirinto desenhado no caderno para desafiar os amigos virou masmorra: você entra no desenho, guia o herói com o dedo e procura a saída. São 72 fases em 6 mundos (Castelo, Assombrado, Pirâmide, Gelo, Vulcão e Floresta), de uma folha só até labirintos gigantes de quatro folhas, com andares, pontes, passagens secretas, dragões e uma bola gigante. Cada perigo pede um item, e em cada fase há um caminho perfeito, que não enfrenta ninguém. Dá para desenhar o próprio labirinto, vencer e desafiar um amigo com um link, que leva também o tempo a bater. Tem ainda o labirinto do dia, igual para todo mundo, e a partida continua de onde parou. Jogo pago e completo, sem anúncios, sem compras no app, sem internet e sem coleta de dados.',
-  'video': 'Vídeo do jogo (MP4)', 'fotos': ['o herói diante do dragão', 'a lista de labirintos', 'o mundo da Floresta', 'o mundo do Gelo', 'a tela de desenhar o seu labirinto']},
+  'texto': 'O labirinto desenhado no caderno para desafiar os amigos virou masmorra: você entra no desenho, guia o herói com o dedo e procura a saída. São 72 fases em 6 mundos (Castelo, Assombrado, Pirâmide, Gelo, Vulcão e Floresta), de uma folha só até labirintos gigantes de quatro folhas, com andares, pontes, passagens secretas, dragões e uma bola gigante. Cada perigo pede um item, e em cada fase há um caminho perfeito, que não enfrenta ninguém. Quem joga monta o personagem: homem ou mulher, com oito tons de pele e oito cabelos, do black power às tranças. Dá para desenhar o próprio labirinto, vencer e desafiar um amigo com um link, que leva também o tempo a bater. Tem ainda o labirinto do dia, igual para todo mundo, e a partida continua de onde parou. Jogo pago e completo, sem anúncios, sem compras no app, sem internet e sem coleta de dados.',
+  'video': 'Vídeo do jogo (MP4)', 'fotos': ['o herói diante do dragão', 'a lista de labirintos', 'o mundo da Floresta', 'o mundo do Gelo', 'a tela de desenhar o seu labirinto', 'a tela de criar o personagem']},
  'en': {'pagina': 'press', 'lista': (r'Finanças(?: and|,) Estilo e Moda Arial(?: and Labirinto)?\.', 'Finanças, Estilo e Moda Arial and Labirinto.'),
   'lead': ' {pref}: Labirinto, an adventure where you step into a maze drawn in a notebook, with 72 levels in 6 worlds and a screen to draw your own.',
   'jogos': {'breve': '10: 8 on iPhone and Android, Estilo e Moda Arial on Android (iPhone coming soon) and Labirinto coming soon, plus the free Turma Arial app',
@@ -482,8 +503,8 @@ P = {
   'novos': (('New game', 'New games'), {'breve': 'Estilo e Moda Arial (Android; iPhone coming soon) and Labirinto (coming soon)', 'play': 'Estilo e Moda Arial and Labirinto (Android; iPhone coming soon)', 'duas': 'Estilo e Moda Arial (Android; iPhone coming soon) and Labirinto (iPhone and Android)'}),
   'olho': 'Adventure and puzzle', 'icone': 'Labirinto app icon', 'genero': 'Adventure, puzzle',
   'plat': {'breve': 'iPhone, iPad and Android (coming soon)', 'play': 'Android (iPhone coming soon)', 'duas': 'iPhone, iPad and Android'},
-  'texto': 'The maze you drew in your notebook to challenge your friends is now a dungeon: you step into the drawing, guide the hero with your finger and look for the way out. There are 72 levels in 6 worlds (Castle, Haunted, Pyramid, Ice, Volcano and Forest), from a single sheet to giant four-sheet mazes, with floors, bridges, secret passages, dragons and a giant ball. Every danger needs an item, and every level hides a perfect path that faces no enemy. You can also draw your own maze, beat it and challenge a friend with a link that carries the time to beat. There is a daily maze, the same for everyone, and you can stop halfway and pick up where you left off. Paid download, the full game, with no ads, no in-app purchases, no internet and no data collection.',
-  'video': 'Gameplay video (MP4)', 'fotos': ['the hero facing the dragon', 'the list of mazes', 'the Forest world', 'the Ice world', 'the screen to draw your own maze']},
+  'texto': 'The maze you drew in your notebook to challenge your friends is now a dungeon: you step into the drawing, guide the hero with your finger and look for the way out. There are 72 levels in 6 worlds (Castle, Haunted, Pyramid, Ice, Volcano and Forest), from a single sheet to giant four-sheet mazes, with floors, bridges, secret passages, dragons and a giant ball. Every danger needs an item, and every level hides a perfect path that faces no enemy. Players build their own character, man or woman, with eight skin tones and eight hairstyles, from afro to braids. You can also draw your own maze, beat it and challenge a friend with a link that carries the time to beat. There is a daily maze, the same for everyone, and you can stop halfway and pick up where you left off. Paid download, the full game, with no ads, no in-app purchases, no internet and no data collection.',
+  'video': 'Gameplay video (MP4)', 'fotos': ['the hero facing the dragon', 'the list of mazes', 'the Forest world', 'the Ice world', 'the screen to draw your own maze', 'the screen to create your character']},
  'es': {'pagina': 'es/press', 'lista': (r'Finanças(?: y|,) Estilo e Moda Arial(?: y Labirinto)?\.', 'Finanças, Estilo e Moda Arial y Labirinto.'),
   'lead': ' {pref}: Labirinto, una aventura en la que entras en el laberinto dibujado en el cuaderno, con 72 niveles en 6 mundos y una pantalla para crear el tuyo.',
   'jogos': {'breve': '10: 8 en iPhone y Android, Estilo e Moda Arial en Android (iPhone muy pronto) y Labirinto muy pronto, más Turma Arial, gratis',
@@ -492,8 +513,8 @@ P = {
   'novos': (('Juego nuevo', 'Juegos nuevos'), {'breve': 'Estilo e Moda Arial (Android; iPhone muy pronto) y Labirinto (muy pronto)', 'play': 'Estilo e Moda Arial y Labirinto (Android; iPhone muy pronto)', 'duas': 'Estilo e Moda Arial (Android; iPhone muy pronto) y Labirinto (iPhone y Android)'}),
   'olho': 'Aventura y puzle', 'icone': 'Icono de Labirinto', 'genero': 'Aventura, puzle',
   'plat': {'breve': 'iPhone, iPad y Android (muy pronto)', 'play': 'Android (iPhone muy pronto)', 'duas': 'iPhone, iPad y Android'},
-  'texto': 'El laberinto que dibujabas en el cuaderno para retar a tus amigos ahora es una mazmorra: entras en el dibujo, guías al héroe con el dedo y buscas la salida. Son 72 niveles en 6 mundos (Castillo, Embrujado, Pirámide, Hielo, Volcán y Bosque), de una sola hoja a laberintos gigantes de cuatro hojas, con pisos, puentes, pasadizos secretos, dragones y una bola gigante. Cada peligro pide un objeto, y todos los niveles esconden un camino perfecto que no se enfrenta a nadie. También puedes dibujar tu propio laberinto, superarlo y retar a un amigo con un enlace que lleva el tiempo a batir. Hay un laberinto del día, igual para todos, y la partida sigue donde la dejaste. Juego de pago y completo, sin anuncios, sin compras en la app, sin internet y sin recopilar datos.',
-  'video': 'Vídeo del juego (MP4)', 'fotos': ['el héroe frente al dragón', 'la lista de laberintos', 'el mundo del Bosque', 'el mundo de Hielo', 'la pantalla para dibujar tu laberinto']},
+  'texto': 'El laberinto que dibujabas en el cuaderno para retar a tus amigos ahora es una mazmorra: entras en el dibujo, guías al héroe con el dedo y buscas la salida. Son 72 niveles en 6 mundos (Castillo, Embrujado, Pirámide, Hielo, Volcán y Bosque), de una sola hoja a laberintos gigantes de cuatro hojas, con pisos, puentes, pasadizos secretos, dragones y una bola gigante. Cada peligro pide un objeto, y todos los niveles esconden un camino perfecto que no se enfrenta a nadie. Creas tu propio personaje, hombre o mujer, con ocho tonos de piel y ocho peinados, del afro a las trenzas. También puedes dibujar tu propio laberinto, superarlo y retar a un amigo con un enlace que lleva el tiempo a batir. Hay un laberinto del día, igual para todos, y la partida sigue donde la dejaste. Juego de pago y completo, sin anuncios, sin compras en la app, sin internet y sin recopilar datos.',
+  'video': 'Vídeo del juego (MP4)', 'fotos': ['el héroe frente al dragón', 'la lista de laberintos', 'el mundo del Bosque', 'el mundo de Hielo', 'la pantalla para dibujar tu laberinto', 'la pantalla para crear tu personaje']},
  'de': {'pagina': 'de/press', 'lista': (r'Finanças(?: und|,) Estilo e Moda Arial(?: und Labirinto)?\.', 'Finanças, Estilo e Moda Arial und Labirinto.'),
   'lead': ' {pref}: Labirinto, ein Abenteuer, in dem du in das ins Heft gezeichnete Labyrinth eintrittst, mit 72 Leveln in 6 Welten und einem Bildschirm zum Selberzeichnen.',
   'jogos': {'breve': '10: 8 für iPhone und Android, Estilo e Moda Arial für Android (iPhone bald) und Labirinto bald, dazu die kostenlose App Turma Arial',
@@ -502,8 +523,8 @@ P = {
   'novos': (('Neues Spiel', 'Neue Spiele'), {'breve': 'Estilo e Moda Arial (Android; iPhone bald) und Labirinto (bald)', 'play': 'Estilo e Moda Arial und Labirinto (Android; iPhone bald)', 'duas': 'Estilo e Moda Arial (Android; iPhone bald) und Labirinto (iPhone und Android)'}),
   'olho': 'Abenteuer und Rätsel', 'icone': 'Labirinto App-Icon', 'genero': 'Abenteuer, Rätsel',
   'plat': {'breve': 'iPhone, iPad und Android (bald)', 'play': 'Android (iPhone bald)', 'duas': 'iPhone, iPad und Android'},
-  'texto': 'Das Labyrinth, das man früher ins Heft gezeichnet hat, um Freunde herauszufordern, wird zum Verlies: Du trittst in die Zeichnung ein, führst den Helden mit dem Finger und suchst den Ausgang. Es gibt 72 Level in 6 Welten (Schloss, Spuk, Pyramide, Eis, Vulkan und Wald), vom einzelnen Blatt bis zu riesigen Labyrinthen aus vier Blättern, mit Stockwerken, Brücken, Geheimgängen, Drachen und einer Riesenkugel. Für jede Gefahr braucht man den richtigen Gegenstand, und jedes Level versteckt einen perfekten Weg ganz ohne Kampf. Man kann auch ein eigenes Labyrinth zeichnen, es schaffen und Freunde mit einem Link herausfordern, der die zu schlagende Zeit enthält. Dazu gibt es ein Tageslabyrinth, für alle dasselbe, und jede Partie geht dort weiter, wo man aufgehört hat. Kostenpflichtig und vollständig, ohne Werbung, ohne In-App-Käufe, ohne Internet und ohne Datenerfassung.',
-  'video': 'Gameplay-Video (MP4)', 'fotos': ['der Held vor dem Drachen', 'die Liste der Labyrinthe', 'die Welt Wald', 'die Welt Eis', 'der Bildschirm zum Selberzeichnen']},
+  'texto': 'Das Labyrinth, das man früher ins Heft gezeichnet hat, um Freunde herauszufordern, wird zum Verlies: Du trittst in die Zeichnung ein, führst den Helden mit dem Finger und suchst den Ausgang. Es gibt 72 Level in 6 Welten (Schloss, Spuk, Pyramide, Eis, Vulkan und Wald), vom einzelnen Blatt bis zu riesigen Labyrinthen aus vier Blättern, mit Stockwerken, Brücken, Geheimgängen, Drachen und einer Riesenkugel. Für jede Gefahr braucht man den richtigen Gegenstand, und jedes Level versteckt einen perfekten Weg ganz ohne Kampf. Die Figur gestaltet man selbst: Mann oder Frau, mit acht Hauttönen und acht Frisuren, vom Afro bis zu Zöpfen. Man kann auch ein eigenes Labyrinth zeichnen, es schaffen und Freunde mit einem Link herausfordern, der die zu schlagende Zeit enthält. Dazu gibt es ein Tageslabyrinth, für alle dasselbe, und jede Partie geht dort weiter, wo man aufgehört hat. Kostenpflichtig und vollständig, ohne Werbung, ohne In-App-Käufe, ohne Internet und ohne Datenerfassung.',
+  'video': 'Gameplay-Video (MP4)', 'fotos': ['der Held vor dem Drachen', 'die Liste der Labyrinthe', 'die Welt Wald', 'die Welt Eis', 'der Bildschirm zum Selberzeichnen', 'der Bildschirm zum Gestalten der Figur']},
  'fr': {'pagina': 'fr/press', 'lista': (r'Finanças(?: et|,) Estilo e Moda Arial(?: et Labirinto)?\.', 'Finanças, Estilo e Moda Arial et Labirinto.'),
   'lead': ' {pref} : Labirinto, une aventure où l’on entre dans le labyrinthe dessiné sur un cahier, avec 72 niveaux dans 6 mondes et un écran pour créer le sien.',
   'jogos': {'breve': '10 : 8 sur iPhone et Android, Estilo e Moda Arial sur Android (iPhone bientôt) et Labirinto bientôt, plus l’app gratuite Turma Arial',
@@ -512,8 +533,8 @@ P = {
   'novos': (('Nouveau jeu', 'Nouveaux jeux'), {'breve': 'Estilo e Moda Arial (Android ; iPhone bientôt) et Labirinto (bientôt)', 'play': 'Estilo e Moda Arial et Labirinto (Android ; iPhone bientôt)', 'duas': 'Estilo e Moda Arial (Android ; iPhone bientôt) et Labirinto (iPhone et Android)'}),
   'olho': 'Aventure et réflexion', 'icone': 'Icône de Labirinto', 'genero': 'Aventure, réflexion',
   'plat': {'breve': 'iPhone, iPad et Android (bientôt)', 'play': 'Android (iPhone bientôt)', 'duas': 'iPhone, iPad et Android'},
-  'texto': 'Le labyrinthe dessiné dans un cahier pour défier ses amis devient un donjon : tu entres dans le dessin, tu guides le héros avec le doigt et tu cherches la sortie. Il y a 72 niveaux dans 6 mondes (Château, Hanté, Pyramide, Glace, Volcan et Forêt), d’une seule feuille à des labyrinthes géants de quatre feuilles, avec étages, ponts, passages secrets, dragons et une boule géante. À chaque danger son objet, et chaque niveau cache un chemin parfait qui n’affronte personne. On peut aussi dessiner son propre labyrinthe, le réussir et défier un ami avec un lien qui contient le temps à battre. Il y a un labyrinthe du jour, le même pour tous, et la partie reprend là où on l’a laissée. Jeu payant et complet, sans publicité, sans achats intégrés, sans internet et sans collecte de données.',
-  'video': 'Vidéo de gameplay (MP4)', 'fotos': ['le héros face au dragon', 'la liste des labyrinthes', 'le monde de la Forêt', 'le monde de Glace', 'l’écran pour dessiner son labyrinthe']},
+  'texto': 'Le labyrinthe dessiné dans un cahier pour défier ses amis devient un donjon : tu entres dans le dessin, tu guides le héros avec le doigt et tu cherches la sortie. Il y a 72 niveaux dans 6 mondes (Château, Hanté, Pyramide, Glace, Volcan et Forêt), d’une seule feuille à des labyrinthes géants de quatre feuilles, avec étages, ponts, passages secrets, dragons et une boule géante. À chaque danger son objet, et chaque niveau cache un chemin parfait qui n’affronte personne. On crée son personnage, homme ou femme, avec huit couleurs de peau et huit coiffures, de l’afro aux tresses. On peut aussi dessiner son propre labyrinthe, le réussir et défier un ami avec un lien qui contient le temps à battre. Il y a un labyrinthe du jour, le même pour tous, et la partie reprend là où on l’a laissée. Jeu payant et complet, sans publicité, sans achats intégrés, sans internet et sans collecte de données.',
+  'video': 'Vidéo de gameplay (MP4)', 'fotos': ['le héros face au dragon', 'la liste des labyrinthes', 'le monde de la Forêt', 'le monde de Glace', 'l’écran pour dessiner son labyrinthe', 'l’écran pour créer son personnage']},
  'it': {'pagina': 'it/press', 'lista': (r'Finanças(?: ed|,) Estilo e Moda Arial(?: e Labirinto)?\.', 'Finanças, Estilo e Moda Arial e Labirinto.'),
   'lead': ' {pref}: Labirinto, un’avventura in cui entri nel labirinto disegnato sul quaderno, con 72 livelli in 6 mondi e una schermata per creare il tuo.',
   'jogos': {'breve': '10: 8 su iPhone e Android, Estilo e Moda Arial su Android (iPhone presto) e Labirinto presto, più l’app gratuita Turma Arial',
@@ -522,8 +543,8 @@ P = {
   'novos': (('Nuovo gioco', 'Nuovi giochi'), {'breve': 'Estilo e Moda Arial (Android; iPhone presto) e Labirinto (presto)', 'play': 'Estilo e Moda Arial e Labirinto (Android; iPhone presto)', 'duas': 'Estilo e Moda Arial (Android; iPhone presto) e Labirinto (iPhone e Android)'}),
   'olho': 'Avventura e rompicapo', 'icone': 'Icona di Labirinto', 'genero': 'Avventura, rompicapo',
   'plat': {'breve': 'iPhone, iPad e Android (presto)', 'play': 'Android (iPhone presto)', 'duas': 'iPhone, iPad e Android'},
-  'texto': 'Il labirinto disegnato sul quaderno per sfidare gli amici diventa un dungeon: entri nel disegno, guidi l’eroe con il dito e cerchi l’uscita. Ci sono 72 livelli in 6 mondi (Castello, Stregato, Piramide, Ghiaccio, Vulcano e Foresta), da un solo foglio a labirinti giganti di quattro fogli, con piani, ponti, passaggi segreti, draghi e una palla gigante. Ogni pericolo vuole un oggetto e ogni livello nasconde un percorso perfetto che non affronta nessuno. Si può anche disegnare il proprio labirinto, superarlo e sfidare un amico con un link che contiene il tempo da battere. C’è un labirinto del giorno, uguale per tutti, e la partita riprende da dove l’hai lasciata. Gioco a pagamento e completo, senza pubblicità, senza acquisti in-app, senza internet e senza raccolta di dati.',
-  'video': 'Video di gioco (MP4)', 'fotos': ['l’eroe davanti al drago', 'l’elenco dei labirinti', 'il mondo della Foresta', 'il mondo del Ghiaccio', 'la schermata per disegnare il tuo labirinto']},
+  'texto': 'Il labirinto disegnato sul quaderno per sfidare gli amici diventa un dungeon: entri nel disegno, guidi l’eroe con il dito e cerchi l’uscita. Ci sono 72 livelli in 6 mondi (Castello, Stregato, Piramide, Ghiaccio, Vulcano e Foresta), da un solo foglio a labirinti giganti di quattro fogli, con piani, ponti, passaggi segreti, draghi e una palla gigante. Ogni pericolo vuole un oggetto e ogni livello nasconde un percorso perfetto che non affronta nessuno. Si crea il proprio personaggio, uomo o donna, con otto tonalità di pelle e otto acconciature, dall’afro alle trecce. Si può anche disegnare il proprio labirinto, superarlo e sfidare un amico con un link che contiene il tempo da battere. C’è un labirinto del giorno, uguale per tutti, e la partita riprende da dove l’hai lasciata. Gioco a pagamento e completo, senza pubblicità, senza acquisti in-app, senza internet e senza raccolta di dati.',
+  'video': 'Video di gioco (MP4)', 'fotos': ['l’eroe davanti al drago', 'l’elenco dei labirinti', 'il mondo della Foresta', 'il mondo del Ghiaccio', 'la schermata per disegnare il tuo labirinto', 'la schermata per creare il personaggio']},
  'ja': {'pagina': 'ja/press', 'lista': (r'Finanças、Estilo e Moda Arial(?:、Labirinto)?。', 'Finanças、Estilo e Moda Arial、Labirinto。'),
   'lead': '{pref}：ノートに描いた迷路の中に入るアドベンチャー Labirinto。6つの世界に72ステージ、自分で迷路を描く画面もあります。',
   'jogos': {'breve': '10作品：8作品は iPhone と Android で配信中、Estilo e Moda Arial は Android で配信中（iPhone は近日公開）、Labirinto は近日公開。無料アプリ Turma Arial も',
@@ -532,8 +553,8 @@ P = {
   'novos': (('新作', '新作'), {'breve': 'Estilo e Moda Arial（Android、iPhone は近日公開）、Labirinto（近日公開）', 'play': 'Estilo e Moda Arial、Labirinto（Android、iPhone は近日公開）', 'duas': 'Estilo e Moda Arial（Android、iPhone は近日公開）、Labirinto（iPhone と Android）'}),
   'olho': 'アドベンチャーパズル', 'icone': 'Labirintoのアイコン', 'genero': 'アドベンチャー、パズル',
   'plat': {'breve': 'iPhone・iPad・Android（近日公開）', 'play': 'Android（iPhone は近日公開）', 'duas': 'iPhone・iPad・Android'},
-  'texto': '友だちに解いてもらうためにノートに描いた迷路が、ダンジョンになりました。絵の中に入り、指でヒーローを動かして出口を探します。お城、おばけ、ピラミッド、氷、火山、森の6つの世界に72ステージ。1枚の紙から、階段や橋、秘密の通路のある4枚分の巨大迷路まで、竜や大きな岩が待っています。危険にはそれぞれアイテムが必要で、どのステージにも、だれとも戦わない完璧な道のりが隠れています。自分で迷路を描いてクリアし、目標タイム付きのリンクで友だちに挑戦状を送ることもできます。みんなが同じ迷路に挑む「今日の迷路」もあり、途中でやめても続きから遊べます。買い切りの完全版で、広告、アプリ内課金、通信、データ収集はありません。',
-  'video': 'プレイ動画（MP4）', 'fotos': ['竜に向き合うヒーロー', '迷路の一覧', '森の世界', '氷の世界', '自分の迷路を描く画面']},
+  'texto': '友だちに解いてもらうためにノートに描いた迷路が、ダンジョンになりました。絵の中に入り、指でヒーローを動かして出口を探します。お城、おばけ、ピラミッド、氷、火山、森の6つの世界に72ステージ。1枚の紙から、階段や橋、秘密の通路のある4枚分の巨大迷路まで、竜や大きな岩が待っています。危険にはそれぞれアイテムが必要で、どのステージにも、だれとも戦わない完璧な道のりが隠れています。主人公は男性も女性も選べ、肌の色と髪型は8種類ずつ、アフロも三つ編みもあります。自分で迷路を描いてクリアし、目標タイム付きのリンクで友だちに挑戦状を送ることもできます。みんなが同じ迷路に挑む「今日の迷路」もあり、途中でやめても続きから遊べます。買い切りの完全版で、広告、アプリ内課金、通信、データ収集はありません。',
+  'video': 'プレイ動画（MP4）', 'fotos': ['竜に向き合うヒーロー', '迷路の一覧', '森の世界', '氷の世界', '自分の迷路を描く画面', '主人公を作る画面']},
  'zh': {'pagina': 'zh/press', 'lista': (r'Finanças(?:，以及 |、)Estilo e Moda Arial(?:，以及 Labirinto)?。', 'Finanças、Estilo e Moda Arial，以及 Labirinto。'),
   'lead': '{pref}：Labirinto，一款走进本子上手绘迷宫的冒险游戏，6 个世界共 72 关，还能画出自己的迷宫。',
   'jogos': {'breve': '10 款：8 款已在 iPhone 和 Android 上线，Estilo e Moda Arial 已在 Android 上线（iPhone 即将推出），Labirinto 即将推出，另有免费应用 Turma Arial',
@@ -542,8 +563,8 @@ P = {
   'novos': (('新作', '新作'), {'breve': 'Estilo e Moda Arial（Android，iPhone 即将推出）、Labirinto（即将推出）', 'play': 'Estilo e Moda Arial、Labirinto（Android，iPhone 即将推出）', 'duas': 'Estilo e Moda Arial（Android，iPhone 即将推出）、Labirinto（iPhone 和 Android）'}),
   'olho': '冒险解谜', 'icone': 'Labirinto 图标', 'genero': '冒险、解谜',
   'plat': {'breve': 'iPhone、iPad 和 Android（即将推出）', 'play': 'Android（iPhone 即将推出）', 'duas': 'iPhone、iPad 和 Android'},
-  'texto': '当年画在本子上考朋友的迷宫，如今变成了地牢：走进画中，用手指引导英雄，寻找出口。6 个世界（城堡、鬼屋、金字塔、冰雪、火山和森林）共 72 关，从一张纸到四张纸相连的巨型迷宫，有楼层、桥梁、密道、巨龙和巨石。每种危险都需要相应的道具，每一关都藏着一条不用战斗的完美路线。你还可以画出自己的迷宫，先通关，再用附带目标用时的链接挑战朋友。还有人人相同的每日迷宫，中途离开也能接着玩。付费完整版，没有广告，没有应用内购买，无需联网，也不收集数据。',
-  'video': '游戏视频（MP4）', 'fotos': ['英雄面对巨龙', '迷宫列表', '森林世界', '冰雪世界', '画出自己迷宫的界面']},
+  'texto': '当年画在本子上考朋友的迷宫，如今变成了地牢：走进画中，用手指引导英雄，寻找出口。6 个世界（城堡、鬼屋、金字塔、冰雪、火山和森林）共 72 关，从一张纸到四张纸相连的巨型迷宫，有楼层、桥梁、密道、巨龙和巨石。每种危险都需要相应的道具，每一关都藏着一条不用战斗的完美路线。角色由玩家自己打造：男性或女性，八种肤色，八种发型，从爆炸头到辫子。你还可以画出自己的迷宫，先通关，再用附带目标用时的链接挑战朋友。还有人人相同的每日迷宫，中途离开也能接着玩。付费完整版，没有广告，没有应用内购买，无需联网，也不收集数据。',
+  'video': '游戏视频（MP4）', 'fotos': ['英雄面对巨龙', '迷宫列表', '森林世界', '冰雪世界', '画出自己迷宫的界面', '打造角色的界面']},
 }
 # As mesmas linhas para quando o Estilo e Moda Arial estiver nas duas lojas (o script descobre sozinho, pelo cartão dele na home).
 ESTILO_DUAS = {
@@ -580,12 +601,14 @@ ESTILO_DUAS = {
          'duas': '10 款，均已上线（iPhone 和 Android），另有免费应用 Turma Arial'},
         {'breve': 'Estilo e Moda Arial（iPhone 和 Android）、Labirinto（即将推出）', 'play': 'Estilo e Moda Arial（iPhone 和 Android）、Labirinto（Android，iPhone 即将推出）', 'duas': 'Estilo e Moda Arial、Labirinto（iPhone 和 Android）'}),
 }
-FOTOS_KIT = ['dragon', 'worlds', 'forest', 'ice', 'make-your-own']
+FOTOS_KIT = ['dragon', 'worlds', 'forest', 'ice', 'make-your-own', 'character']
 CLIPES = [('entre', 5), ('dragao', 5), ('gelo', 3), ('bola', 4), ('vulcao', 3), ('criar', 3)]  # nome do vídeo e segundos
-# fotos da galeria e o vídeo que cada uma abre; a lista de mundos e a Floresta ainda não têm vídeo
-SHOTS = {'escudo': 'dragao', 'mapa': 'entre', 'mundos': None, 'floresta': None, 'gelo': 'gelo', 'vulcao': 'vulcao', 'bola': 'bola', 'criar': 'criar'}
-SEM_TEXTO = ('floresta', 'gelo', 'vulcao')  # sem palavra na tela: a mesma foto serve aos 8 idiomas
-foto = lambda n, l: f'media/labirinto-foto-{n}{"" if n in SEM_TEXTO else suf(l)}.jpg'
+# fotos da galeria e o vídeo que cada uma abre; a lista de mundos, a Floresta e o personagem ainda não têm vídeo
+# (o personagem ficou no lugar da foto do Gelo, como nas lojas: o Gelo continua no vídeo do topo e na imprensa)
+SHOTS = {'escudo': 'dragao', 'mapa': 'entre', 'mundos': None, 'floresta': None, 'personagem': None, 'vulcao': 'vulcao', 'bola': 'bola', 'criar': 'criar'}
+SEM_TEXTO = ('floresta', 'vulcao')  # sem palavra na tela: a mesma foto serve aos 8 idiomas
+# a bola com a palavra inteira ("CORRA!") só saiu em português, inglês e espanhol; os outros usam a mesma foto sem palavra
+foto = lambda n, l: f'media/labirinto-foto-{n}{"" if n in SEM_TEXTO else "-it" if n == "bola" and l not in ("pt", "en", "es") else suf(l)}.jpg'
 
 # ================================================================ ferramentas
 mudou = {}
@@ -854,7 +877,8 @@ def pagina(l):
     m = re.search(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', t, re.S)
     org = json.loads(m.group(2))['@graph'][0]
     quanto = f'{PRECO} para baixar, ' + ('quando chegar às lojas' if ESTADO == 'breve' else 'no Android' if ESTADO == 'play' else 'no iPhone e no Android') + '. É o jogo completo: sem anúncios, sem assinatura e sem compras dentro do app.'
-    faq = [(q, r.replace('{frase}', frase(l)).replace('{preco}', quanto)) for q, r in x['faq'] if PRECO or '{preco}' not in r]
+    quando, idade = (par[0 if ESTADO == 'breve' else 1] for par in PERG[l])
+    faq = [(q.replace('{quando}', quando), r.replace('{frase}', frase(l)).replace('{preco}', quanto).replace('{idade}', idade)) for q, r in x['faq'] if PRECO or '{preco}' not in r]
     bv = lambda nome: f'media/labirinto-video-{nome}{vid(l)}'
     dois = {'fr': ' : ', 'ja': '：', 'zh': '：'}.get(l, ': ')
     graf = [org, no_jogo(l, url + '#app'),
@@ -865,8 +889,9 @@ def pagina(l):
         graf.append({'@type': 'VideoObject', 'name': n, 'description': n + PONTO[l] + ESP[l] + x['grav'], 'thumbnailUrl': S + bv(nome) + '.jpg', 'contentUrl': S + bv(nome) + '.mp4',
                      'uploadDate': '2026-12-27T12:00:00-03:00', 'duration': f'PT0M{seg}S', 'inLanguage': HL.get(l, l), 'about': {'@id': url + '#app'}})
     t = t[:m.start(2)] + json.dumps({'@context': 'https://schema.org', '@graph': graf}, ensure_ascii=False, indent=1) + t[m.end(2):]
-    # cor, crédito da música e uma linha em branco a menos: o resto do estilo é o do molde
-    t = um(r'(\n\.gol \{ --c:[^\n]*\n)', lambda m: m.group(1) + COR + '\n.labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }\n.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }\n.labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }\n.labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }\n', t, 'cor')
+    t = re.sub(r'[ \t]*<script src="/promo\.js" defer></script>\n', '', t)  # o Labirinto não entra em promoção
+    # cor, crédito da música e uma linha em branco a menos: o resto do estilo é o do molde (o botão de som fica no canto para não cobrir a placa do vídeo de entrada)
+    t = um(r'(\n\.gol \{ --c:[^\n]*\n)', lambda m: m.group(1) + COR + '\n.labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }\n.labirinto .sound { right: 4px; bottom: 4px }\n.labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"], .labirinto .shots img[src*="-personagem"] { object-position: top }\n.labirinto .shots img[src*="-escudo"] { object-position: 50% 85% }\n.labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }\n', t, 'cor')
     if '\n.credito {' not in t:
         t = t.replace('\n/* Galeria do Gol de Placa */\n', '\n.credito { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center }\n.credito a { color: inherit }\n\n/* Galeria de fotos do jogo */\n')
     t = um(r'<!-- Página gerada por [^>]*-->', '<!-- Página gerada por _paginas/labirinto_site_271226.py. Não edite à mão. -->', t, 'aviso')
@@ -984,9 +1009,9 @@ def passo_imprensa():
         if len(re.findall(k['lista'][0], cab)) != 2:
             sys.exit(a + ': descrição mudou')
         cab = re.sub(k['lista'][0], k['lista'][1], cab)
-        regra = ', .pk-gal img[src*="labirinto-worlds"], .pk-gal img[src*="labirinto-make"]'
-        if regra not in cab:
-            cab = um(r'(\.pk-gal img\[src\*="estilo-e-moda-arial-"\]) \{', lambda m: m.group(1) + regra + ' {', cab, a + ' galeria')
+        regra = ''.join(f', .pk-gal img[src*="labirinto-{f}"]' for f in ('worlds', 'make', 'character'))  # telas claras: mostram o alto
+        cab = re.sub(r'(?:, \.pk-gal img\[src\*="labirinto-[a-z]+"\])+', '', cab)
+        cab = um(r'(\.pk-gal img\[src\*="estilo-e-moda-arial-"\]) \{', lambda m: m.group(1) + regra + ' {', cab, a + ' galeria')
         t = cab + '</head>' + corpo
         lead = [k['lead'].replace('{pref}', DISP[l][e][2]) for e in ('breve', 'play', 'duas')]
         for v in lead:
@@ -1070,7 +1095,7 @@ def passo_avulsos():
     t = ler('llms.txt')
     t = re.sub(r'- \[Labirinto\][^\n]*\n', '', t)
     onde = {'breve': 'Coming soon to the App Store and Google Play.', 'play': 'On Google Play for Android; coming soon to the App Store.', 'duas': 'iPhone and Android.'}[ESTADO]
-    t = um(r'(- \[Estilo e Moda Arial\][^\n]*\n)', lambda m: m.group(1) + f'- [{NOME}]({S}en/labirinto/): a notebook maze turned into a dungeon: 72 levels in 6 worlds with dragons, secret passages and a giant ball, a daily maze, plus a maze maker to challenge friends with a link. Paid, one-time, no ads, works offline. {onde}\n', t, 'llms')
+    t = um(r'(- \[Estilo e Moda Arial\][^\n]*\n)', lambda m: m.group(1) + f'- [{NOME}]({S}en/labirinto/): a notebook maze turned into a dungeon: 72 levels in 6 worlds with dragons, secret passages and a giant ball, a character creator (body, skin tone and hair), a daily maze, plus a maze maker to challenge friends with a link. Paid, one-time, no ads, works offline. {onde}\n', t, 'llms')
     gravar('llms.txt', t)
 
     t = ler('galeria.js')
