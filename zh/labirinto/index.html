@@ -113,7 +113,7 @@
      "name": "有广告或应用内购买吗？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "没有。英雄用游戏中找到的金币解锁，从不需要花钱。"
+      "text": "没有。额外的英雄用游戏中找到的金币解锁，从不需要花钱。"
      }
     },
     {
@@ -331,6 +331,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .esconde { --c: var(--violet); --c-ink: #15102e; --glow: rgba(180,156,255,.22); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(23,18,54,.6), transparent) }
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
+.labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -647,7 +648,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <ul class="feats">
           <li><i>🏰</i><span><b>5 个世界，60 座迷宫</b>：城堡、鬼屋、金字塔、冰雪和火山</span></li>
           <li><i>🛡️</i><span><b>每种危险都需要道具</b>：深坑用绳子，龙焰用盾牌，守卫用弓箭，黑暗用火把</span></li>
-          <li><i>🏅</i><span><b>完美路线</b>：每座迷宫都藏着一条不用战斗的秘密路线</span></li>
+          <li><i>🏅</i><span><b>完美路线</b>：60 关中的每一关都藏着一条不用战斗的秘密路线</span></li>
           <li><i>✏️</i><span><b>画出自己的迷宫</b>：用手指画路，放上陷阱，用消息发给朋友</span></li>
           <li><i>📴</i><span><b>无需联网，无需注册</b>：横屏竖屏都能玩，支持 8 种语言</span></li>
         </ul>
@@ -672,7 +673,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-vulcao-en"><img src="/media/labirinto-video-vulcao-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>火山</button>
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-criar-en"><img src="/media/labirinto-video-criar-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>画迷宫</button>
         </div>
-        <p class="credito">音乐：“Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+        <p class="credito">音乐：“Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>（有编辑）</p>
       </div>
     </div>
     <div class="wrap shots">
@@ -691,9 +692,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">📝</div><h3>走进画中</h3><p>先在纸上看到迷宫，然后走进去，用手指引导英雄。前面有墙时，手机会振动。</p></article>
         <article class="reveal"><div class="em">🏰</div><h3>五个世界</h3><p>城堡、鬼屋、金字塔、冰雪和火山，每个世界 12 关。从一张纸开始，一直到四张纸相连的巨型迷宫，还有楼层、桥梁和密道。</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>每种危险都需要道具</h3><p>深坑用绳子，龙焰用盾牌，守卫用弓箭，黑暗用火把。没有？那就回头去找。巨石滚来时，快跑！</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>三颗星和一枚奖牌</h3><p>找到出口，一次都不失误，并打破时间目标。每座迷宫还有一条不用战斗的完美路线，走通就能赢得奖牌。</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>三颗星和一枚奖牌</h3><p>找到出口，一次都不失误，并打破时间目标。60 关中的每一关还有一条不用战斗的完美路线，走通就能赢得奖牌。</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>画迷宫，发挑战</h3><p>用手指画路，放上陷阱、宝箱和会说谎的路牌。你得先通关：你的用时，就是收到迷宫的人的目标。</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>随机迷宫</h3><p>每次都不一样，共四种难度。用游戏中找到的金币解锁三位英雄。</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>随机迷宫</h3><p>每次都不一样，共四种难度。用游戏中找到的金币，还能再解锁两位英雄。</p></article>
       </div>
     </div>
   </section>
@@ -705,7 +706,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Labirinto 什么时候推出？</summary><p>即将登陆 App Store 和 Google Play，支持 iPhone、iPad 和 Android。在 Instagram 或 TikTok 关注 @arial.gamer，了解最新消息。</p></details>
         <details><summary>需要联网吗？</summary><p>不需要。游戏可以离线玩，无需注册，也不收集任何数据。你的进度和画出的迷宫只保存在设备上。</p></details>
-        <details><summary>有广告或应用内购买吗？</summary><p>没有。英雄用游戏中找到的金币解锁，从不需要花钱。</p></details>
+        <details><summary>有广告或应用内购买吗？</summary><p>没有。额外的英雄用游戏中找到的金币解锁，从不需要花钱。</p></details>
         <details><summary>怎么挑战朋友？</summary><p>画一座迷宫，自己先通关，再用你喜欢的聊天应用把代码发出去。朋友把代码粘贴到自己的游戏里，尝试打破你的用时。</p></details>
         <details><summary>适合哪些人玩？</summary><p>面向大众玩家。危险场面是卡通风格，没有血腥。年龄分级会在上线时显示在各商店页面。</p></details>
       </div>
@@ -757,7 +758,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/zh/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/zh/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/zh/estilo-moda-arial/"><img src="/media/estilo-3-zh.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
-          <a href="/zh/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" alt="" loading="lazy"><span>Labirinto</span></a>
+          <a href="/zh/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" style="object-position: 50% 20%" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/zh/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/zh/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/zh/acervo/"><img src="/media/acervo-shot-colecao-zh.jpg" alt="" loading="lazy"><span>Acervo</span></a>

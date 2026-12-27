@@ -113,7 +113,7 @@
      "name": "Y a-t-il des pubs ou des achats intégrés ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non. Les héros se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
+      "text": "Non. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent."
      }
     },
     {
@@ -331,6 +331,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .esconde { --c: var(--violet); --c-ink: #15102e; --glow: rgba(180,156,255,.22); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(23,18,54,.6), transparent) }
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
+.labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -647,7 +648,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <ul class="feats">
           <li><i>🏰</i><span><b>60 labyrinthes dans 5 mondes</b> : Château, Hanté, Pyramide, Glace et Volcan</span></li>
           <li><i>🛡️</i><span><b>À chaque danger son objet</b> : une corde pour le trou, un bouclier contre le feu du dragon, un arc pour le gardien et une torche pour le noir</span></li>
-          <li><i>🏅</i><span><b>Le chemin parfait</b> : chaque labyrinthe cache une route secrète qui n’affronte personne</span></li>
+          <li><i>🏅</i><span><b>Le chemin parfait</b> : chacun des 60 niveaux cache une route secrète qui n’affronte personne</span></li>
           <li><i>✏️</i><span><b>Dessine le tien</b> : trace avec le doigt, ajoute des pièges et envoie-le à un ami par message</span></li>
           <li><i>📴</i><span><b>Sans internet et sans inscription</b> : en mode portrait ou paysage, en 8 langues</span></li>
         </ul>
@@ -672,7 +673,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-vulcao-en"><img src="/media/labirinto-video-vulcao-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Volcan</button>
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-criar-en"><img src="/media/labirinto-video-criar-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Dessiner</button>
         </div>
-        <p class="credito">Musique : “Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+        <p class="credito">Musique : “Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modifiées</p>
       </div>
     </div>
     <div class="wrap shots">
@@ -691,9 +692,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">📝</div><h3>Entre dans le dessin</h3><p>D’abord, tu vois le labyrinthe sur le papier. Ensuite, tu marches à l’intérieur en guidant le héros avec le doigt, et le téléphone vibre quand un mur te barre la route.</p></article>
         <article class="reveal"><div class="em">🏰</div><h3>Cinq mondes</h3><p>Château, Hanté, Pyramide, Glace et Volcan, avec 12 niveaux chacun. Tout commence sur une seule feuille et mène aux géants de quatre feuilles collées, avec étages, ponts et passages secrets.</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>À chaque danger son objet</h3><p>Une corde pour le trou, un bouclier contre le feu du dragon, un arc pour le gardien, une torche pour le noir. Il te manque ? Reviens sur tes pas et cherche. Et cours quand la boule géante se met à rouler.</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>Trois étoiles et une médaille</h3><p>Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chaque labyrinthe, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>Trois étoiles et une médaille</h3><p>Trouve la sortie, passe sans perdre un seul essai et bats le temps. Et dans chacun des 60 niveaux, il existe un chemin parfait qui n’affronte personne : c’est lui qui donne la médaille.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Dessine et défie</h3><p>Trace avec le doigt, ajoute des pièges, des coffres et des panneaux menteurs. Tu dois d’abord le réussir : ton temps devient l’objectif de celui qui reçoit le labyrinthe par message.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Labyrinthe surprise</h3><p>Un labyrinthe différent à chaque fois, en quatre difficultés. Les pièces trouvées en jouant débloquent trois héros.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Labyrinthe surprise</h3><p>Un labyrinthe différent à chaque fois, en quatre difficultés. Les pièces trouvées en jouant débloquent deux autres héros.</p></article>
       </div>
     </div>
   </section>
@@ -705,7 +706,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Quand sort Labirinto ?</summary><p>Bientôt sur l’App Store et Google Play, pour iPhone, iPad et Android. Suis @arial.gamer sur Instagram ou TikTok pour les nouvelles.</p></details>
         <details><summary>Faut-il internet ?</summary><p>Non. Le jeu fonctionne sans internet, ne demande pas d’inscription et ne collecte aucune donnée. Ta progression et tes dessins restent uniquement sur ton appareil.</p></details>
-        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. Les héros se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
+        <details><summary>Y a-t-il des pubs ou des achats intégrés ?</summary><p>Non. Les héros supplémentaires se débloquent avec les pièces trouvées en jouant, jamais avec de l’argent.</p></details>
         <details><summary>Comment défier un ami ?</summary><p>Dessine un labyrinthe, réussis-le d’abord et envoie le code avec l’app de messages de ton choix. Ton ami colle le code dans son jeu et essaie de battre ton temps.</p></details>
         <details><summary>À qui s’adresse le jeu ?</summary><p>À tout public. Les dangers sont ceux d’un dessin animé, sans sang. La classification par âge sera indiquée sur la page de chaque boutique, au lancement.</p></details>
       </div>
@@ -757,7 +758,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/fr/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/fr/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/fr/estilo-moda-arial/"><img src="/media/estilo-3-fr.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
-          <a href="/fr/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" alt="" loading="lazy"><span>Labirinto</span></a>
+          <a href="/fr/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" style="object-position: 50% 20%" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/fr/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/fr/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/fr/acervo/"><img src="/media/acervo-shot-colecao-fr.jpg" alt="" loading="lazy"><span>Acervo</span></a>

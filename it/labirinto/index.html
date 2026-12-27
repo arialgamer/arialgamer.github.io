@@ -113,7 +113,7 @@
      "name": "Ci sono pubblicità o acquisti in-app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Gli eroi si sbloccano con le monete trovate giocando, mai con i soldi."
+      "text": "No. Gli eroi extra si sbloccano con le monete trovate giocando, mai con i soldi."
      }
     },
     {
@@ -331,6 +331,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .esconde { --c: var(--violet); --c-ink: #15102e; --glow: rgba(180,156,255,.22); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(23,18,54,.6), transparent) }
 .gol { --c: var(--green); --c-ink: #06301a; --glow: rgba(61,220,132,.18); --gx: 72% }
 .labirinto { --c: #8fb3ff; --c-ink: #0b1a45; --glow: rgba(90,140,255,.24); --gx: 28%; background: linear-gradient(180deg, transparent, rgba(14,28,74,.55), transparent) }
+.labirinto .store.wait svg { filter: grayscale(1) brightness(1.5) }
 .labirinto .shots img[src*="-mundos"], .labirinto .shots img[src*="-criar"] { object-position: top }
 .labirinto .shots figcaption { padding-top: 46px; background: linear-gradient(transparent, rgba(6,12,36,.93) 62%) }
 
@@ -647,7 +648,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <ul class="feats">
           <li><i>🏰</i><span><b>60 labirinti in 5 mondi</b>: Castello, Stregato, Piramide, Ghiaccio e Vulcano</span></li>
           <li><i>🛡️</i><span><b>Ogni pericolo vuole un oggetto</b>: la corda per la buca, lo scudo per il fuoco del drago, l’arco per il guardiano e la torcia per il buio</span></li>
-          <li><i>🏅</i><span><b>Il percorso perfetto</b>: ogni labirinto nasconde una via segreta che non affronta nessuno</span></li>
+          <li><i>🏅</i><span><b>Il percorso perfetto</b>: ognuno dei 60 livelli nasconde una via segreta che non affronta nessuno</span></li>
           <li><i>✏️</i><span><b>Disegna il tuo</b>: traccia con il dito, aggiungi trappole e mandalo a un amico con un messaggio</span></li>
           <li><i>📴</i><span><b>Senza internet e senza registrazione</b>: in verticale o in orizzontale, in 8 lingue</span></li>
         </ul>
@@ -672,7 +673,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-vulcao-en"><img src="/media/labirinto-video-vulcao-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Vulcano</button>
           <button class="clip" type="button" aria-pressed="false" data-src="/media/labirinto-video-criar-en"><img src="/media/labirinto-video-criar-en.jpg" alt="" loading="lazy"><span class="bar"><span></span></span>Disegnare</button>
         </div>
-        <p class="credito">Musica: “Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+        <p class="credito">Musica: “Grim Idol”, “Chase”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modificate</p>
       </div>
     </div>
     <div class="wrap shots">
@@ -691,9 +692,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <article class="reveal"><div class="em">📝</div><h3>Entra nel disegno</h3><p>Prima vedi il labirinto sul foglio. Poi ci cammini dentro, guidando l’eroe con il dito, e il telefono vibra quando c’è un muro davanti.</p></article>
         <article class="reveal"><div class="em">🏰</div><h3>Cinque mondi</h3><p>Castello, Stregato, Piramide, Ghiaccio e Vulcano, con 12 livelli ciascuno. Si parte da un solo foglio e si arriva ai giganti di quattro fogli uniti, con piani, ponti e passaggi segreti.</p></article>
         <article class="reveal"><div class="em">🛡️</div><h3>Ogni pericolo vuole un oggetto</h3><p>La corda per la buca, lo scudo per il fuoco del drago, l’arco per il guardiano, la torcia per il buio. Non ce l’hai? Torna indietro e cerca. E corri quando la palla gigante inizia a rotolare.</p></article>
-        <article class="reveal"><div class="em">⭐</div><h3>Tre stelle e una medaglia</h3><p>Trova l’uscita, arriva senza perdere nemmeno un tentativo e batti il tempo. E in ogni labirinto c’è un percorso perfetto che non affronta nessuno: è quello che vale la medaglia.</p></article>
+        <article class="reveal"><div class="em">⭐</div><h3>Tre stelle e una medaglia</h3><p>Trova l’uscita, arriva senza perdere nemmeno un tentativo e batti il tempo. E in ognuno dei 60 livelli c’è un percorso perfetto che non affronta nessuno: è quello che vale la medaglia.</p></article>
         <article class="reveal"><div class="em">✏️</div><h3>Disegna e sfida</h3><p>Traccia con il dito e aggiungi trappole, forzieri e cartelli bugiardi. Prima devi superarlo tu: il tuo tempo diventa l’obiettivo di chi riceve il labirinto con un messaggio.</p></article>
-        <article class="reveal"><div class="em">🎲</div><h3>Labirinto a sorpresa</h3><p>Un labirinto diverso ogni volta, in quattro difficoltà. Con le monete trovate giocando sblocchi tre eroi.</p></article>
+        <article class="reveal"><div class="em">🎲</div><h3>Labirinto a sorpresa</h3><p>Un labirinto diverso ogni volta, in quattro difficoltà. Con le monete trovate giocando sblocchi altri due eroi.</p></article>
       </div>
     </div>
   </section>
@@ -705,7 +706,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <div class="faq">
         <details><summary>Quando esce Labirinto?</summary><p>Presto sull’App Store e su Google Play, per iPhone, iPad e Android. Segui @arial.gamer su Instagram o TikTok per le novità.</p></details>
         <details><summary>Serve internet?</summary><p>No. Il gioco funziona senza internet, non chiede registrazione e non raccoglie dati. I tuoi progressi e i tuoi disegni restano solo sul dispositivo.</p></details>
-        <details><summary>Ci sono pubblicità o acquisti in-app?</summary><p>No. Gli eroi si sbloccano con le monete trovate giocando, mai con i soldi.</p></details>
+        <details><summary>Ci sono pubblicità o acquisti in-app?</summary><p>No. Gli eroi extra si sbloccano con le monete trovate giocando, mai con i soldi.</p></details>
         <details><summary>Come sfido un amico?</summary><p>Disegna un labirinto, superalo prima tu e manda il codice con l’app di messaggi che preferisci. Il tuo amico incolla il codice nel suo gioco e prova a battere il tuo tempo.</p></details>
         <details><summary>A chi è adatto il gioco?</summary><p>Al pubblico generale. I pericoli sono da cartone animato, senza sangue. La classificazione per età comparirà sulla pagina di ogni store, al lancio.</p></details>
       </div>
@@ -757,7 +758,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
           <a href="/it/gol-de-placa/"><img src="/media/gol-adulta.jpg" alt="" loading="lazy"><span>Gol de Placa</span></a>
           <a href="/it/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/it/estilo-moda-arial/"><img src="/media/estilo-3-it.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
-          <a href="/it/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" alt="" loading="lazy"><span>Labirinto</span></a>
+          <a href="/it/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" style="object-position: 50% 20%" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/it/esconde-esconde/"><img src="/media/esconde-geleira.jpg" alt="" loading="lazy"><span>Esconde-Esconde</span></a>
           <a href="/it/gelada/"><img src="/media/gelada-cuba-libre.jpg" alt="" loading="lazy"><span>Gelada</span></a>
           <a href="/it/acervo/"><img src="/media/acervo-shot-colecao-it.jpg" alt="" loading="lazy"><span>Acervo</span></a>
