@@ -17,8 +17,8 @@
 import html, json, os, re, sys, zipfile
 
 PRECO = 'R$ 4,90'                     # decisão do dono em 27/12/2026; o preço aparece mesmo antes das lojas
-LOJAS = {'apple': None, 'play': None}  # quando sair: {'apple': 'id1234567890', 'play': 'com.arial.labirinto'}
-DATA = '2026-12-27'                   # lastmod do sitemap e data do kit de imprensa
+LOJAS = {'apple': None, 'play': 'com.arial.labirinto'}  # quando sair: {'apple': 'id1234567890', 'play': 'com.arial.labirinto'}
+DATA = '2026-12-28'                   # lastmod do sitemap e data do kit de imprensa
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = 'https://arialgamer.com.br/'
