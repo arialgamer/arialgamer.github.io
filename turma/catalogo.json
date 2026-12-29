@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 7,
  "games": [
   {
    "id": "gol",
@@ -83,7 +83,7 @@
     "fr": "Pilotez votre vaisseau, esquivez et tirez dans l'espace.",
     "it": "Pilota la tua nave, schiva e spara nello spazio.",
     "zh": "驾驶飞船，在太空中闪避和射击。",
-    "ja": "宇宙船を操縦して、よけて、撃ちまくろう。"
+    "ja": "宇宙船を操縦して、よけて、どんどん撃とう。"
    }
   },
   {
@@ -147,6 +147,88 @@
     "it": "Organizza tutte le tue collezioni in un unico posto.",
     "zh": "把你所有的收藏整理在一个地方。",
     "ja": "すべてのコレクションをひとつの場所で管理。"
+   }
+  }
+ ],
+ "extras": [
+  {
+   "id": "estilo",
+   "name": "Estilo e Moda Arial",
+   "icon": "estilo.webp",
+   "apple": "6850714383",
+   "play": "com.arial.estilo",
+   "state": {
+    "ios": "chegando",
+    "android": "na_loja"
+   },
+   "pitch": {
+    "pt": "Vista o modelo para 50 ocasiões e desfile diante da plateia.",
+    "en": "Dress the model for 50 occasions and walk the runway.",
+    "es": "Viste al modelo para 50 ocasiones y desfila ante el público.",
+    "de": "Kleide das Model für 50 Anlässe ein und lauf über den Laufsteg.",
+    "fr": "Habille le modèle pour 50 occasions et défile devant le public.",
+    "it": "Vesti il modello per 50 occasioni e sfila davanti al pubblico.",
+    "zh": "为 50 种场合搭配服装，登上 T 台走秀。",
+    "ja": "50の場面に合わせてコーデして、ショーに出よう。"
+   },
+   "names": {
+    "pt": "Estilo e Moda Arial",
+    "en": "Style and Fashion Arial",
+    "es": "Estilo y Moda Arial",
+    "de": "Stil und Mode Arial",
+    "fr": "Style et Mode Arial",
+    "it": "Stile e Moda Arial",
+    "zh": "Arial 时尚造型",
+    "ja": "Arial スタイル&ファッション"
+   },
+   "isNew": true
+  },
+  {
+   "id": "labirinto",
+   "name": "Labirinto",
+   "icon": "labirinto.webp",
+   "apple": null,
+   "play": "com.arial.labirinto",
+   "state": {
+    "ios": "chegando",
+    "android": "na_loja"
+   },
+   "pitch": {
+    "pt": "O labirinto do caderno vira uma aventura em 3D, com chaves, portas e dragões.",
+    "en": "Your notebook maze becomes a 3D adventure with keys, doors and dragons.",
+    "es": "El laberinto del cuaderno se vuelve una aventura en 3D, con llaves, puertas y dragones.",
+    "de": "Das Labyrinth aus dem Schulheft wird zum 3D-Abenteuer mit Schlüsseln, Türen und Drachen.",
+    "fr": "Le labyrinthe du cahier devient une aventure en 3D, avec des clés, des portes et des dragons.",
+    "it": "Il labirinto del quaderno diventa un'avventura in 3D, con chiavi, porte e draghi.",
+    "zh": "本子上的迷宫变成 3D 冒险，有钥匙、大门和巨龙。",
+    "ja": "ノートの迷路が3Dの冒険に。鍵や扉、ドラゴンも登場。"
+   },
+   "isNew": true
+  },
+  {
+   "id": "deicida",
+   "name": "Deicida",
+   "icon": "deicida.webp",
+   "apple": "6835123729",
+   "play": "com.arial.deicida",
+   "state": {
+    "ios": "na_loja",
+    "android": "na_loja"
+   },
+   "pitch": {
+    "pt": "Uma aventura em 3D por 11 mitologias, do Egito à Grécia.",
+    "en": "A 3D adventure through 11 mythologies, from Egypt to Greece.",
+    "es": "Una aventura en 3D por 11 mitologías, de Egipto a Grecia.",
+    "de": "Ein 3D-Abenteuer durch 11 Mythologien, von Ägypten bis Griechenland.",
+    "fr": "Une aventure en 3D à travers 11 mythologies, de l'Égypte à la Grèce.",
+    "it": "Un'avventura in 3D tra 11 mitologie, dall'Egitto alla Grecia.",
+    "zh": "穿越 11 个神话世界的 3D 冒险，从埃及到希腊。",
+    "ja": "エジプトからギリシャまで、11の神話をめぐる3Dアドベンチャー。"
+   },
+   "adult": true,
+   "age": {
+    "ios": "12+",
+    "android": "14+"
    }
   }
  ]
