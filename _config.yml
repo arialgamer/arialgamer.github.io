@@ -1,0 +1,2 @@
+# publica a pasta do link do desafio (o GitHub Pages esconde pastas que começam com ponto); as pastas com _ continuam escondidas
+include: [".well-known"]

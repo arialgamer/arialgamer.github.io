@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.arial.labirinto",
+      "sha256_cert_fingerprints": [
+        "C6:03:1E:38:DC:E3:32:08:B0:59:04:51:0C:8F:B8:A1:11:9E:3E:B5:30:48:1D:96:3F:43:92:17:BB:F8:57:44"
+      ]
+    }
+  }
+]
