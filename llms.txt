@@ -3,10 +3,10 @@
 > Arial Gamer is an independent mobile game studio from Brazil. Short, joyful games for iPhone and Android, with no ads, no sign-up and no data collection, in 8 languages (English, Portuguese, Spanish, German, French, Italian, Japanese and Chinese). Website: https://arialgamer.com.br/
 
 ## Games
+- [Deicida](https://arialgamer.com.br/en/deicida/): cinematic hack and slash, a mortal against the gods of 11 mythologies (110 levels). Free prologue and first battle; full game US$ 2.99 (R$ 14,90), one-time purchase, no ads.
 - [Labirinto](https://arialgamer.com.br/en/labirinto/): a notebook maze turned into a dungeon: 84 levels in 7 worlds with dragons, secret passages and a giant ball, a character creator (body, skin tone and hair), a daily maze, plus a maze maker to challenge friends with a link. Paid, one-time, no ads, works offline. On Google Play for Android; coming soon to the App Store.
 - [Estilo e Moda Arial](https://arialgamer.com.br/en/estilo-moda-arial/): fashion, makeup and runway game for kids aged 3 to 10, with the score spoken by three judges. No ads. On Google Play for Android; coming soon to the App Store.
 - [Golaço Total](https://arialgamer.com.br/en/golaco/): 5-a-side futsal and beach football with real controls (pass, charged shot, dribble, slide tackle), national-team tournament and 2 players on one phone. On the App Store and Google Play, for iPhone, iPad and Android (paid, no in-app purchases).
-- [Deicida](https://arialgamer.com.br/en/deicida/): cinematic hack and slash, a mortal against the gods of 11 mythologies (110 levels). Free prologue and first battle; full game US$ 2.99 (R$ 14,90), one-time purchase, no ads.
 - [Vôlei Total](https://arialgamer.com.br/en/volei-total/): arcade volleyball, 6v6 indoor and 2v2 beach, Super Spike, 2 players on one phone. iPhone and Android.
 - [Xodó](https://arialgamer.com.br/en/xodo/): 90s keychain virtual pet with Brazilian animals (capybara, tamarin, armadillo). It never dies. iPhone and Android.
 - [Rota Estelar](https://arialgamer.com.br/en/rota-estelar/): family space shooter through 31 real planets, giant bosses and 10 ships. iPhone and Android.
@@ -22,5 +22,5 @@
 ## More
 - [Press kit](https://arialgamer.com.br/press/): facts, logos, icons, screenshots and gameplay videos.
 - [Download page](https://arialgamer.com.br/baixar/): App Store and Google Play links for every game.
-- Social: TikTok and Instagram @arial.gamer, YouTube @arialgamer, Reddit u/ArialGamer (https://www.reddit.com/user/ArialGamer/).
+- Social: YouTube @arialgamer, TikTok and Instagram @arial.gamer, Reddit u/ArialGamer (https://www.reddit.com/user/ArialGamer/).
 - Contact: arial83gamer@gmail.com

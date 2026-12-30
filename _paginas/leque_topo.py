@@ -1,130 +1,47 @@
-# Leque de celulares do topo com 9 jogos (Turma Arial à esquerda, Deicida no meio, Golaço Total logo à direita),
-# nos 8 idiomas. Pode rodar mais de uma vez.   python _paginas/leque_topo.py
-import os, re
-
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARQS = ["index.html"] + [f"{l}/index.html" for l in ("en", "es", "de", "fr", "it", "ja", "zh")]
-ROTULO = {"index.html": "Vídeos dos nove jogos", "en": "Videos of the nine games", "es": "Videos de los nueve juegos",
-          "de": "Videos der neun Spiele", "fr": "Vidéos des neuf jeux", "it": "Video dei nove giochi",
-          "ja": "9つのゲームの動画", "zh": "九款游戏的视频"}
-
-# (deslocamento %, giro, descida px, escala) do meio para fora; o lado direito é o espelho
-POS = [(0, 0, -14, 1), (50, 6, 22, .88), (94, 12, 60, .76), (132, 17, 100, .66), (164, 22, 142, .56)]
-HOVER = [(0, 0, -14, 1), (56, 8, 16, .88), (102, 14, 54, .76), (142, 19, 94, .66), (176, 24, 136, .56)]
-CEL = [(0, 0, -14, 1), (42, 5, 14, .85), (76, 10, 36, .72), (104, 15, 58, .62), (128, 19, 80, .54)]
-Z = [9, 7, 5, 3, 1]
-
-
-def regras(tab, hover=False, sel=".fan"):
-    out = []
-    for i in range(1, 10):
-        d = i - 5
-        x, r, y, s = tab[abs(d)]
-        sx = "-" if d < 0 else ""
-        if d == 0:
-            t = f"translateY({y}px)"
-        else:
-            t = f"translateX({sx}{x}%) rotate({sx}{r}deg) translateY({y}px) scale({s})"
-        z = "" if hover else f"; z-index: {Z[abs(d)] - (1 if d > 0 and d != 0 else 0)}"
-        if hover and d == 0:
-            continue
-        out.append(f"{sel}{':hover' if hover else ''} .phone:nth-child({i}) {{ transform: {t}{z} }}")
-    return out
-
-
-def css_novo():
-    linhas = regras(POS) + regras(HOVER, hover=True)
-    cel = " ".join(r.replace(".fan .phone", ".fan .phone") for r in regras(CEL))
-    linhas.append("@media (max-width: 480px) { .fan .phone { width: 120px } " + re.sub(r"; z-index: \d+", "", cel) + " }")
-    linhas.append(".fan .screen img { width: 100%; height: 100%; object-fit: cover; display: block }")
-    return "\n".join(linhas)
-
-
-def main():
-    for rel in ARQS:
-        p = os.path.join(RAIZ, rel)
-        s = open(p, encoding="utf-8", newline="").read()
-        if "media/golaco-topo.jpg" in s:
-            print(rel, "já estava")
-            continue
-        nl = "\r\n" if "\r\n" in s else "\n"
-        a = s.index(".fan .phone:nth-child(1) { transform: translateX(-146%)")
-        b = s.index(nl, s.index(".fan .phone:nth-child(7) { transform: translateX(118%)"))
-        s = s[:a] + css_novo().replace("\n", nl) + s[b:]
-        f0 = s.index('<div class="fan"')
-        # celulares: Turma Arial no começo e Golaço Total logo depois do Deicida
-        m = re.compile(r'(<div class="fan" aria-label=")[^"]*(">\r?\n)([ \t]*)').search(s, f0)
-        ind = m.group(3)
-        lang = rel.split("/")[0] if "/" in rel else "index.html"
-        pre = "" if rel == "index.html" else "/"
-        turma = f'<div class="phone"><div class="screen"><img src="{pre}media/turma-topo.jpg" alt="Turma Arial" loading="lazy" width="540" height="1170"></div></div>{nl}{ind}'
-        s = s[:m.start()] + m.group(1) + ROTULO[lang] + m.group(2) + ind + turma + s[m.end():]
-        d = s.index("deicida-chamada.mp4", f0)
-        fim = s.index("</div></div>" + nl, d) + len("</div></div>" + nl)
-        golaco = f'{ind}<div class="phone"><div class="screen"><img src="{pre}media/golaco-topo.jpg" alt="Golaço Total" loading="lazy" width="540" height="1170"></div></div>{nl}'
-        s = s[:fim] + golaco + s[fim:]
-        open(p, "w", encoding="utf-8", newline="").write(s)
-        print(rel, "ok")
-
-
-if __name__ == "__main__":
-    main()
-
-
-# ---------- 2ª versão (27/11): sem o leque inteiro abrir no mouse; o jogo sob o mouse vem para a frente ----------
-DESTAQUE = """/* fan-destaque: o celular sob o mouse vem para a frente, com o nome do jogo; os outros escurecem */
-@media (min-width: 961px) { .fan { left: 56px } }
-.fan .phone { cursor: pointer; transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s }
-.fan .phone .screen { transition: box-shadow .3s }
-.fan:hover .phone:not(:hover) { filter: brightness(.5) saturate(.7) }
-.fan .phone:hover { z-index: 30 !important }
-.fan .phone:hover .screen { box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgba(255,210,63,.35) }
-.fan .phone::after { content: attr(data-nome); position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%); white-space: nowrap; padding: 6px 14px; border-radius: 999px; background: var(--gold); color: #1b1300; font-weight: 800; font-size: 15px; opacity: 0; transition: opacity .25s; pointer-events: none }
-.fan .phone:hover::after { opacity: 1 }
-@media (hover: none) { .fan:hover .phone:not(:hover) { filter: none } }
-"""
-JS = """
-// Leque do topo: o jogo sob o mouse vem para a frente e o vídeo dele recomeça
-document.querySelectorAll('.fan .phone').forEach((p) => {
-  const m = p.querySelector('video, img'); if (!m) return;
-  p.dataset.nome = (m.getAttribute('aria-label') || m.getAttribute('alt') || '').split(':')[0].trim();
-  p.addEventListener('mouseenter', () => { const v = p.querySelector('video'); if (v && !reduce) { v.preload = 'auto'; v.currentTime = 0; v.play().catch(() => {}); } });
-});
-"""
-
-
-def hover_rules():
-    out = []
-    for i in range(1, 10):
-        d = i - 5
-        x, r, y, s = POS[abs(d)]
-        sx = "-" if d < 0 else ""
-        # vem para a frente: menos giro, sobe e cresce, sem sair do lugar
-        t = (f"translateX({sx}{x}%) rotate({sx}{round(r * .3, 1)}deg) translateY({y - 46}px) scale({min(1.06, round(s + .24, 2))})"
-             if d else "translateY(-34px) scale(1.04)")
-        out.append(f".fan .phone:nth-child({i}):hover {{ transform: {t} }}")
-    return out
-
-
-def destaque():
-    for rel in ARQS:
-        p = os.path.join(RAIZ, rel)
-        s = open(p, encoding="utf-8", newline="").read()
-        if "fan-destaque" in s:
-            print(rel, "destaque já estava")
-            continue
-        nl = "\r\n" if "\r\n" in s else "\n"
-        # tira todas as regras antigas de ".fan:hover .phone:nth-child(n)" (inclusive as do leque de 5, que puxavam o Deicida para a direita)
-        s = re.sub(r"\.fan:hover \.phone:nth-child\(\d\) \{[^}]*\}[ \t]*(\r?\n)?", "", s)
-        css = (DESTAQUE + "\n".join(hover_rules()) + "\n").replace("\n", nl)
-        i = s.index("</style>")
-        s = s[:i] + css + s[i:]
-        j = s.index("document.querySelectorAll('video[data-auto]')")
-        j = s.index(nl, j) + len(nl)
-        s = s[:j] + JS.replace("\n", nl) + s[j:]
-        open(p, "w", encoding="utf-8", newline="").write(s)
-        print(rel, "destaque ok")
-
-
-if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "destaque":
-    destaque()
+# Leque de celulares do topo da página inicial, nos 8 idiomas: TODOS os jogos, com o Deicida no meio e os mais novos junto dele
+# (direita e esquerda se alternam: 1º à direita, 2º à esquerda...). A ordem vem de confere_ordem.py. Pode rodar mais de uma vez.
+#   python _paginas/leque_topo.py
+# Jogo novo: pôr em ORDEM (confere_ordem.py), acrescentar a linha dele em NOVO e trocar o número em ROTULO.
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from confere_ordem import IDI, NOMES, ORDEM
+ROTULO = {'': 'Vídeos de onze jogos', 'en/': 'Videos of eleven games', 'es/': 'Videos de once juegos', 'fr/': 'Vidéos de onze jeux', 'de/': 'Videos von elf Spielen',
+          'it/': 'Video di undici giochi', 'ja/': '11のゲームの動画', 'zh/': '十一款游戏的视频'}
+FRASE = {'': 'crie o modelo e desfile', 'en/': 'create the model and walk the runway', 'es/': 'crea tu modelo y desfila', 'fr/': 'crée le mannequin et défile', 'de/': 'Model gestalten und über den Laufsteg gehen',
+         'it/': 'crea la modella e sfila', 'ja/': 'モデルを作ってランウェイへ', 'zh/': '打造模特，走上 T 台'}
+NOVO = {'estilo-moda-arial': lambda i: ('estilo-topo' + ('' if not i else '-en'), 'estilo-desfile' + ('' if not i else '-en'), 'Estilo e Moda Arial: ' + FRASE[i])}
+assert len(ORDEM) == 11
+LUGAR = [None] * 11; LUGAR[5] = 'deicida'
+for k, j in enumerate(ORDEM[1:]): LUGAR[5 + (k // 2 + 1) * (1 if k % 2 == 0 else -1)] = j
+# do meio para fora: (lado %, giro, descida px, escala); o outro lado é o espelho
+TELA = [(0, 0, -14, 1), (46, 5.5, 20, .9), (84, 10, 50, .8), (116, 14, 81, .71), (142, 18, 112, .63), (164, 22, 142, .56)]
+CIMA = [(0, 0, -34, 1.04), (46, 1.65, -26, 1.06), (84, 3, 4, 1.04), (116, 4.2, 35, .95), (142, 5.4, 66, .87), (164, 6.6, 96, .8)]
+CEL = [(0, 0, -14, 1), (38, 4.5, 13, .87), (69, 9, 30, .77), (93, 12.5, 47, .68), (112, 16, 64, .6), (128, 19, 80, .54)]
+# Nas telas de notebook e tablet, o leque encolhe e anda para a esquerda, para nenhum celular passar da borda da tela
+CABE = '/* leque inteiro na tela */ ' + ' '.join(f'@media ({q}) {{ .fan {{ scale: {e}; translate: {x}px }} }}' for q, e, x in [
+    ('min-width: 1366px) and (max-width: 1535px', .87, -34), ('min-width: 1261px) and (max-width: 1365px', .8, -52), ('min-width: 1100px) and (max-width: 1260px', .7, -70), ('min-width: 961px) and (max-width: 1099px', .6, -70), ('max-width: 372px', .86, 0)])
+def regras(tab, hover=False):
+    r = []
+    for n in range(11):
+        d = n - 5; x, g, y, s = tab[abs(d)]; m = '-' if d < 0 else ''
+        t = f'translateX({m}{x}%) rotate({m}{g}deg) translateY({y}px) scale({s})' if d else f'translateY({y}px)' + (f' scale({s})' if s != 1 else '')
+        z = '' if hover or tab is CEL else f'; z-index: {10 - 2 * abs(d) + (1 if d > 0 else 0)}'
+        r.append(f'.fan .phone:nth-child({n + 1}){":hover" if hover else ""} {{ transform: {t}{z} }}')
+    return r
+for i in IDI:
+    p = i + 'index.html'; s = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
+    a = s.index('<div class="fan"'); b = s.index('</div>', s.rindex('<div class="phone"', a, s.index('</section>', a))); ini = s.rindex('\n', 0, a) + 1
+    linhas = re.findall(r'[ \t]*<div class="phone">.*?</video></div></div>', s[a:s.index('</section>', a)]); rec = re.match(r'[ \t]*', linhas[0]).group(0); por = {}
+    for l in linhas:
+        j = next(j for j, n in NOMES.items() if f'aria-label="{n}' in l); por[j] = l
+    for j, f in NOVO.items():
+        poster, video, rot = f(i); por[j] = f'{rec}<div class="phone"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="/media/{poster}.jpg" aria-label="{rot}"><source src="/media/topo/{video}.mp4" type="video/mp4"></video></div></div>'
+        for m in (f'media/{poster}.jpg', f'media/topo/{video}.mp4'): assert os.path.exists(m), m
+    fim = s.index(linhas[-1], a) + len(linhas[-1]); s = s[:a] + f'<div class="fan" aria-label="{ROTULO[i]}">' + nl + nl.join(por[j] for j in LUGAR) + s[fim:]
+    # estilos: troca o bloco inteiro de posições e o de "mouse em cima"
+    bloco = re.search(r'(?:\.fan \.phone:nth-child\(\d+\) \{ transform: translateX\(-164%\)[^\n]*\n)(?:\.fan \.phone:nth-child\(\d+\) \{[^\n]*\n)+@media \(max-width: 480px\) \{ \.fan \.phone \{ width: 120px \}[^\n]*\n', s); assert bloco, p
+    s = s[:bloco.start()] + nl.join(regras(TELA)) + nl + '@media (max-width: 480px) { .fan .phone { width: 120px } ' + ' '.join(regras(CEL)) + ' }' + nl + s[bloco.end():]
+    s = re.sub(r'/\* leque inteiro na tela \*/[^\n]*\n', '', s).replace('.fan .screen img {', CABE + nl + '.fan .screen img {', 1); assert s.count(CABE) == 1, p
+    bloco = re.search(r'(?:\.fan \.phone:nth-child\(\d+\):hover \{[^\n]*\n)+', s); assert bloco, p; s = s[:bloco.start()] + nl.join(regras(CIMA, True)) + nl + s[bloco.end():]
+    open(p, 'w', encoding='utf-8', newline='').write(s)
+print('leque:', ' '.join(j.split('-')[0] for j in LUGAR))

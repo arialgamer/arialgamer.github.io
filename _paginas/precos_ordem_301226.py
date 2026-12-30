@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 DIA, VER = sys.argv[1], '--ver' in sys.argv
 assert re.fullmatch(r'\d{4}-\d\d-\d\d', DIA)
 # Estreia na primeira loja: Labirinto 28/12, Estilo 23/12, Golaço 28/11, Deicida 25/11, Vôlei e Xodó 20/11, Rota 15/11, Gol 22/10, Esconde 10/10, Gelada 09/10
-ORDEM = ['labirinto', 'estilo-moda-arial', 'golaco', 'deicida', 'volei-total', 'xodo', 'rota-estelar', 'gol-de-placa', 'esconde-esconde', 'gelada', 'turma']
+from confere_ordem import ORDEM  # a ordem mora num lugar só (regra do dono: Deicida primeiro, depois do mais novo ao mais antigo, Turma por último)
 IDI = ['', 'en/', 'es/', 'fr/', 'de/', 'it/', 'ja/', 'zh/']
 ler = lambda p: open(p, encoding='utf-8', newline='').read()
 arquivos = [f for f in subprocess.run(['git', 'ls-files', '*.html', 'llms.txt'], capture_output=True, text=True).stdout.split('\n') if f and not f.startswith(('_paginas', 'divulgacao'))]

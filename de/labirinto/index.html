@@ -36,17 +36,17 @@
    "url": "https://arialgamer.com.br/",
    "logo": "https://arialgamer.com.br/logo-1080.jpg",
    "sameAs": [
+    "https://www.youtube.com/@arialgamer",
     "https://www.tiktok.com/@arial.gamer",
     "https://www.instagram.com/arial.gamer/",
-    "https://www.youtube.com/@arialgamer",
     "https://play.google.com/store/apps/dev?id=7102410817973589199",
     "https://apps.apple.com/br/developer/renato-nogueira/id6819882965",
-    "https://bsky.app/profile/arialgamer.bsky.social",
-    "https://x.com/arialgamerBR",
     "https://www.facebook.com/profile.php?id=61596603222660",
     "https://www.pinterest.com/arialgamerbr/",
-    "https://arialgamer.itch.io/",
-    "https://www.reddit.com/user/ArialGamer/"
+    "https://x.com/arialgamerBR",
+    "https://www.reddit.com/user/ArialGamer/",
+    "https://bsky.app/profile/arialgamer.bsky.social",
+    "https://arialgamer.itch.io/"
    ]
   },
   {
@@ -112,7 +112,7 @@
      "name": "Wo kann ich Labirinto herunterladen?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Jetzt bei Google Play für Android; bald im App Store für iPhone und iPad. Folge @arial.gamer auf Instagram oder TikTok, um nichts zu verpassen."
+      "text": "Jetzt bei Google Play für Android; bald im App Store für iPhone und iPad. Folge @arial.gamer auf TikTok oder Instagram, um nichts zu verpassen."
      }
     },
     {
@@ -441,10 +441,10 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .ig-round { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7); transition: transform .2s }
 .ig-round:hover { transform: translateY(-1px) }
 .ig-round svg { width: 20px; height: 20px }
-.yt-round, .nav .yt-round { margin-left: 0; background: #ff0033 }
+.yt-round { background: #ff0033 } .nav .pill + .ig-round { margin-left: 0 }
 .ig-round { flex-shrink: 0 }
 @media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
-.nav ul + .ig-round { margin-left: 0 }
+@media (min-width: 1261px) { .nav ul + .ig-round { margin-left: 0 } }
 .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
 .grid6 a { position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 14; border: 1px solid var(--line) }
 .grid6 img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
@@ -578,7 +578,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (prefers-reduced-motion: reduce) { .noads, .luz { animation: none } }
 @media (max-width: 560px) { .grid6 { grid-template-columns: repeat(2, 1fr) !important } .grid6 a { aspect-ratio: 4 / 3 } }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
-.nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } @media (max-width: 340px) { .nav .yt-round { display: none } } .nav.aberto .visitas { visibility: hidden }
+.nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } .nav.aberto .visitas { visibility: hidden }
 /* Finanças no site: 11 fotos no "Siga" (6 por linha, a última linha no meio e a letra um pouco menor para os nomes caberem) e dois apps seguidos no menu */
 .grid6 { display: flex; flex-wrap: wrap; justify-content: center }
 .grid6 a { flex: 0 0 calc((100% - 48px) / 5) }
@@ -625,10 +625,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
   <div class="wrap">
     <a class="brand" href="/de/"><img src="/logo.png" alt="" width="38" height="38">Arial Gamer</a>
     <ul id="nav-menu">
+      <li><a href="/de/deicida/">Deicida</a></li>
       <li><a href="/de/labirinto/" aria-current="page">Labirinto</a></li>
       <li><a href="/de/estilo-moda-arial/">Estilo e Moda Arial</a></li>
       <li><a href="/de/golaco/">Golaço Total</a></li>
-      <li><a href="/de/deicida/">Deicida</a></li>
       <li><a href="/de/volei-total/">Vôlei Total</a></li>
       <li><a href="/de/xodo/">Xodó</a></li>
       <li><a href="/de/rota-estelar/">Rota Estelar</a></li>
@@ -640,9 +640,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li class="app"><a href="/de/financas/">Finanças</a></li>
       <li><a href="#siga">Netzwerke</a></li>
     </ul>
-    <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
     <a class="ig-round yt-round" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener" aria-label="YouTube @arialgamer"><svg><use href="#i-yt"/></svg></a>
     <a class="pill" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Folgen</a>
+    <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen" data-fechar="Menü schließen"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
@@ -733,7 +733,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <h2>Häufige Fragen</h2>
       <p class="sub">Was am häufigsten zu Labirinto gefragt wird.</p>
       <div class="faq">
-        <details><summary>Wo kann ich Labirinto herunterladen?</summary><p>Jetzt bei Google Play für Android; bald im App Store für iPhone und iPad. Folge @arial.gamer auf Instagram oder TikTok, um nichts zu verpassen.</p></details>
+        <details><summary>Wo kann ich Labirinto herunterladen?</summary><p>Jetzt bei Google Play für Android; bald im App Store für iPhone und iPad. Folge @arial.gamer auf TikTok oder Instagram, um nichts zu verpassen.</p></details>
         <details><summary>Brauche ich Internet?</summary><p>Nein. Das Spiel läuft offline, braucht keine Anmeldung und sammelt keine Daten. Dein Fortschritt und deine Zeichnungen bleiben nur auf deinem Gerät. Sogar das Tageslabyrinth steckt schon im Spiel.</p></details>
         <details><summary>Gibt es Werbung oder In-App-Käufe?</summary><p>Nein. Es ist ein Einmalkauf und du bekommst das ganze Spiel. Die zusätzlichen Outfits schaltest du mit den Münzen frei, die du beim Spielen findest, nie mit Geld.</p></details>
         <details><summary>Wie fordere ich einen Freund heraus?</summary><p>Zeichne ein Labyrinth, schaffe es zuerst selbst und schick den Link mit der Nachrichten-App deiner Wahl. Wer ihn bekommt, tippt darauf, öffnet das Labyrinth im Spiel und versucht, deine Zeit zu unterbieten. Öffnet sich der Link nicht, kopiere die Nachricht und füge sie im Spiel unter „Herausforderung“ ein.</p></details>
@@ -747,9 +747,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <h2>Mehr Spiele und Apps von Arial Gamer</h2>
       <p class="sub">Ohne Werbung, in 8 Sprachen.</p>
       <div class="others">
+        <a href="/de/deicida/"><img src="/deicida.png" alt="" width="72" height="72"><span><b>Deicida</b>Kostenlos für iPhone und Android · Ein Sterblicher gegen die Götter von 11 Mythologien, in epischen Kämpfen ⚔️☀️</span></a>
         <a href="/de/estilo-moda-arial/"><img src="/estilo.png" alt="" width="72" height="72"><span><b>Estilo e Moda Arial</b>Jetzt für Android · Mode, Make-up und Laufsteg für Kinder, mit gesprochener Note der Jury 👗💄</span></a>
         <a href="/de/golaco/"><img src="/golaco.png" alt="" width="72" height="72"><span><b>Golaço Total</b>Jetzt für iPhone und Android · Futsal 5 gegen 5 in der Halle und im Sand, mit echter Steuerung ⚽🔥</span></a>
-        <a href="/de/deicida/"><img src="/deicida.png" alt="" width="72" height="72"><span><b>Deicida</b>Kostenlos für iPhone und Android · Ein Sterblicher gegen die Götter von 11 Mythologien, in epischen Kämpfen ⚔️☀️</span></a>
         <a href="/de/volei-total/"><img src="/volei.png" alt="" width="72" height="72"><span><b>Vôlei Total</b>Jetzt für iPhone und Android · Arcade-Volleyball: 6:6 in der Halle und 2:2 am Strand 🏐🔥</span></a>
         <a href="/de/xodo/"><img src="/xodo.png" alt="" width="72" height="72"><span><b>Xodó</b>Jetzt für iPhone und Android · Das Schlüsselanhänger-Haustier der 90er ist zurück, mit Tieren aus Brasilien 🥚🦫</span></a>
         <a href="/de/rota-estelar/"><img src="/rota.png" alt="" width="72" height="72"><span><b>Rota Estelar</b>Jetzt für iPhone und Android · Flieg mit deinem Raumschiff von der Erde zum fernsten je entdeckten Planeten 🚀👾</span></a>
@@ -770,19 +770,19 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <div>
           <p class="eyebrow">Soziale Netzwerke</p>
           <h2>Folge Arial Gamer</h2>
-          <p>Challenges, Neuigkeiten und Blicke hinter die Kulissen auf TikTok, Instagram und YouTube. Hast du gefunden, wo wir uns versteckt haben? Schreib es in die Kommentare.</p>
+          <p>Challenges, Neuigkeiten und Blicke hinter die Kulissen auf YouTube, TikTok und Instagram. Hast du gefunden, wo wir uns versteckt haben? Schreib es in die Kommentare.</p>
           <div class="acts">
+            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <a class="btn tt" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok @arial.gamer</a>
             <a class="btn ig" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram @arial.gamer</a>
-            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <button class="btn ghost" type="button" id="share"><svg><use href="#i-share"/></svg>Dieses Spiel teilen</button>
           </div>
         </div>
         <div class="grid6">
+          <a href="/de/deicida/"><img src="/media/deicida-chamada.jpg" alt="" loading="lazy"><span>Deicida</span></a>
           <a href="/de/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" style="object-position: 50% 20%" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/de/estilo-moda-arial/"><img src="/media/estilo-3-de.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
           <a href="/de/golaco/"><img src="/media/golaco-quadra.jpg" alt="" loading="lazy"><span>Golaço Total</span></a>
-          <a href="/de/deicida/"><img src="/media/deicida-chamada.jpg" alt="" loading="lazy"><span>Deicida</span></a>
           <a href="/de/volei-total/"><img src="/media/volei-topo.jpg" alt="" loading="lazy"><span>Vôlei Total</span></a>
           <a href="/de/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/de/rota-estelar/"><img src="/media/rota-nave-centro.jpg" alt="" loading="lazy"><span>Rota Estelar</span></a>
@@ -862,24 +862,24 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fredes">
       <p class="ftit">Soziale Netzwerke</p>
       <nav aria-label="Soziale Netzwerke">
+        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
         <a href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
         <a href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
-        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
-        <a href="https://bsky.app/profile/arialgamer.bsky.social" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bsky"/></svg><span>Bluesky</span></a>
-        <a href="https://x.com/arialgamerBR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a href="https://www.facebook.com/profile.php?id=61596603222660" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook</span></a>
         <a href="https://www.pinterest.com/arialgamerbr/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Pinterest</span></a>
-        <a href="https://arialgamer.itch.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span>itch.io</span></a>
+        <a href="https://x.com/arialgamerBR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a href="https://www.reddit.com/user/ArialGamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-reddit"/></svg><span>Reddit</span></a>
+        <a href="https://bsky.app/profile/arialgamer.bsky.social" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bsky"/></svg><span>Bluesky</span></a>
+        <a href="https://arialgamer.itch.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span>itch.io</span></a>
       </nav>
     </div>
     <div class="fjogos">
       <p class="ftit">Spiele und Apps</p>
       <nav aria-label="Spiele und Apps">
+        <a href="/de/deicida/">Deicida</a>
         <a href="/de/labirinto/">Labirinto</a>
         <a href="/de/estilo-moda-arial/">Estilo e Moda Arial</a>
         <a href="/de/golaco/">Golaço Total</a>
-        <a href="/de/deicida/">Deicida</a>
         <a href="/de/volei-total/">Vôlei Total</a>
         <a href="/de/xodo/">Xodó</a>
         <a href="/de/rota-estelar/">Rota Estelar</a>
@@ -894,17 +894,17 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fpriv">
       <p class="ftit">Datenschutz</p>
       <nav aria-label="Datenschutz">
-        <a href="/turma-privacidade/#de">Datenschutz Turma Arial</a>
         <a href="/deicida-privacidade/#de">Datenschutz Deicida</a>
-        <a href="/golaco-privacidade/#de">Datenschutz Golaço Total</a>
-        <a href="/rota-estelar-privacidade/#de">Datenschutz Rota Estelar</a>
-        <a href="/volei-privacidade/#de">Datenschutz Vôlei Total</a>
-        <a href="/gol-privacidade/#de">Datenschutz Gol de Placa</a>
-        <a href="/xodo-privacidade/#de">Datenschutz Xodó</a>
-        <a href="/estilo-privacidade/#en">Datenschutz Estilo e Moda Arial</a>
         <a href="/labirinto-privacidade/#de">Datenschutz Labirinto</a>
+        <a href="/estilo-privacidade/#en">Datenschutz Estilo e Moda Arial</a>
+        <a href="/golaco-privacidade/#de">Datenschutz Golaço Total</a>
+        <a href="/volei-privacidade/#de">Datenschutz Vôlei Total</a>
+        <a href="/xodo-privacidade/#de">Datenschutz Xodó</a>
+        <a href="/rota-estelar-privacidade/#de">Datenschutz Rota Estelar</a>
+        <a href="/gol-privacidade/#de">Datenschutz Gol de Placa</a>
         <a href="/esconde-privacidade/#de">Datenschutz Esconde-Esconde</a>
         <a href="/gelada-privacidade/#de">Datenschutz Gelada</a>
+        <a href="/turma-privacidade/#de">Datenschutz Turma Arial</a>
         <a href="/acervo/privacidade/#de">Datenschutz Acervo</a>
         <a href="/financas-privacidade/#de">Datenschutz Finanças</a>
       </nav>

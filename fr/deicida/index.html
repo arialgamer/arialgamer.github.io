@@ -36,17 +36,17 @@
    "url": "https://arialgamer.com.br/",
    "logo": "https://arialgamer.com.br/logo-1080.jpg",
    "sameAs": [
+    "https://www.youtube.com/@arialgamer",
     "https://www.tiktok.com/@arial.gamer",
     "https://www.instagram.com/arial.gamer/",
-    "https://www.youtube.com/@arialgamer",
     "https://play.google.com/store/apps/dev?id=7102410817973589199",
     "https://apps.apple.com/br/developer/renato-nogueira/id6819882965",
-    "https://bsky.app/profile/arialgamer.bsky.social",
-    "https://x.com/arialgamerBR",
     "https://www.facebook.com/profile.php?id=61596603222660",
     "https://www.pinterest.com/arialgamerbr/",
-    "https://arialgamer.itch.io/",
-    "https://www.reddit.com/user/ArialGamer/"
+    "https://x.com/arialgamerBR",
+    "https://www.reddit.com/user/ArialGamer/",
+    "https://bsky.app/profile/arialgamer.bsky.social",
+    "https://arialgamer.itch.io/"
    ]
   },
   {
@@ -422,10 +422,10 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .ig-round { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7); transition: transform .2s }
 .ig-round:hover { transform: translateY(-1px) }
 .ig-round svg { width: 20px; height: 20px }
-.yt-round, .nav .yt-round { margin-left: 0; background: #ff0033 }
+.yt-round { background: #ff0033 } .nav .pill + .ig-round { margin-left: 0 }
 .ig-round { flex-shrink: 0 }
 @media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
-.nav ul + .ig-round { margin-left: 0 }
+@media (min-width: 1261px) { .nav ul + .ig-round { margin-left: 0 } }
 .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
 .grid6 a { position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 14; border: 1px solid var(--line) }
 .grid6 img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
@@ -594,7 +594,7 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
 @media (prefers-reduced-motion: reduce) { .noads, .luz { animation: none } }
 @media (max-width: 560px) { .grid6 { grid-template-columns: repeat(2, 1fr) !important } .grid6 a { aspect-ratio: 4 / 3 } }
 @media (min-width: 1261px) { .nav .wrap { width: min(1560px, calc(100% - 40px)) } .nav ul { gap: 2px } .nav ul a { padding: 8px 7px; font-size: 13.5px } .nav ul li:has(> a[href$="#siga"]) { display: none } .nav ul li.app { margin-left: 6px; padding-left: 6px } }
-.nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } @media (max-width: 340px) { .nav .yt-round { display: none } } .nav.aberto .visitas { visibility: hidden }
+.nav .wrap { position: relative } .nav .menu-btn { display: none } @media (max-width: 1260px) { .nav .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255,255,255,.14)); background: var(--glass, rgba(255,255,255,.08)); color: var(--ink, #fff); cursor: pointer; flex-shrink: 0 } .nav .menu-btn svg { width: 20px; height: 20px } .nav .menu-btn .x { display: none } .nav.aberto .menu-btn .x { display: block } .nav.aberto .menu-btn .l { display: none } .nav.aberto { background: rgba(13,10,32,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) } .nav.aberto ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: calc(100vh - 96px); overflow: auto; margin: 0; padding: 8px; gap: 2px; background: rgba(13,10,32,.97); border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5) } .nav.aberto ul li { display: block !important } .nav.aberto ul a { padding: 11px 14px; font-size: 15px } .nav.aberto ul li.app { margin: 4px 0 0; padding: 4px 0 0; border-left: 0; border-top: 1px solid var(--line, rgba(255,255,255,.14)) } }@media (prefers-reduced-motion: no-preference) { .nav.aberto ul { animation: menu-abre .18s ease-out } @keyframes menu-abre { from { opacity: 0; transform: translateY(-6px) } } }@media (max-width: 560px) { .nav .pill { font-size: 0; gap: 0; width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0 } .nav .pill svg { margin: 0 } } @media (max-width: 420px) { .nav .wrap { gap: 8px } } .nav.aberto .visitas { visibility: hidden }
 /* Finanças no site: 11 fotos no "Siga" (6 por linha, a última linha no meio e a letra um pouco menor para os nomes caberem) e dois apps seguidos no menu */
 .grid6 { display: flex; flex-wrap: wrap; justify-content: center }
 .grid6 a { flex: 0 0 calc((100% - 48px) / 5) }
@@ -641,10 +641,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
   <div class="wrap">
     <a class="brand" href="/fr/"><img src="/logo.png" alt="" width="38" height="38">Arial Gamer</a>
     <ul id="nav-menu">
+      <li><a href="/fr/deicida/" aria-current="page">Deicida</a></li>
       <li><a href="/fr/labirinto/">Labirinto</a></li>
       <li><a href="/fr/estilo-moda-arial/">Estilo e Moda Arial</a></li>
       <li><a href="/fr/golaco/">Golaço Total</a></li>
-      <li><a href="/fr/deicida/" aria-current="page">Deicida</a></li>
       <li><a href="/fr/volei-total/">Vôlei Total</a></li>
       <li><a href="/fr/xodo/">Xodó</a></li>
       <li><a href="/fr/rota-estelar/">Rota Estelar</a></li>
@@ -656,9 +656,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li class="app"><a href="/fr/financas/">Finanças</a></li>
       <li><a href="#siga">Réseaux</a></li>
     </ul>
-    <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
     <a class="ig-round yt-round" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener" aria-label="YouTube @arialgamer"><svg><use href="#i-yt"/></svg></a>
     <a class="pill" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>Suivre</a>
+    <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu" data-fechar="Fermer le menu"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
@@ -813,19 +813,19 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <div>
           <p class="eyebrow">Réseaux sociaux</p>
           <h2>Suis Arial Gamer</h2>
-          <p>Défis, nouveautés et coulisses sur TikTok, Instagram et YouTube. Tu as trouvé où on s'est cachés ? Dis-le dans les commentaires.</p>
+          <p>Défis, nouveautés et coulisses sur YouTube, TikTok et Instagram. Tu as trouvé où on s'est cachés ? Dis-le dans les commentaires.</p>
           <div class="acts">
+            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <a class="btn tt" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok @arial.gamer</a>
             <a class="btn ig" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram @arial.gamer</a>
-            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <button class="btn ghost" type="button" id="share"><svg><use href="#i-share"/></svg>Partager ce jeu</button>
           </div>
         </div>
         <div class="grid6">
+          <a href="/fr/deicida/"><img src="/media/deicida-chamada.jpg" alt="" loading="lazy"><span>Deicida</span></a>
           <a href="/fr/labirinto/"><img src="/media/labirinto-foto-dragao.jpg" style="object-position: 50% 20%" alt="" loading="lazy"><span>Labirinto</span></a>
           <a href="/fr/estilo-moda-arial/"><img src="/media/estilo-3-fr.jpg" alt="" loading="lazy"><span>Estilo e Moda Arial</span></a>
           <a href="/fr/golaco/"><img src="/media/golaco-quadra.jpg" alt="" loading="lazy"><span>Golaço Total</span></a>
-          <a href="/fr/deicida/"><img src="/media/deicida-chamada.jpg" alt="" loading="lazy"><span>Deicida</span></a>
           <a href="/fr/volei-total/"><img src="/media/volei-topo.jpg" alt="" loading="lazy"><span>Vôlei Total</span></a>
           <a href="/fr/xodo/"><img src="/media/xodo-moderno-en.jpg" alt="" loading="lazy"><span>Xodó</span></a>
           <a href="/fr/rota-estelar/"><img src="/media/rota-nave-centro.jpg" alt="" loading="lazy"><span>Rota Estelar</span></a>
@@ -905,24 +905,24 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fredes">
       <p class="ftit">Réseaux sociaux</p>
       <nav aria-label="Réseaux sociaux">
+        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
         <a href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
         <a href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
-        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
-        <a href="https://bsky.app/profile/arialgamer.bsky.social" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bsky"/></svg><span>Bluesky</span></a>
-        <a href="https://x.com/arialgamerBR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a href="https://www.facebook.com/profile.php?id=61596603222660" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook</span></a>
         <a href="https://www.pinterest.com/arialgamerbr/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Pinterest</span></a>
-        <a href="https://arialgamer.itch.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span>itch.io</span></a>
+        <a href="https://x.com/arialgamerBR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a href="https://www.reddit.com/user/ArialGamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-reddit"/></svg><span>Reddit</span></a>
+        <a href="https://bsky.app/profile/arialgamer.bsky.social" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bsky"/></svg><span>Bluesky</span></a>
+        <a href="https://arialgamer.itch.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span>itch.io</span></a>
       </nav>
     </div>
     <div class="fjogos">
       <p class="ftit">Jeux et apps</p>
       <nav aria-label="Jeux et apps">
+        <a href="/fr/deicida/">Deicida</a>
         <a href="/fr/labirinto/">Labirinto</a>
         <a href="/fr/estilo-moda-arial/">Estilo e Moda Arial</a>
         <a href="/fr/golaco/">Golaço Total</a>
-        <a href="/fr/deicida/">Deicida</a>
         <a href="/fr/volei-total/">Vôlei Total</a>
         <a href="/fr/xodo/">Xodó</a>
         <a href="/fr/rota-estelar/">Rota Estelar</a>
@@ -937,17 +937,17 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fpriv">
       <p class="ftit">Confidentialité</p>
       <nav aria-label="Confidentialité">
-        <a href="/turma-privacidade/#fr">Confidentialité Turma Arial</a>
         <a href="/deicida-privacidade/#fr">Confidentialité Deicida</a>
-        <a href="/golaco-privacidade/#fr">Confidentialité Golaço Total</a>
-        <a href="/rota-estelar-privacidade/#fr">Confidentialité Rota Estelar</a>
-        <a href="/volei-privacidade/#fr">Confidentialité Vôlei Total</a>
-        <a href="/gol-privacidade/#fr">Confidentialité Gol de Placa</a>
-        <a href="/xodo-privacidade/#fr">Confidentialité Xodó</a>
-        <a href="/estilo-privacidade/#en">Confidentialité Estilo e Moda Arial</a>
         <a href="/labirinto-privacidade/#fr">Confidentialité Labirinto</a>
+        <a href="/estilo-privacidade/#en">Confidentialité Estilo e Moda Arial</a>
+        <a href="/golaco-privacidade/#fr">Confidentialité Golaço Total</a>
+        <a href="/volei-privacidade/#fr">Confidentialité Vôlei Total</a>
+        <a href="/xodo-privacidade/#fr">Confidentialité Xodó</a>
+        <a href="/rota-estelar-privacidade/#fr">Confidentialité Rota Estelar</a>
+        <a href="/gol-privacidade/#fr">Confidentialité Gol de Placa</a>
         <a href="/esconde-privacidade/#fr">Confidentialité Esconde-Esconde</a>
         <a href="/gelada-privacidade/#fr">Confidentialité Gelada</a>
+        <a href="/turma-privacidade/#fr">Confidentialité Turma Arial</a>
         <a href="/acervo/privacidade/#fr">Confidentialité Acervo</a>
         <a href="/financas-privacidade/#fr">Confidentialité Finanças</a>
       </nav>

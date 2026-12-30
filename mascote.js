@@ -180,7 +180,7 @@
     };
     const dica = () => {
       if (EPOCA && ++dicaN % 5 === 0) return epoca();
-      const ids = Object.keys(JOGOS); const id = ids[dicaI++ % ids.length];
+      const ids = ['deicida', 'labirinto', 'estilo', 'golaco', 'volei', 'xodo', 'rota', 'gol', 'esconde', 'gelada', 'turma', 'acervo', 'financas'].filter((k) => JOGOS[k]); const id = ids[dicaI++ % ids.length];
       diz(JOGOS[id].dica.replace(JOGOS[id].nome, `<b>${JOGOS[id].nome}</b>`));
       acoes.replaceChildren(ancora(T.ui.ver, link(id)), botao(T.ui.meVer, () => abrirVideo(id), 'sec'), botao(T.ui.indica, perguntar, 'sec'));
       clearTimeout(timer); timer = setTimeout(dica, 7000);
