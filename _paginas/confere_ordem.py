@@ -1,8 +1,9 @@
 # Ordem dos jogos no site inteiro: regra fixa do dono (30/12/2026).
 #   Deicida primeiro; depois os jogos do mais novo para o mais antigo; Turma Arial por último; aplicativos no fim, como estavam.
 # Ordem das redes sociais (dono, 30/12/2026): da mais importante para a menos importante, em REDES.
-#   Critério: usuários no Brasil no fim de 2026 (datareportal.com/reports/digital-2027-brazil): YouTube 154 mi, TikTok 152, Instagram 144,
-#   Facebook 106, Pinterest 48,2, X 18,6, Reddit 17,8. Bluesky e itch.io não aparecem no levantamento e ficam no fim.
+#   Palavras dele: "TikTok, Instagram, Facebook e depois o YouTube. O restante fica do jeito que está"; TikTok e Instagram são "as nossas duas
+#   principais redes, a nível de seguidores, propaganda". O restante segue o número de usuários no Brasil no fim de 2026
+#   (datareportal.com/reports/digital-2027-brazil): Pinterest 48,2 mi, X 18,6, Reddit 17,8; Bluesky e itch.io não aparecem lá e ficam no fim.
 # Uso (na raiz do site), depois de qualquer mudança em lista de jogos e antes do commit:
 #   python _paginas/confere_ordem.py            mostra o que está fora de ordem (sai com erro se achar)
 #   python _paginas/confere_ordem.py --arruma   põe as listas na ordem
@@ -55,7 +56,7 @@ class Arvore(HTMLParser):  # guarda onde cada elemento começa e termina no arqu
         if not n.pai: return
         n.fim = s.t.index('>', s.pos()) + 1; s.at = n.pai
 
-REDES = [('YouTube', r'youtube\.com/@'), ('TikTok', r'tiktok\.com/@'), ('Instagram', r'instagram\.com/arial'), ('Facebook', r'facebook\.com/profile'), ('Pinterest', r'pinterest\.com/arial'),
+REDES = [('TikTok', r'tiktok\.com/@'), ('Instagram', r'instagram\.com/arial'), ('Facebook', r'facebook\.com/profile'), ('YouTube', r'youtube\.com/@'), ('Pinterest', r'pinterest\.com/arial'),
          ('X', r'//x\.com/arial'), ('Reddit', r'reddit\.com/user/Arial'), ('Bluesky', r'bsky\.app/profile'), ('itch.io', r'arialgamer\.itch\.io')]
 def rede(u): return next((i for i, (_, r) in enumerate(REDES) if re.search(r, u or '')), None)
 def listas_redes(n):  # links de redes lado a lado (topo, "Siga", rodapé, Mascote, imprensa)
@@ -88,7 +89,7 @@ def trata_redes(p, arruma):
     if arruma and trocas:
         usados = sorted(trocas); assert all(a[1] <= b[0] for a, b in zip(usados, usados[1:])), p
         for i, f, novo in reversed(usados): t = t[:i] + novo + t[f:]
-        if p.startswith('es/'): t = t.replace(' y Instagram', ' e Instagram')
+        if p.startswith('es/'): t = t.replace(' y Instagram', ' e Instagram').replace(' e YouTube', ' y YouTube')
         grava(p, t)
     return fora
 

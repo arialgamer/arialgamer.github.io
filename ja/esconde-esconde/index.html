@@ -37,12 +37,12 @@
    "url": "https://arialgamer.com.br/",
    "logo": "https://arialgamer.com.br/logo-1080.jpg",
    "sameAs": [
-    "https://www.youtube.com/@arialgamer",
     "https://www.tiktok.com/@arial.gamer",
     "https://www.instagram.com/arial.gamer/",
+    "https://www.facebook.com/profile.php?id=61596603222660",
     "https://play.google.com/store/apps/dev?id=7102410817973589199",
     "https://apps.apple.com/br/developer/renato-nogueira/id6819882965",
-    "https://www.facebook.com/profile.php?id=61596603222660",
+    "https://www.youtube.com/@arialgamer",
     "https://www.pinterest.com/arialgamerbr/",
     "https://x.com/arialgamerBR",
     "https://www.reddit.com/user/ArialGamer/",
@@ -423,10 +423,10 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; letter-s
 .ig-round { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7); transition: transform .2s }
 .ig-round:hover { transform: translateY(-1px) }
 .ig-round svg { width: 20px; height: 20px }
-.yt-round { background: #ff0033 } .nav .pill + .ig-round { margin-left: 0 }
+.yt-round { background: #ff0033 } .nav .pill ~ .ig-round { margin-left: 0 }
 .ig-round { flex-shrink: 0 }
 @media (max-width: 360px) { .nav .brand { font-size: 0; gap: 0 } }
-@media (min-width: 1261px) { .nav ul + .ig-round { margin-left: 0 } }
+@media (max-width: 1260px) { .nav ul + .pill { margin-left: auto } }
 .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
 .grid6 a { position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 14; border: 1px solid var(--line) }
 .grid6 img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
@@ -622,9 +622,9 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
       <li class="app"><a href="/ja/financas/">Finanças</a></li>
       <li><a href="#siga">SNS</a></li>
     </ul>
-    <a class="ig-round yt-round" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener" aria-label="YouTube @arialgamer"><svg><use href="#i-yt"/></svg></a>
     <a class="pill" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>フォロー</a>
     <a class="ig-round" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener" aria-label="Instagram @arial.gamer"><svg><use href="#i-insta"/></svg></a>
+    <a class="ig-round yt-round" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener" aria-label="YouTube @arialgamer"><svg><use href="#i-yt"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="メニューを開く" data-fechar="メニューを閉じる"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
   </div>
   <script src="/contador.js" defer></script>
@@ -735,11 +735,11 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
         <div>
           <p class="eyebrow">SNS</p>
           <h2>Arial Gamerをフォロー</h2>
-          <p>YouTube、TikTok、Instagramでチャレンジ、最新情報、制作の裏側を公開中。わたしたちがどこにかくれたか見つけた？コメントで教えてね。</p>
+          <p>TikTok、Instagram、YouTubeでチャレンジ、最新情報、制作の裏側を公開中。わたしたちがどこにかくれたか見つけた？コメントで教えてね。</p>
           <div class="acts">
-            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <a class="btn tt" href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok @arial.gamer</a>
             <a class="btn ig" href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram @arial.gamer</a>
+            <a class="btn yt" href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube @arialgamer</a>
             <button class="btn ghost" type="button" id="share"><svg><use href="#i-share"/></svg>このゲームをシェア</button>
           </div>
         </div>
@@ -827,10 +827,10 @@ html:not([lang=pt-BR]) .pixbox .ou { order: -1; margin-top: 8px }
     <div class="fredes">
       <p class="ftit">SNS</p>
       <nav aria-label="SNS">
-        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
         <a href="https://www.tiktok.com/@arial.gamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
         <a href="https://www.instagram.com/arial.gamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a>
         <a href="https://www.facebook.com/profile.php?id=61596603222660" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook</span></a>
+        <a href="https://www.youtube.com/@arialgamer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube</span></a>
         <a href="https://www.pinterest.com/arialgamerbr/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Pinterest</span></a>
         <a href="https://x.com/arialgamerBR" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
         <a href="https://www.reddit.com/user/ArialGamer/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-reddit"/></svg><span>Reddit</span></a>
