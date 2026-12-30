@@ -2,7 +2,9 @@
 #
 #   python _paginas/labirinto_site_271226.py
 #
-# Pode rodar quantas vezes quiser: tira o que ele mesmo pôs antes e põe de novo.
+# NÃO RODAR MAIS sem conferir (30/12/2026): ele não conhece a ordem nova dos jogos nem as contas novas da imprensa. A chegada à App Store entrou por
+# trocas de texto tiradas dele (ver o commit de 30/12).
+# Podia rodar quantas vezes quisesse: tira o que ele mesmo pôs antes e põe de novo.
 # QUANDO SAIR UMA LOJA: mude só as linhas de LOJAS e DATA logo abaixo e rode de novo.
 # O script acende o botão da loja certa e ajusta os textos e os dados para os buscadores (a oferta só entra com loja no ar).
 # A imprensa fala do Labirinto e do Estilo e Moda Arial na mesma linha: a situação do Estilo sai do cartão dele na home
@@ -18,8 +20,8 @@
 import html, json, os, re, sys, zipfile
 
 PRECO = 'R$ 4,90'                     # decisão do dono em 27/12/2026; o preço aparece mesmo antes das lojas
-LOJAS = {'apple': None, 'play': 'com.arial.labirinto'}  # quando sair: {'apple': 'id1234567890', 'play': 'com.arial.labirinto'}
-DATA = '2026-12-29'                   # lastmod do sitemap e data do kit de imprensa
+LOJAS = {'apple': 'id6853052782', 'play': 'com.arial.labirinto'}  # quando sair: {'apple': 'id1234567890', 'play': 'com.arial.labirinto'}
+DATA = '2026-12-30'                   # lastmod do sitemap e data do kit de imprensa
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = 'https://arialgamer.com.br/'

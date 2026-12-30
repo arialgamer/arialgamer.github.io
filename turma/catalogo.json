@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "games": [
   {
    "id": "gol",
@@ -187,10 +187,10 @@
    "id": "labirinto",
    "name": "Labirinto",
    "icon": "labirinto.webp",
-   "apple": null,
+   "apple": "6853052782",
    "play": "com.arial.labirinto",
    "state": {
-    "ios": "chegando",
+    "ios": "na_loja",
     "android": "na_loja"
    },
    "pitch": {
