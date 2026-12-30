@@ -1,6 +1,6 @@
 # Preços decididos pelo dono em 27/12/2026. Uso (na raiz do site): python _paginas/precos_271226.py <etapa> <AAAA-MM-DD>
 #   quatro = Gelada, Esconde-Esconde, Xodó e Estilo a R$ 4,90 já (27/12, pedido do dono das 19h)
-#   financas = já (27/12)   acervo = 29/12, quando a Apple passar a cobrar R$ 6,90   jogos = 08/01/2027, junto com as lojas
+#   financas = já (27/12)   acervo = 29/12, quando a Apple passar a cobrar R$ 6,90   jogos = 08/01/2027, junto com as lojas (o Deicida saiu daqui em 30/12: R$ 14,90, ver precos_ordem_301226.py)
 # Só troca texto: pode rodar de novo sem estragar nada, e para se sobrar preço antigo.
 import re, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')
@@ -30,13 +30,8 @@ else:
     for i in IDI:
         for j, r in ANTIGO.items(): troca(f'{i}{j}/index.html', [(num(r + r'([.,])90'), r'4\g<1>90')])
         troca(f'{i}index.html', [(num(r'[23]([.,])90'), r'4\g<1>90')])
-    dolar = re.compile(r'(US\$(?:&nbsp;|\s| )?)9([.,]99)(?!\d)|(?<![\d.,])9([.,]99)(?=(?:&nbsp;|\s| | )?(?:(?:US)?\$|美元))')
-    f = lambda m: (m.group(1) + '7' + m.group(2)) if m.group(1) else '7' + m.group(3)
-    for p in arquivos:
-        s = ler(p)
-        if 'Deicida' in s: troca(p, [(num(r'49([.,])99'), r'39\g<1>99')]); mudou_p = mudou.get(p) or s; n = dolar.sub(f, mudou_p); mudou.update({p: n} if n != mudou_p else {})
     troca('sitemap.xml', [(re.compile(r'(R\$(?:\s| )?)[23],90'), r'\g<1>4,90')])
-    velhos = re.compile(r'(?<![\d.,])(?:[23][.,]90|49[.,]99|9[.,]99)(?![\d%])')
+    velhos = re.compile(r'(?<![\d.,])(?:[23][.,]90)(?![\d%])')
     ruins = [f'{p}: {sobrou(p, velhos)}' for p in arquivos + ['sitemap.xml'] if sobrou(p, velhos) and not p.startswith(('acervo/', 'financas/'))]
 if ruins: print('PAREI, sobrou preço antigo:', *ruins, sep='\n  '); sys.exit(1)
 mapa = ler('sitemap.xml') if 'sitemap.xml' not in mudou else mudou['sitemap.xml']; datas = 0
